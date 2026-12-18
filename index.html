@@ -32,7 +32,7 @@
 }
 body{--cta:#120b07;--bg:#0c0b0a;--ink:#efe8dc;--mute:#8d857a;--line:#3a3631;--lg:#262320;--lo:#d4693f}
 body[data-t=paper]{--cta:#fff7ee;--bg:#ece4d6;--ink:#14110f;--mute:#6b6358;--line:#b9ae9b;--lg:#cfc5b3;--lo:#a84a25}
-body[data-t=terra]{--cta:#efe8dc;--bg:#d4693f;--ink:#120b07;--mute:#2c170d;--line:#a44b27;--lg:#bc5a32;--lo:#120b07}
+body[data-t=terra]{--cta:#120b07;--bg:#2a1710;--ink:#efe8dc;--mute:#b8a595;--line:#5a3a2b;--lg:#3d2418;--lo:#d4693f}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -885,7 +885,7 @@ document.getElementById('y').textContent=new Date().getFullYear();
 /* scroll : un seul écouteur, une seule lecture de la mise en page par image */
 const nav=document.getElementById('nav');
 const secs=[...document.querySelectorAll('[data-theme]')];
-const themeColors={dark:'#0c0b0a',paper:'#ece4d6',terra:'#d4693f'};
+const themeColors={dark:'#0c0b0a',paper:'#ece4d6',terra:'#2a1710'};
 let secTops=[],ticking=false;
 function measureTops(){secTops=secs.map(s=>s.getBoundingClientRect().top+scrollY)}
 function pickTheme(){
