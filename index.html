@@ -30,9 +30,9 @@
   --serif:"Serif",Georgia,"Times New Roman",serif;
   --mono:"Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
-body{--bg:#0c0b0a;--ink:#efe8dc;--mute:#8d857a;--line:#3a3631;--lg:#262320;--lo:#d4693f}
-body[data-t=paper]{--bg:#ece4d6;--ink:#14110f;--mute:#6b6358;--line:#b9ae9b;--lg:#cfc5b3;--lo:#a84a25}
-body[data-t=terra]{--bg:#d4693f;--ink:#120b07;--mute:#2c170d;--line:#a44b27;--lg:#bc5a32;--lo:#120b07}
+body{--cta:#120b07;--bg:#0c0b0a;--ink:#efe8dc;--mute:#8d857a;--line:#3a3631;--lg:#262320;--lo:#d4693f}
+body[data-t=paper]{--cta:#fff7ee;--bg:#ece4d6;--ink:#14110f;--mute:#6b6358;--line:#b9ae9b;--lg:#cfc5b3;--lo:#a84a25}
+body[data-t=terra]{--cta:#efe8dc;--bg:#d4693f;--ink:#120b07;--mute:#2c170d;--line:#a44b27;--lg:#bc5a32;--lo:#120b07}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -99,10 +99,15 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 .btn svg{width:15px;height:15px;transition:transform .35s var(--ease)}
 .btn:hover svg{transform:translateX(4px)}
 .btn:active{transform:scale(.97)!important}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.pri::before{background:var(--lo)}
-.btn.pri:hover{color:#120b07;border-color:var(--lo)}
-.btn.sm{padding:.65rem 1rem;font-size:.72rem}
+.btn.pri{background:var(--lo);color:var(--cta);border-color:var(--lo);font-weight:600;padding:1.15rem 1.9rem;font-size:.86rem;box-shadow:0 10px 30px -12px color-mix(in srgb,var(--lo) 80%,transparent)}
+.btn.pri::before{background:var(--ink)}
+.btn.pri:hover{color:var(--bg);border-color:var(--ink)}
+.btn.pri svg{width:18px;height:18px;flex:none}
+.btn.pri.pulse{animation:ctaPulse 2.8s var(--ease) infinite}
+.btn.pri.pulse:hover{animation:none}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lo) 55%,transparent)}70%,100%{box-shadow:0 0 0 16px transparent}}
+@media (prefers-reduced-motion:reduce){.btn.pri.pulse{animation:none}}
+.btn.sm,.btn.pri.sm{padding:.7rem 1.15rem;font-size:.74rem}
 
 /* HERO */
 .hero{isolation:isolate;position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;overflow:hidden}
@@ -123,6 +128,13 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 .lead{max-width:44ch;color:var(--mute);font-size:clamp(1rem,1.3vw,1.18rem)}
 .lead b{color:var(--ink);font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.cta-note{margin-top:1rem;font-size:.74rem;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+.cta-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lo);flex:none}
+.cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem 2.4rem;margin-top:clamp(2.6rem,6vw,4.5rem);padding-top:clamp(1.6rem,3vw,2.4rem);border-top:1px solid var(--line)}
+.cta-band p{font-size:clamp(1.5rem,3.6vw,2.8rem);font-weight:760;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
+.cta-band p em{font-family:var(--serif,'Instrument Serif',serif);font-weight:400;color:var(--lo)}
+.fab{white-space:nowrap;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,160%);transition:transform .5s var(--ease),opacity .3s;opacity:0;pointer-events:none;display:none}
+@media (max-width:960px){.fab{display:inline-flex;--lo:#d4693f;--cta:#120b07;--ink:#efe8dc;--bg:#0c0b0a;box-shadow:0 14px 40px -10px rgba(0,0,0,.6)}.fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}}
 .avail{display:flex;align-items:center;gap:.6rem}
 .dot{width:8px;height:8px;background:var(--terra);border-radius:50%;animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,105,63,.7)}70%,100%{box-shadow:0 0 0 10px rgba(212,105,63,0)}}
@@ -393,18 +405,20 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <div class="lang mono" role="group" data-al="n_lang" aria-label="Langue">
         <button type="button" data-l="fr" lang="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
       </div>
-      <a href="#contact" class="btn pri sm mag"><span data-i="n_cta">Appel gratuit</span></a>
+      <a href="#contact" class="btn pri sm mag"><span data-i="n_cta">Prendre rendez-vous</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-al="menu_open" aria-label="Ouvrir le menu"><i></i><i></i></button>
     </div>
   </div>
 </nav>
+
+<a class="btn pri fab" id="fab" href="#contact"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
 
 <div class="menu" id="menu">
   <a class="ml" href="#offres" data-i="n_offers">Offres</a>
   <a class="ml" href="#realisations" data-i="n_work">Projets</a>
   <a class="ml" href="#methode" data-i="n_process">Méthode</a>
   <a class="ml" href="#apropos" data-i="n_about">À propos</a>
-  <a class="btn pri m-cta" href="#contact"><span data-i="h_cta1">Demander un appel</span></a>
+  <a class="btn pri m-cta" href="#contact"><span data-i="h_cta1">Prendre rendez-vous</span></a>
   <span class="mono m-sub" data-i="h_k1">Studio web · Enghien, Belgique</span>
 </div>
 
@@ -432,9 +446,10 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <div class="fade" style="--i:1">
         <p class="lead" data-i="h_lead">Sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.</p>
         <div class="cta">
-          <a href="#contact" class="btn pri mag"><span data-i="h_cta1">Demander un appel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+          <a href="#contact" class="btn pri pulse mag"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a href="#realisations" class="btn mag"><span data-i="h_cta2">Voir les projets</span></a>
         </div>
+        <p class="cta-note mono" data-i="h_reass">Appel gratuit de 20 minutes · sans engagement</p>
       </div>
       <div class="avail mono fade" style="--i:2"><span class="dot"></span><span data-i="h_m1">Disponible pour de nouveaux projets</span></div>
     </div>
@@ -475,7 +490,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     </div>
     <div class="upsell fade">
       <p data-i="o_up">Une fois le site en ligne, on peut aussi <b>automatiser ce qui vous prend du temps</b> : réponses aux demandes, suivi des clients, rapports.</p>
-      <a href="#contact" class="btn mag"><span data-i="o_upcta">En parler</span></a>
+      <a href="#contact" class="btn pri mag"><span data-i="o_upcta">Parler d'automatisation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
@@ -529,6 +544,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       </div>
       <p class="cf-cap mono" id="cfCap" aria-live="off"></p>
     </div>
+    <div class="cta-band"><p data-i="r_cta">Votre commerce pourrait être <em>le prochain.</em></p><a href="#contact" class="btn pri mag"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
   </div>
 </section>
 
@@ -587,7 +603,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
         </div>
         <label class="fld"><span data-i="f_msg">Votre projet en quelques mots</span><textarea name="m" required=""></textarea></label>
         <div class="f-act">
-          <button class="btn pri mag" type="submit"><span data-i="f_send">Envoyer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+          <button class="btn pri pulse mag" type="submit"><span data-i="f_send">Envoyer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
           <span class="note" data-i="f_note">Ouvre votre messagerie avec le message prêt.</span>
         </div>
         <p class="note f-legal" data-i="f_legal">En envoyant ce message, vous acceptez que vos données servent à répondre à votre demande. <a href="#confidentialite" data-dlg="confidentialite">Politique de confidentialité</a>.</p>
@@ -660,12 +676,12 @@ fr:{
 nav_label:"Navigation principale",n_lang:"Langue",sk:"Aller au contenu",menu_open:"Ouvrir le menu",menu_close:"Fermer le menu",
 m_title:"Vicino AI · Sites web & e-commerce à Enghien, Belgique",
 m_desc:"Studio web à Enghien : sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. Un seul interlocuteur.",
-n_offers:"Offres",n_work:"Projets",n_process:"Méthode",n_about:"À propos",n_cta:"Appel gratuit",
+n_offers:"Offres",n_work:"Projets",n_process:"Méthode",n_about:"À propos",n_cta:"Prendre rendez-vous",
 h_k1:"Studio web · Enghien, Belgique",h_k2:"Vicino = « proche » en italien",
 h_title:"Plus <em>près</em><span class='l2'>de vos clients.</span>",
 h_pre:"Je crée",h_cyc:["le site de votre salon.","la boutique qui vend la nuit.","l'assistant qui répond à vos mails."],
 h_lead:"Sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.",
-h_cta1:"Demander un appel",h_cta2:"Voir les projets",h_m1:"Disponible pour de nouveaux projets",
+h_cta1:"Prendre rendez-vous",h_reass:"Appel gratuit de 20 minutes · sans engagement",r_cta:"Votre commerce pourrait être <em>le prochain.</em>",h_cta2:"Voir les projets",h_m1:"Disponible pour de nouveaux projets",
 badge:"Fait à Enghien · Belgique · ",
 band:["Sites web","Boutiques en ligne","SEO","Automatisations","Réservation en ligne"],
 o_eyebrow:"Ce que je fais",o_title:"Deux <em>façons</em> de vous rapprocher du client.",
@@ -673,7 +689,7 @@ o1_tag:"Commerces locaux",o1_t:"Un site qui donne envie de <em>pousser la porte.
 o1_l1:"Site vitrine sur mesure, rapide, bilingue",o1_l2:"Réservation ou demande de rendez-vous en ligne",o1_l3:"Fiche Google et présence locale optimisées",o1_l4:"Visuels et contenus prêts pour Instagram",
 o2_tag:"E-commerce & automatisation",o2_t:"Vendre en ligne, sans y passer <em>vos soirées.</em>",o2_p:"Pour les PME qui vendent sur internet : une boutique pensée pour convertir, un marketing qu'on peut mesurer.",
 o2_l1:"Boutique Shopify clé en main",o2_l2:"SEO et GEO : être mieux visible sur Google et dans les réponses des IA",o2_l3:"Publicités et campagnes orientées résultats",o2_l4:"Automatisations (relances, tri des demandes, rapports)",
-o_up:"Une fois le site en ligne, on peut aussi <b>automatiser ce qui vous prend du temps</b> : réponses aux demandes, suivi des clients, rapports.",o_upcta:"En parler",
+o_up:"Une fois le site en ligne, on peut aussi <b>automatiser ce qui vous prend du temps</b> : réponses aux demandes, suivi des clients, rapports.",o_upcta:"Parler d'automatisation",
 w_visit:"Voir le site<span class='sr'> Flo Hair Artist (nouvel onglet)</span>",w_eyebrow:"Projets",w_title:"De vrais commerces, <em>près de chez moi.</em>",
 w_cur1:"Voir le site",w_cur2:"Bientôt en ligne",
 w1_al:"Voir le site Flo Hair Artist (s'ouvre dans un nouvel onglet)",w2_al:"Aperçu vidéo du site The Ball, en cours de réalisation",
@@ -713,12 +729,12 @@ en:{
 nav_label:"Main navigation",n_lang:"Language",sk:"Skip to content",menu_open:"Open menu",menu_close:"Close menu",
 m_title:"Vicino AI · Websites & e-commerce in Enghien, Belgium",
 m_desc:"Web studio in Enghien, Belgium: showcase sites, online shops and automations for Belgian shopkeepers and small businesses. One point of contact.",
-n_offers:"Services",n_work:"Work",n_process:"Process",n_about:"About",n_cta:"Free call",
+n_offers:"Services",n_work:"Work",n_process:"Process",n_about:"About",n_cta:"Book a call",
 h_k1:"Web studio · Enghien, Belgium",h_k2:"Vicino = “close” in Italian",
 h_title:"<em>Closer</em><span class='l2'>to your customers.</span>",
 h_pre:"I build",h_cyc:["your salon's website.","the shop that sells at night.","the assistant that answers your emails."],
 h_lead:"Websites, online shops and automations for Belgian shopkeepers and small businesses. <b>One point of contact</b>, no jargon, no copy-paste template.",
-h_cta1:"Request a call",h_cta2:"See the work",h_m1:"Open to new projects",
+h_cta1:"Book a call",h_reass:"Free 20-minute call · no strings attached",r_cta:"Your business could be <em>next.</em>",h_cta2:"See the work",h_m1:"Open to new projects",
 badge:"Made in Enghien · Belgium · ",
 band:["Websites","Online shops","SEO","Automations","Online booking"],
 o_eyebrow:"What I do",o_title:"Two <em>ways</em> to get closer to your customers.",
@@ -726,7 +742,7 @@ o1_tag:"Local businesses",o1_t:"A website that makes people want to <em>walk in.
 o1_l1:"Custom, fast, bilingual showcase site",o1_l2:"Online booking or appointment requests",o1_l3:"Google profile and local presence optimised",o1_l4:"Visuals and content ready for Instagram",
 o2_tag:"E-commerce & automation",o2_t:"Sell online without giving up <em>your evenings.</em>",o2_p:"For small businesses selling on the internet: a shop built to convert, marketing you can measure.",
 o2_l1:"Turnkey Shopify store",o2_l2:"SEO and GEO: be more visible on Google and in AI assistants' answers",o2_l3:"Ads and results-driven campaigns",o2_l4:"Automations (follow-ups, request triage, reporting)",
-o_up:"Once the site is live, we can also <b>automate what eats your time</b>: replying to enquiries, customer follow-up, reporting.",o_upcta:"Let's talk",
+o_up:"Once the site is live, we can also <b>automate what eats your time</b>: replying to enquiries, customer follow-up, reporting.",o_upcta:"Talk automation",
 w_visit:"Visit the site<span class='sr'> Flo Hair Artist (new tab)</span>",w_eyebrow:"Work",w_title:"Real shops, <em>right around here.</em>",
 w_cur1:"Visit the site",w_cur2:"Coming soon",
 w1_al:"Visit the Flo Hair Artist site (opens in a new tab)",w2_al:"Video preview of The Ball website, in progress",
@@ -885,6 +901,17 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measureTops();onScroll()});
 new ResizeObserver(()=>{measureTops();onScroll()}).observe(document.body);
+
+/* bouton flottant (mobile) : visible hors de l'accueil et du formulaire */
+(function(){
+  const fab=document.getElementById('fab'),hero=document.getElementById('top'),ct=document.getElementById('contact');
+  if(!fab||!hero||!ct)return;
+  let ho=false,ci=false;
+  const set=()=>fab.classList.toggle('show',ho&&!ci&&!document.body.classList.contains('mo'));
+  new IntersectionObserver(e=>{ho=!e[0].isIntersecting;set()}).observe(hero);
+  new IntersectionObserver(e=>{ci=e[0].isIntersecting;set()},{rootMargin:'0px 0px -10% 0px'}).observe(ct);
+  new MutationObserver(set).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
 
 /* mots : s'emplissent de terracotta, un par un, au fil du scroll */
 function measureBands(){}
