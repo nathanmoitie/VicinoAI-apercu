@@ -142,14 +142,16 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 
 /* BANDEAUX qui se croisent */
 .bands{overflow-x:clip;position:relative;height:clamp(170px,22vw,260px);margin-top:-10px;z-index:3}
-.band{position:absolute;left:-6vw;right:-6vw;display:flex;overflow:hidden;white-space:nowrap;padding:.85rem 0}
-.band .row{display:flex;flex:none;will-change:transform}
-.band .it{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;font-size:clamp(1.3rem,3vw,2.5rem);font-weight:760;letter-spacing:-.035em;text-transform:uppercase}
-.band .it .vmark{height:.9em;width:auto;--vd:30;--vo:13}
+.band{position:absolute;left:-6vw;right:-6vw;display:flex;justify-content:center;overflow:hidden;white-space:nowrap;padding:.5rem 0;font-size:clamp(1.5rem,4.2vw,3.4rem);font-weight:760;letter-spacing:-.035em;text-transform:uppercase}
+.band .row{display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem)}
+.band .win{height:1.45em;overflow:hidden;position:relative}
+.band .col{display:block;will-change:transform}
+.band .it{display:flex;align-items:center;justify-content:center;height:1.45em;line-height:1}
+.band .vmark{height:.95em;width:auto;--vd:30;--vo:13;flex:none}
 .band .it em{text-transform:none;font-size:1.12em}
 .band.a{top:8%;background:var(--paper);color:#14110f;transform:rotate(2.4deg)}
 .band.a .vmark .vg{stroke:#cfc5b3}.band.a .vmark .vo{stroke:var(--terra)}.band.a em{color:var(--terra)}
-.band.b{top:40%;background:var(--terra);color:#120b07;transform:rotate(-2deg);z-index:2}
+.band.b{top:46%;background:var(--terra);color:#120b07;transform:rotate(-2deg);z-index:2}
 .band.b .vmark .vg{stroke:rgba(18,11,7,.25)}.band.b .vmark .vo{stroke:#120b07}.band.b em{color:#120b07}
 
 /* SECTIONS */
@@ -833,9 +835,11 @@ const V='<svg class="vmark" viewBox="170 140 280 360" aria-hidden="true"><path c
 function buildBands(){
   const words=T[lang].band;
   document.querySelectorAll('.band .row').forEach((r,k)=>{
-    const words2=k?[...words].reverse():words;
-    const u=words2.map((w,i)=>`<span class="it">${(i+k)%2?'<em>'+w+'</em>':w}${V}</span>`).join('');
-    r.innerHTML=u.repeat(4);r._unit=null;
+    const w2=k?[...words].reverse():words;
+    const items=w2.map((w,i)=>`<span class="it">${(i+k)%2?'<em>'+w+'</em>':w}</span>`);
+    r.innerHTML=V+'<div class="win"><div class="col">'+items.concat(items[0]).join('')+'</div></div>'+V;
+    r._n=w2.length;r._i=0;
+    const c=r.querySelector('.col');c.style.transition='none';c.style.transform='none';
   });
 }
 
@@ -892,29 +896,29 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measureTops();onScroll()});
 new ResizeObserver(()=>{measureTops();onScroll()}).observe(document.body);
 
-/* bandeaux : défilent en continu, accélèrent quand on scrolle */
-let bandW=[0,0];
-function measureBands(){
-  document.querySelectorAll('.band .row').forEach((r,k)=>{bandW[k]=r.scrollWidth/4;r._x=r._x||0});
-}
+/* bandeaux : les mots défilent à la verticale, comme un tableau d'affichage */
+function measureBands(){}
 (function(){
   if(reduce)return;
-  let last=scrollY,vel=0,vis=true;
-  const rows=[...document.querySelectorAll('.band .row')];
-  new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'200px'}).observe(document.querySelector('.bands'));
-  addEventListener('resize',measureBands);
-  function tick(){
-    requestAnimationFrame(tick);
-    const dy=scrollY-last;last=scrollY;vel+=(Math.abs(dy)-vel)*.12;
-    if(!vis)return;
-    rows.forEach((r,k)=>{
-      const dir=+r.dataset.dir,w=bandW[k]||1;
-      r._x=(r._x||0)+dir*(.7+vel*.55);
-      if(r._x<=-w)r._x+=w;if(r._x>0)r._x-=w;
-      r.style.transform=`translate3d(${r._x}px,0,0)`;
-    });
+  const STEP=2300;
+  let vis=true,hov=false,timers=[];
+  const bands=document.querySelector('.bands');
+  new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'100px'}).observe(bands);
+  bands.addEventListener('pointerenter',()=>hov=true);
+  bands.addEventListener('pointerleave',()=>hov=false);
+  function advance(r){
+    const c=r.querySelector('.col');if(!c||!r._n)return;
+    const h=c.firstElementChild.getBoundingClientRect().height||1;
+    r._i++;
+    c.style.transition='transform .75s cubic-bezier(.7,0,.2,1)';
+    c.style.transform=`translate3d(0,${-r._i*h}px,0)`;
+    if(r._i>=r._n){
+      setTimeout(()=>{c.style.transition='none';r._i=0;c.style.transform='none'},800);
+    }
   }
-  tick();
+  document.querySelectorAll('.band .row').forEach((r,k)=>{
+    setTimeout(()=>setInterval(()=>{if(vis&&!hov&&!document.hidden)advance(r)},STEP),k*1150);
+  });
 })();
 
 /* à propos : les mots s'allument au scroll */
