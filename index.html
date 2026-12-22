@@ -191,6 +191,7 @@ section{position:relative;padding:clamp(80px,11vw,170px) 0}
 .orow:hover li::before{color:var(--terra)}
 #tarifs{padding-top:clamp(10px,2vw,30px)}
 .trow{grid-template-columns:1fr 1.25fr 15rem;align-items:start}
+@media(min-width:961px){html[lang=nl] .trow{grid-template-columns:1fr 1.1fr 19rem}html[lang=en] .trow{grid-template-columns:1fr 1.2fr 17rem}} /* le néerlandais est plus long : « vanaf € 1.290 » */
 .trow h3{font-size:clamp(1.7rem,3.4vw,3rem)}
 .trow .px{text-align:right;display:grid;gap:.5rem;justify-items:end;align-content:start}
 .trow .px b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.3rem,4.6vw,4.2rem);line-height:1;white-space:nowrap;letter-spacing:-.02em}
@@ -404,6 +405,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 .cf-pp:hover{background:var(--ink);color:var(--bg)}
 @media(pointer:coarse){.lang button,.lang a{padding:.75rem .55rem}}
 
+@media(max-width:600px){.cyc-row{font-size:clamp(.92rem,4.1vw,1.25rem)}} /* la plus longue phrase du hero doit tenir sur une ligne */
 @media(max-width:960px){
   .links{display:none}
   .burger{display:block}
@@ -453,7 +455,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     </div>
     <div class="nav-r">
       <div class="lang mono" role="group" data-al="n_lang" aria-label="Langue">
-        <button type="button" data-l="fr" lang="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-l="fr" lang="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button><span aria-hidden="true">/</span><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button>
       </div>
       <a href="#contact" class="btn pri sm mag"><span data-i="n_cta">Prendre rendez-vous</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-al="menu_open" aria-label="Ouvrir le menu"><i></i><i></i></button>
@@ -663,8 +665,8 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       </div>
       <div class="cf" id="cf" tabindex="0" role="group" aria-roledescription="carousel" data-al="g_label" aria-label="Galerie des pages de Flo Hair Artist et The Ball">
         <div class="cf-stage" id="cfStage"></div>
-        <button class="cf-btn prev" type="button" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
-        <button class="cf-btn next" type="button" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+        <button class="cf-btn prev" type="button" data-al="g_prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
+        <button class="cf-btn next" type="button" data-al="g_next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
       </div>
       <p class="cf-cap mono" id="cfCap" aria-live="off"></p>
     </div>
@@ -747,7 +749,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
           <option value="autre" data-i="f_s5">Autre</option>
         </select></label>
         <label class="fld"><span data-i="f_msg">Votre projet en quelques mots</span><textarea name="m" required=""></textarea></label>
-        <label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="hp" aria-hidden="true"><span data-i="f_hp">Ne pas remplir</span><input name="website" tabindex="-1" autocomplete="off"></label>
         <div class="f-act">
           <button class="btn pri pulse mag" type="submit"><span data-i="f_send">Envoyer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
           <span class="note" data-i="f_note">Votre message m’arrive directement.</span>
@@ -811,7 +813,8 @@ const CRM={
 };
 const IDL={
   fr:{name:'Dénomination',owner:'Responsable',legalForm:'Forme juridique',address:'Adresse',email:'E-mail',phone:'Téléphone',bce:'N° d’entreprise (BCE)',vat:'N° de TVA',todo:'À compléter'},
-  en:{name:'Business name',owner:'Responsible person',legalForm:'Legal form',address:'Address',email:'Email',phone:'Phone',bce:'Company number (BCE/KBO)',vat:'VAT number',todo:'To be completed'}
+  en:{name:'Business name',owner:'Responsible person',legalForm:'Legal form',address:'Address',email:'Email',phone:'Phone',bce:'Company number (BCE/KBO)',vat:'VAT number',todo:'To be completed'},
+  nl:{name:'Handelsnaam',owner:'Verantwoordelijke',legalForm:'Rechtsvorm',address:'Adres',email:'E-mail',phone:'Telefoon',bce:'Ondernemingsnummer (KBO)',vat:'btw-nummer',todo:'Aan te vullen'}
 };
 const telHref=p=>'tel:'+String(p).replace(/[^+\d]/g,'');
 function ident(l){
@@ -822,15 +825,33 @@ function ident(l){
     row('phone',c.phone?`<a href="${telHref(c.phone)}">${c.phone}</a>`:'')+
     row('bce',c.bce)+row('vat',c.vat)+'</ul>';
 }
+/* choisit le texte de la langue courante : pt(l, français, anglais, néerlandais) */
+const pt=(l,fr,en,nl)=>l==='en'?en:l==='nl'?nl:fr;
+function retentionIn(l){
+  const r=String(CONTACT_INFO.retention||''),m=r.match(/^(\d+)\s*mois$/i);
+  if(!m)return r;
+  return pt(l,m[1]+' mois',m[1]+' months',m[1]+' maanden');
+}
 function fill(s,l){
-  const c=CONTACT_INFO;
+  const c=CONTACT_INFO,crm=CRM.url&&CRM.anonKey;
   return s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{
     if(k==='ident')return ident(l);
-    if(k==='bookSub')return CRM.url&&CRM.anonKey?(l==='en'?'Pick a slot, then complete the form: I’ll call you at the chosen time.':'Choisissez directement un créneau, puis complétez le formulaire : je vous appelle à l’heure choisie.'):(l==='en'?'Pick a slot, then complete the form: I’ll confirm it by email.':'Choisissez un créneau, puis complétez le formulaire : je vous confirme le rendez-vous par e-mail.');
-    if(k==='bConfirm')return CRM.url&&CRM.anonKey?(l==='en'?'Confirm the appointment':'Confirmer le rendez-vous'):(l==='en'?'Request this slot':'Demander ce créneau');
-    if(k==='formNote')return (CRM.url&&CRM.anonKey)||SHEET.url?(l==='en'?'Your message comes straight to me.':'Votre message m’arrive directement.'):(l==='en'?'Opens your email app with the message ready.':'Ouvre votre messagerie avec le message prêt.');
-    if(k==='crmWho')return CRM.url&&CRM.anonKey?(l==='en'?' Messages and bookings sent through the form are stored by Supabase, on servers located in the European Union, which acts as a technical processor.':' Les demandes et réservations envoyées via le formulaire sont enregistrées chez Supabase, sur des serveurs situés dans l’Union européenne, qui intervient comme sous-traitant technique.'):SHEET.url?(l==='en'?' Messages and call requests sent through the form are also saved in a spreadsheet of the site owner’s Google Workspace account.':' Les demandes et réservations envoyées via le formulaire sont aussi enregistrées dans un tableur du compte Google Workspace du responsable du site.'):'';
-    if(k==='crmData')return (CRM.url&&CRM.anonKey)||SHEET.url?(l==='en'?' and, if you give them, the call slot you chose and how you heard about me':' et, si vous les indiquez, le créneau d’appel choisi et la façon dont vous m’avez connu'):'';
+    if(k==='bookSub')return crm
+      ?pt(l,'Choisissez directement un créneau, puis complétez le formulaire : je vous appelle à l’heure choisie.','Pick a slot, then complete the form: I’ll call you at the chosen time.','Kies meteen een tijdstip en vul daarna het formulier in: ik bel u op het gekozen uur.')
+      :pt(l,'Choisissez un créneau, puis complétez le formulaire : je vous confirme le rendez-vous par e-mail.','Pick a slot, then complete the form: I’ll confirm it by email.','Kies een tijdstip en vul daarna het formulier in: ik bevestig de afspraak per e-mail.');
+    if(k==='bConfirm')return crm
+      ?pt(l,'Confirmer le rendez-vous','Confirm the appointment','De afspraak bevestigen')
+      :pt(l,'Demander ce créneau','Request this slot','Dit tijdstip aanvragen');
+    if(k==='formNote')return crm||SHEET.url
+      ?pt(l,'Votre message m’arrive directement.','Your message comes straight to me.','Uw bericht komt rechtstreeks bij mij terecht.')
+      :pt(l,'Ouvre votre messagerie avec le message prêt.','Opens your email app with the message ready.','Opent uw e-mailprogramma met het bericht klaar.');
+    if(k==='crmWho')return crm
+      ?pt(l,' Les demandes et réservations envoyées via le formulaire sont enregistrées chez Supabase, sur des serveurs situés dans l’Union européenne, qui intervient comme sous-traitant technique.',' Messages and bookings sent through the form are stored by Supabase, on servers located in the European Union, which acts as a technical processor.',' Berichten en reservaties die via het formulier worden verstuurd, worden opgeslagen bij Supabase, op servers in de Europese Unie, dat optreedt als technisch verwerker.')
+      :SHEET.url?pt(l,' Les demandes et réservations envoyées via le formulaire sont aussi enregistrées dans un tableur du compte Google Workspace du responsable du site.',' Messages and call requests sent through the form are also saved in a spreadsheet of the site owner’s Google Workspace account.',' Berichten en gespreksaanvragen die via het formulier worden verstuurd, worden ook opgeslagen in een spreadsheet van het Google Workspace-account van de verantwoordelijke van de website.'):'';
+    if(k==='crmData')return crm||SHEET.url
+      ?pt(l,' et, si vous les indiquez, le créneau d’appel choisi et la façon dont vous m’avez connu',' and, if you give them, the call slot you chose and how you heard about me',' en, indien u ze opgeeft, het gekozen tijdstip voor het gesprek en hoe u mij hebt leren kennen')
+      :'';
+    if(k==='retention')return retentionIn(l);
     if(k==='phoneSep')return c.phone?` · <a href="${telHref(c.phone)}">${c.phone}</a>`:'';
     return c[k]||'';
   });
@@ -890,7 +911,7 @@ a_text:"Je suis Nathan, fondateur de Vicino AI à Enghien. Vicino veut dire <em>
 a_f1:"Basé à Enghien",a_f2:"E-business · EPHEC",a_f3:"Français · English",
 c_title:"On en <em>parle ?</em>",c_lead:"Dites-moi en quelques lignes ce que vous voulez améliorer. Je vous recontacte pour un appel de vingt minutes, sans engagement.",
 c_info:"Enghien, Belgique · Français · English{{phoneSep}}",
-f_name:"Votre nom",f_mail:"Votre e-mail",f_tel:"Téléphone (facultatif)",f_type:"Type de projet",f_msg:"Votre projet en quelques mots",
+f_hp:"Ne pas remplir",f_name:"Votre nom",f_mail:"Votre e-mail",f_tel:"Téléphone (facultatif)",f_type:"Type de projet",f_msg:"Votre projet en quelques mots",
 f_o1:"Commerce local",f_o2:"E-commerce / PME",f_o3:"Autre",f_send:"Envoyer",
 f_src:"Comment m’avez-vous connu ? (facultatif)",f_s0:"—",f_s1:"Recherche Google",f_s2:"Bouche-à-oreille",f_s3:"Salon, événement",f_s4:"Partenaire, réseau",f_s5:"Autre",
 b_title:"Réserver <em>un appel</em>",b_sub:"{{bookSub}}",b_days_al:"Jours disponibles",b_slots_al:"Créneaux disponibles",b_change:"Changer",b_confirm:"{{bConfirm}}",
@@ -956,7 +977,7 @@ a_text:"I'm Nathan, founder of Vicino AI in Enghien. Vicino means <em>close</em>
 a_f1:"Based in Enghien",a_f2:"E-business · EPHEC",a_f3:"Français · English",
 c_title:"Shall we <em>talk?</em>",c_lead:"Tell me in a few lines what you'd like to improve. I'll get back to you for a twenty-minute call, no strings attached.",
 c_info:"Enghien, Belgium · Français · English{{phoneSep}}",
-f_name:"Your name",f_mail:"Your email",f_tel:"Phone (optional)",f_type:"Project type",f_msg:"Your project in a few words",
+f_hp:"Do not fill in",f_name:"Your name",f_mail:"Your email",f_tel:"Phone (optional)",f_type:"Project type",f_msg:"Your project in a few words",
 f_o1:"Local business",f_o2:"E-commerce / SME",f_o3:"Other",f_send:"Send",
 f_src:"How did you hear about me? (optional)",f_s0:"—",f_s1:"Google search",f_s2:"Word of mouth",f_s3:"Trade show, event",f_s4:"Partner, network",f_s5:"Other",
 b_title:"Book <em>a call</em>",b_sub:"{{bookSub}}",b_days_al:"Available days",b_slots_al:"Available time slots",b_change:"Change",b_confirm:"{{bConfirm}}",
@@ -968,15 +989,84 @@ lg1_t:"Legal notice",
 lg1_b:"<h3>Site publisher</h3>{{ident}}<h3>Intellectual property</h3><p>The texts, logo and layout of this site belong to Vicino AI. The sites shown in the Work section belong to their respective owners. Any reproduction without written permission is prohibited.</p><h3>Liability</h3><p>The information on this site is indicative and may change. The site links to third-party sites for which Vicino AI is not responsible.</p><h3>Applicable law</h3><p>Belgian law applies to this site. In case of dispute, Belgian courts have jurisdiction, unless the law provides otherwise.</p>",
 lg2_t:"Privacy policy",
 lg2_b:"<p>This page explains which personal data is collected through this site and how it is used, in line with the General Data Protection Regulation (GDPR).</p><h3>Data controller</h3><p>Nathan Moitié (Vicino AI), whose details are in the <a href=\"#mentions\" data-dlg=\"mentions\">legal notice</a>. Contact: <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Data collected</h3><p>Only what you send yourself, through the contact form or by email: name, email address, phone number (optional) and the content of your message{{crmData}}.</p><h3>Why, and on what basis</h3><p>To answer your request and, where relevant, prepare a quote (pre-contractual steps taken at your request, art. 6.1.b GDPR), then to follow our business relationship (legitimate interest, art. 6.1.f).</p><h3>Who has access</h3><p>Only the person responsible for the site. The email provider that receives your messages (Google Workspace) acts as a technical processor. The site host (GitHub Pages) receives visitors’ IP addresses in its technical logs. Both providers are based in the United States, so data may be processed outside the European Union. {{crmWho}} Your data is neither sold nor shared for commercial purposes.</p><h3>How long</h3><p>Conversations that lead nowhere are deleted after {{retention}}. If we work together, the data needed for the contract and for accounting and legal obligations is kept as long as the law requires.</p><h3>Your rights</h3><p>You can ask for access to your data, its correction or erasure, restriction of processing, or object to it, by writing to <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Complaints</h3><p>You can lodge a complaint with the Belgian Data Protection Authority: Rue de la Presse 35, 1000 Brussels, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies and trackers</h3><p>This site uses no advertising cookies and no audience-measurement tool. It loads no font, script or statistics from third-party services.</p>"
-}};
+},
+nl:{
+nav_label:"Hoofdnavigatie",n_lang:"Taal",sk:"Naar de inhoud",menu_open:"Menu openen",menu_close:"Menu sluiten",
+m_title:"Vicino AI · Websites & webshops in Edingen, België",
+m_desc:"Webstudio in Edingen (Enghien): websites, webshops en e-mailnieuwsbrieven voor Belgische handelaars en kmo's. Eén aanspreekpunt, geen jargon.",
+n_offers:"Aanbod",n_work:"Projecten",n_process:"Werkwijze",n_about:"Over mij",n_cta:"Maak een afspraak",
+h_k1:"Webstudio · Edingen, België",h_k2:"Vicino = “dichtbij” in het Italiaans",
+h_title:"<em>Dichter</em><span class='l2'>bij uw klanten.</span>",
+h_pre:"Ik maak",h_cyc:["de website van uw salon.","de webshop die 's nachts verkoopt.","de nieuwsbrief die uw klanten terugbrengt."],
+h_lead:"Websites, webshops en nieuwsbrieven voor Belgische handelaars en kmo's. <b>Eén aanspreekpunt</b>, geen jargon, geen copy-pastesjabloon.",
+h_cta1:"Maak een afspraak",h_reass:"Gratis gesprek van 20 minuten · vrijblijvend",r_cta:"Uw zaak kan <em>de volgende zijn.</em>",h_cta2:"Bekijk de projecten",h_m1:"Beschikbaar voor nieuwe projecten",
+badge:"Gemaakt in Edingen · België · ",
+band:["Websites","Webshops","SEO","Nieuwsbrieven","Online reserveren"],
+n_pricing:"Tarieven",t_eyebrow:"Tarieven",t_title:"<em>Duidelijke</em> prijzen, vóór het eerste gesprek.",
+t1_tag:"Eerste 3 klanten",t1_t:"Lancering",t1_p:"Ik begin net, vandaar deze prijs. In ruil: een Google-recensie, een getuigenis en uw toestemming om het project te tonen.",t1_l1:"Website van één pagina, geschikt voor mobiel",t1_l2:"Reservatielink (telefoon, formulier of uw eigen tool)",t1_l3:"Google-bedrijfsprofiel afgestemd op de website",t1_px:"€\u00a0590",t1_pn:"eenmalig",
+t2_tag:"Lokale zaak",t2_t:"Essentieel",t2_p:"De volledige website van uw zaak, op één pagina.",t2_l1:"Eén taal, geoptimaliseerde foto's",t2_l2:"Contactformulier",t2_l3:"Wettelijke vermeldingen inbegrepen",t2_px:"€\u00a0890",t2_pn:"eenmalig",
+t3_tag:"Om verder te gaan",t3_t:"Compleet",t3_p:"Een website met meerdere pagina's om uw volledige aanbod voor te stellen.",t3_l1:"Tot 5 pagina's, in het Frans en het Nederlands",t3_l2:"Menukaart of gedetailleerde prijzen, fotogalerij",t3_l3:"Reservatieaanvraag",t3_px:"vanaf €\u00a01.290",t3_pn:"tot €\u00a01.490, afhankelijk van het project",
+t4_tag:"Na de lancering",t4_t:"Maandelijks onderhoud",t4_p:"Ik houd uw website up-to-date, u houdt de touwtjes in handen.",t4_l1:"Hosting en domeinnaam",t4_l2:"30 min aanpassingen per maand",t4_l3:"Openingsuren, menukaart, vakantie: één bericht volstaat",t4_px:"vanaf €\u00a029",t4_pn:"per maand, tot €\u00a039",
+tb_tag:"Online verkopen",tb_t:"Webshop",tb_p:"Een Shopify-webshop die klaar is om betalingen te ontvangen, voor zaken die producten verkopen.",tb_l1:"Tot 20 producten, betaling met Bancontact en kaart",tb_l2:"Levering of afhaling in de winkel, wettelijke pagina's voor online verkoop",tb_l3:"1 uur uitleg bij de oplevering",tb_px:"€\u00a01.590",tb_pn:"eenmalig · Shopify-abonnement voor uw rekening",
+t_note:"Prijzen in euro. Aanpassingen buiten het pakket: €\u00a045 per uur. Abonnementen op tools van derden (webshop, e-mailing, apps) lopen op uw naam en zijn voor uw rekening. Gratis offerte, vrijblijvend.",
+t_up:"Een grotere webshop, of een <b>Mailchimp-nieuwsbrief</b> om uw klanten terug te winnen (feestdagen, verjaardagen, nieuwigheden)? De prijs hangt af van uw zaak: offerte na een gesprek van 20 minuten.",t_cta:"Offerte aanvragen",
+o_eyebrow:"Wat ik doe",o_title:"Twee <em>manieren</em> om dichter bij uw klant te komen.",
+o1_tag:"Lokale handelaars",o1_t:"Een website die zin geeft om <em>binnen te stappen.</em>",o1_p:"Kapsalons, restaurants, bars, zelfstandigen: een verzorgde etalage, ontworpen voor mobiel en voor Google.",
+o1_l1:"Website op maat, snel en tweetalig",o1_l2:"Online reservatie of afspraakaanvraag",o1_l3:"Google-bedrijfsprofiel en lokale zichtbaarheid geoptimaliseerd",o1_l4:"Beelden en inhoud klaar voor Instagram",
+o2_tag:"Webshop & nieuwsbrief",o2_t:"Online verkopen, zonder <em>uw avonden op te offeren.</em>",o2_p:"Voor kmo's die op het internet verkopen: een webshop die bezoekers omzet in klanten, en marketing die u kunt meten.",
+o2_l1:"Shopify-webshop, kant-en-klaar",o2_l2:"SEO en GEO: beter zichtbaar op Google en in de antwoorden van AI-assistenten",o2_l3:"Advertenties en resultaatgerichte campagnes",o2_l4:"Mailchimp-nieuwsbrief: opvolging voor de feestdagen, verjaardagen en nieuwigheden",
+o_up:"Zodra de website online staat, kan ik ook <b>uw klanten opnieuw aanschrijven per e-mail</b>: een Mailchimp-nieuwsbrief voor de feestdagen, een verjaardag of een nieuwigheid.",o_upcta:"Praten over nieuwsbrieven",
+w_visit:"Bekijk de website<span class='sr'> Flo Hair Artist (nieuw tabblad)</span>",w_eyebrow:"Projecten",w_title:"Echte zaken, <em>vlak bij huis.</em>",
+w_cur1:"Bekijk de website",w_cur2:"Binnenkort online",
+w1_al:"Bekijk de website van Flo Hair Artist (opent in een nieuw tabblad)",w2_al:"Videovoorbeeld van de website van The Ball, in opbouw",
+sr_new:" (nieuw tabblad)",
+g_title:"In <em>de details.</em>",g_eyebrow:"Voorbeeld van de pagina's",g_label:"Galerij met pagina's van Flo Hair Artist en The Ball",
+g_prev:"Vorige",g_next:"Volgende",g_pause:"Pauze",g_play:"Afspelen",g_pause_l:"Het automatisch doorlopen pauzeren",g_play_l:"Het automatisch doorlopen hervatten",
+w1_m:"Kapsalon · 2026",w1_k:"De website van een kapsalon, met een openingsanimatie op maat.",w1_s:"Live voorbeeld",w1_c1:"Website",w1_c2:"Micro-interacties",w1_c3:"Mobile first",
+w2_m:"Bar-restaurant · Edingen",w2_k:"Website en reservatieaanvragen voor een sportbar-restaurant, met 3D.",w2_s:"In opbouw",w2_c1:"Reservatie",w2_c2:"3D",w2_c3:"FR · NL",
+p_eyebrow:"Hoe het werkt",p_title:"Eenvoudig, snel, <em>zonder verrassingen.</em>",
+p1_t:"We praten",p1_p:"Een gratis gesprek om uw zaak, uw klanten en de gewenste veranderingen te begrijpen.",
+p2_t:"Ik toon het u",p2_p:"Een concreet ontwerp vóór ik begin te bouwen, zodat we samen stijl en inhoud goedkeuren.",
+p3_t:"Online gaan",p3_p:"De website wordt gepubliceerd, gekoppeld aan uw domeinnaam en getest op mobiel en op computer.",
+p4_t:"We gaan verder",p4_p:"Aanpassingen, nieuwe inhoud en daarna een nieuwsbrief om klanten terug te winnen, wanneer u er klaar voor bent.",
+fq_title:"Veelgestelde <em>vragen.</em>",
+fq1:"Hoeveel kost het?",fa1:"Mijn tarieven staan hierboven: van €\u00a0590 (lanceringsprijs) tot €\u00a01.490 voor een website en €\u00a01.590 voor een webshop. De definitieve prijs hangt af van uw project en wordt bevestigd in een schriftelijke offerte, gratis en vrijblijvend, vóór er iets begint.",
+fq2:"Hoe lang duurt het voor mijn website online staat?",fa2:"Een website is meestal in 2 tot 4 weken klaar. De termijn hangt vooral af van uw teksten en foto's en wordt bevestigd in de offerte.",
+fq3:"Ik heb al een website. Kunt u die overnemen?",fa3:"Ja. We bekijken eerst wat goed werkt en wat beter opnieuw gemaakt wordt, en ik zeg u dat eerlijk in plaats van alles voor niets opnieuw op te bouwen.",
+fq4:"Van wie zijn de website en de domeinnaam?",fa4:"De domeinnaam wordt op uw naam geregistreerd, zodat de website van u blijft. Met het maandelijks onderhoud worden hosting en domeinnaam voor u beheerd; ik leg u de opties en hun kostprijs uit voor we kiezen.",
+fq5:"Ik ben niet technisch aangelegd.",fa5:"Dat is net de bedoeling: één aanspreekpunt, eenvoudige uitleg en geen jargon.",
+fq6:"Wat omvat het maandelijks onderhoud?",fa6:"Vanaf €\u00a029 per maand (tot €\u00a039, afhankelijk van de website): hosting, de domeinnaam en 30 minuten aanpassingen per maand, bijvoorbeeld uw openingsuren, menukaart of vakantie. Aanpassingen buiten het pakket worden aangerekend aan €\u00a045 per uur.",
+fq7:"Wat omvat de webshop, en wat betaal ik daarnaast?",fa7:"De Shopify-webshop van €\u00a01.590 omvat tot 20 producten, betaling met Bancontact en kaart, levering of afhaling in de winkel, de wettelijke pagina's voor online verkoop en 1 uur uitleg bij de oplevering. Het Shopify-abonnement blijft op uw naam en voor uw rekening: ik geef u het bedrag voor we starten.",
+fq8:"Kunt u mijn nieuwsbrief beheren?",fa8:"Ja, met Mailchimp: ik zet uw nieuwsbrief en uw klantenopvolging op, bijvoorbeeld voor de feestdagen, een verjaardag of een nieuwigheid. Het Mailchimp-abonnement is voor uw rekening en mijn dienst wordt op offerte geprijsd. Uw contacten moeten ermee hebben ingestemd uw e-mails te ontvangen; ik leg u uit hoe u dat aanpakt.",
+a_eyebrow:"Over mij",
+a_text:"Ik ben Nathan, oprichter van Vicino AI in Edingen. Vicino betekent <em>dichtbij</em> in het Italiaans, en dat is precies wat ik verkoop: een website of webshop gemaakt door iemand uit de buurt, die uw klanten kent omdat hij ze elke dag tegenkomt. Opgeleid in e-business aan de EPHEC zet ik die tools in voor de zaken van hier, zonder jargon en zonder tussenpersoon.",
+a_f1:"Gevestigd in Edingen",a_f2:"E-business · EPHEC",a_f3:"Français · English",
+c_title:"Zullen we <em>praten?</em>",c_lead:"Vertel me in enkele regels wat u wilt verbeteren. Ik neem contact met u op voor een gesprek van twintig minuten, vrijblijvend.",
+c_info:"Edingen, België · Français · English{{phoneSep}}",
+f_hp:"Niet invullen",f_name:"Uw naam",f_mail:"Uw e-mailadres",f_tel:"Telefoon (optioneel)",f_type:"Soort project",f_msg:"Uw project in enkele woorden",
+f_o1:"Lokale zaak",f_o2:"Webshop / kmo",f_o3:"Andere",f_send:"Verzenden",
+f_src:"Hoe hebt u mij leren kennen? (optioneel)",f_s0:"—",f_s1:"Zoeken op Google",f_s2:"Mond-tot-mondreclame",f_s3:"Beurs, evenement",f_s4:"Partner, netwerk",f_s5:"Andere",
+b_title:"Boek <em>een gesprek</em>",b_sub:"{{bookSub}}",b_days_al:"Beschikbare dagen",b_slots_al:"Beschikbare tijdstippen",b_change:"Wijzigen",b_confirm:"{{bConfirm}}",
+f_note:"{{formNote}}",
+f_legal:"Door dit bericht te verzenden, gaat u ermee akkoord dat uw gegevens worden gebruikt om uw aanvraag te beantwoorden. <a href=\"#confidentialite\" data-dlg=\"confidentialite\">Privacybeleid</a>.",
+f_after:"Uw e-mailprogramma zou moeten openen. Zo niet, schrijf dan rechtstreeks naar <b>{{email}}</b>.",f_copy:"Adres kopiëren",f_copied:"Adres gekopieerd ✓",
+ft_tag:"Een website die verkoopt, een zaak die draait.",ft_legal:"Wettelijke vermeldingen",ft_priv:"Privacy",lg_close:"Sluiten ✕",
+lg1_t:"Wettelijke vermeldingen",
+lg1_b:"<h3>Uitgever van de website</h3>{{ident}}<h3>Intellectuele eigendom</h3><p>De teksten, het logo en de lay-out van deze website behoren toe aan Vicino AI. De websites die in de sectie Projecten worden getoond, behoren toe aan hun respectieve eigenaars. Elke reproductie zonder schriftelijke toestemming is verboden.</p><h3>Aansprakelijkheid</h3><p>De informatie op deze website is indicatief en kan wijzigen. De website bevat links naar websites van derden, waarvoor Vicino AI niet verantwoordelijk is.</p><h3>Toepasselijk recht</h3><p>Op deze website is het Belgische recht van toepassing. Bij een geschil zijn de Belgische rechtbanken bevoegd, tenzij de wet anders bepaalt.</p>",
+lg2_t:"Privacybeleid",
+lg2_b:"<p>Deze pagina legt uit welke persoonsgegevens via deze website worden verzameld en hoe ze worden gebruikt, in overeenstemming met de Algemene Verordening Gegevensbescherming (AVG).</p><h3>Verwerkingsverantwoordelijke</h3><p>Nathan Moitié (Vicino AI), wiens gegevens vermeld staan in de <a href=\"#mentions\" data-dlg=\"mentions\">wettelijke vermeldingen</a>. Contact: <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Verzamelde gegevens</h3><p>Uitsluitend wat u zelf verstuurt, via het contactformulier of per e-mail: naam, e-mailadres, telefoonnummer (optioneel) en de inhoud van uw bericht{{crmData}}.</p><h3>Waarom en op welke grondslag</h3><p>Om uw aanvraag te beantwoorden en, indien nodig, een offerte op te stellen (precontractuele maatregelen op uw verzoek, art. 6.1.b AVG), en nadien onze zakelijke relatie op te volgen (gerechtvaardigd belang, art. 6.1.f).</p><h3>Wie heeft toegang</h3><p>Alleen de verantwoordelijke van de website. De e-mailaanbieder die uw berichten ontvangt (Google Workspace) treedt op als technisch verwerker. De host van de website (GitHub Pages) ontvangt de IP-adressen van bezoekers in zijn technische logbestanden. Beide aanbieders zijn gevestigd in de Verenigde Staten, waardoor gegevens buiten de Europese Unie kunnen worden verwerkt. {{crmWho}} Uw gegevens worden niet verkocht en niet gedeeld voor commerciële doeleinden.</p><h3>Hoe lang</h3><p>Gesprekken die tot niets leiden, worden na {{retention}} verwijderd. Als we samenwerken, worden de gegevens die nodig zijn voor het contract en voor de boekhoudkundige en wettelijke verplichtingen bewaard zolang de wet dat vereist.</p><h3>Uw rechten</h3><p>U kunt toegang tot uw gegevens vragen, de verbetering of het wissen ervan, de beperking van de verwerking, of u ertegen verzetten, door te schrijven naar <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Klacht</h3><p>U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit: Drukpersstraat 35, 1000 Brussel, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.gegevensbeschermingsautoriteit.be\" target=\"_blank\" rel=\"noopener\">gegevensbeschermingsautoriteit.be</a>.</p><h3>Cookies en trackers</h3><p>Deze website gebruikt geen advertentiecookies en geen tool voor bezoekersmeting. Ze laadt geen lettertypen, scripts of statistieken van externe diensten.</p>"
+}
+};
 /*END-DATA*/
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer:fine)').matches;
 const docEl=document.documentElement;
 const STATIC=docEl.hasAttribute('data-static'); /* version en ligne : une page par langue, pas de bascule JS */
-let lang=STATIC?(docEl.lang==='en'?'en':'fr'):((navigator.language||'fr').toLowerCase().startsWith('en')?'en':'fr');
-if(!STATIC){try{const s=localStorage.getItem('vl');if(s==='fr'||s==='en')lang=s}catch(e){}}
+const LANGS=['fr','en','nl'];
+const pickLang=v=>{v=String(v||'').toLowerCase();return LANGS.find(x=>v.startsWith(x))||'fr'};
+let lang=STATIC?pickLang(docEl.lang):pickLang(navigator.language);
+if(!STATIC){try{const s=localStorage.getItem('vl');if(LANGS.includes(s))lang=s}catch(e){}}
 const idle=cb=>('requestIdleCallback' in window)?requestIdleCallback(cb,{timeout:1500}):setTimeout(cb,300);
 
 /* découpe les titres en mots masqués (sans casser les <em>) */
@@ -1207,7 +1297,15 @@ if(!reduce&&fine){
         taken:'That slot has just been taken: please pick another one.',
         limit:'You’ve already sent several messages. Try again in an hour or write directly to ',
         err:'Sending failed. Your email app is opening with the message ready.',
-        recap:(n,d,h)=>n+'-minute call on <b>'+d+' at '+h+'</b>'+(crmOn?'':' · to be confirmed by email'),pick:'Pick a day, then a time (Belgian time).',none:'No free slot at the moment: please use the form.',slot:'Preferred slot: '}
+        recap:(n,d,h)=>n+'-minute call on <b>'+d+' at '+h+'</b>'+(crmOn?'':' · to be confirmed by email'),pick:'Pick a day, then a time (Belgian time).',none:'No free slot at the moment: please use the form.',slot:'Preferred slot: '},
+    nl:{busy:'Bezig met verzenden…',booking:'Reservatie bezig…',ok:'Bedankt! Uw bericht is aangekomen. Ik neem snel contact met u op.',
+        booked:(d,h)=>'Gereserveerd! Tot dan op '+d+' om '+h+'. U ontvangt een bevestiging per e-mail.',
+        requested:(d,h)=>'Aanvraag verstuurd voor '+d+' om '+h+'. Ik bevestig de afspraak zeer snel per e-mail.',
+        invalid:'Controleer uw naam, e-mailadres en bericht en probeer het opnieuw.',needTel:'Geef uw telefoonnummer op zodat ik u kan bellen.',
+        taken:'Dit tijdstip is net bezet: kies een ander.',
+        limit:'U hebt al meerdere berichten verstuurd. Probeer het over een uur opnieuw of schrijf rechtstreeks naar ',
+        err:'Het verzenden is mislukt. Uw e-mailprogramma opent met het bericht klaar.',
+        recap:(n,d,h)=>'Gesprek van '+n+' minuten op <b>'+d+' om '+h+'</b>'+(crmOn?'':' · te bevestigen per e-mail'),pick:'Kies een dag en daarna een uur (Belgische tijd).',none:'Momenteel geen vrij tijdstip: gebruik het formulier.',slot:'Gewenst tijdstip: '}
   };
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   async function rpc(fn,body){
@@ -1223,7 +1321,7 @@ if(!reduce&&fine){
   const addD=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
   const mins=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
   const hmOf=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-  const loc=()=>lang==='en'?'en-GB':'fr-BE';
+  const loc=()=>pt(lang,'fr-BE','en-GB','nl-BE');
   const fmtJour=d=>new Date(d+'T12:00:00Z').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
 
   let dispo=null,occ=[],days=[],dSel=null,sel=null; /* sel = {s:ISO, h:'09:20', d:'YYYY-MM-DD'} */
@@ -1293,7 +1391,7 @@ if(!reduce&&fine){
   function legacyCopy(txt){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
   function viaMail(f){
     const c=CONTACT_INFO,m=M[lang];
-    const sub=encodeURIComponent(sel?(lang==='en'?'Vicino AI — Call request, ':'Vicino AI — Demande d’appel, ')+fmtJour(sel.d)+' '+sel.h:'Vicino AI — '+f.t.selectedOptions[0].textContent);
+    const sub=encodeURIComponent(sel?pt(lang,'Vicino AI — Demande d’appel, ','Vicino AI — Call request, ','Vicino AI — Gespreksaanvraag, ')+fmtJour(sel.d)+' '+sel.h:'Vicino AI — '+f.t.selectedOptions[0].textContent);
     const lines=[f.m.value,'','— '+f.n.value+' ('+f.e.value+')'];
     if(f.p.value.trim())lines.push('Tél. / Phone : '+f.p.value.trim());
     if(sel)lines.push(m.slot+fmtJour(sel.d)+' '+sel.h);
@@ -1380,14 +1478,14 @@ if(!reduce&&fine){
   const root=document.getElementById('cf');if(!root)return;
   const stage=document.getElementById('cfStage'),capEl=document.getElementById('cfCap'),pp=document.getElementById('cfPP');
   const SL=[
-    {src:'img/g1.jpg',p:'Flo Hair Artist',fr:'Accueil',en:'Home'},
-    {src:'img/g2.jpg',p:'The Ball',fr:'Accueil',en:'Home'},
-    {src:'img/g3.jpg',p:'Flo Hair Artist',fr:'La carte',en:'The menu'},
-    {src:'img/g4.jpg',p:'The Ball',fr:'Le Spritz',en:'The Spritz'},
-    {src:'img/g5.jpg',p:'Flo Hair Artist',fr:'La galerie',en:'The gallery'},
-    {src:'img/g6.jpg',p:'The Ball',fr:'La carte',en:'The menu'},
-    {src:'img/g7.jpg',p:'Flo Hair Artist',fr:'Les avis',en:'Reviews'},
-    {src:'img/g8.jpg',p:'The Ball',fr:'Le burger en 3D',en:'The 3D burger'}
+    {src:'img/g1.jpg',p:'Flo Hair Artist',fr:'Accueil',en:'Home',nl:'Startpagina'},
+    {src:'img/g2.jpg',p:'The Ball',fr:'Accueil',en:'Home',nl:'Startpagina'},
+    {src:'img/g3.jpg',p:'Flo Hair Artist',fr:'La carte',en:'The menu',nl:'De menukaart'},
+    {src:'img/g4.jpg',p:'The Ball',fr:'Le Spritz',en:'The Spritz',nl:'De Spritz'},
+    {src:'img/g5.jpg',p:'Flo Hair Artist',fr:'La galerie',en:'The gallery',nl:'De galerij'},
+    {src:'img/g6.jpg',p:'The Ball',fr:'La carte',en:'The menu',nl:'De menukaart'},
+    {src:'img/g7.jpg',p:'Flo Hair Artist',fr:'Les avis',en:'Reviews',nl:'De recensies'},
+    {src:'img/g8.jpg',p:'The Ball',fr:'Le burger en 3D',en:'The 3D burger',nl:'De 3D-burger'}
   ];
   const count=SL.length,R=Math.max(1,Math.min(6,Math.floor(count/2)-1));
   const MOVE=.45,DWELL=2.55,HOLD=4; /* 3 s par image : 2,55 s d'arrêt + 0,45 s de glissement ; pause de 4 s après une action manuelle */
@@ -1427,14 +1525,14 @@ if(!reduce&&fine){
     if(idx!==shown){shown=idx;caption()}
   }
   function caption(){
-    const l=docEl.lang==='en'?'en':'fr',t=T[l],s=SL[shown<0?0:shown];
+    const l=pickLang(docEl.lang),t=T[l],s=SL[shown<0?0:shown];
     capEl.innerHTML=`<b>${s.p}</b><span>${s[l]}</span><span>${String(shown+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}</span>`;
     cards.forEach((c,i)=>c.img.alt=SL[i].p+' — '+SL[i][l]);
     root.querySelector('.prev').setAttribute('aria-label',t.g_prev);root.querySelector('.next').setAttribute('aria-label',t.g_next);
   }
   /* pause / lecture : obligatoire pour une animation automatique de plus de 5 s (WCAG 2.2.2) */
   function sync(){
-    const t=T[docEl.lang==='en'?'en':'fr'];
+    const t=T[pickLang(docEl.lang)];
     pp.dataset.state=paused?'paused':'playing';
     pp.setAttribute('aria-label',paused?t.g_play_l:t.g_pause_l);
     pp.querySelector('span').textContent=paused?t.g_play:t.g_pause;
@@ -1663,9 +1761,9 @@ if(document.readyState==='complete')wavePlease();else addEventListener('load',wa
   function count(el){
     if(el._busy)return;
     const txt=el.textContent,m=txt.match(/\d[\d\s\u00a0,.]*\d|\d/);if(!m)return;
-    const raw=m[0],sep=/\u00a0| /.test(raw)?' ':(/,/.test(raw)?',':''),n=parseInt(raw.replace(/\D/g,''),10);
+    const raw=m[0],sep=/\u00a0| /.test(raw)?' ':(/,/.test(raw)?',':(/\./.test(raw)?'.':'')),n=parseInt(raw.replace(/\D/g,''),10);
     const pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length);
-    const fmt=v=>{let s=String(v);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,sep===','?',':'\u00a0');return pre+s+post};
+    const fmt=v=>{let s=String(v);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,sep===','?',':sep==='.'?'.':'\u00a0');return pre+s+post};
     const d=1500,s0=performance.now();let last=txt;el._busy=true;
     (function st(now){
       if(el.textContent!==last){el._busy=false;return} /* langue changée : on laisse faire */
