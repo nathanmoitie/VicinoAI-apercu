@@ -2,8 +2,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vicino AI · Sites web &amp; e-commerce à Enghien, Belgique</title>
-<meta name="claude:search" content="Editorial, poster-style one-page website for Vicino AI, a one-person web and automation studio in Enghien, Belgium. Oversized type, black / paper / terracotta sections that change colour as you scroll, crossing marquee bands, two client sites shown as videos, French and English toggle. Similar to a design studio portfolio.">
-<meta name="description" content="Studio web à Enghien : sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. Un seul interlocuteur.">
+<meta name="claude:search" content="Editorial, poster-style one-page website for Vicino AI, a one-person web studio in Enghien, Belgium. Oversized type, black / paper / terracotta sections that change colour as you scroll, crossing marquee bands, two client sites shown as videos, French and English toggle. Similar to a design studio portfolio.">
+<meta name="description" content="Studio web à Enghien : sites vitrines, boutiques en ligne et newsletters e-mail pour les commerçants et PME de Belgique. Un seul interlocuteur.">
 <meta name="theme-color" content="#0c0b0a">
 <meta name="robots" content="noindex">
 <script>document.documentElement.classList.add("js")</script>
@@ -196,6 +196,22 @@ section{position:relative;padding:clamp(80px,11vw,170px) 0}
 .trow .px b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.3rem,4.6vw,4.2rem);line-height:1;white-space:nowrap;letter-spacing:-.02em}
 .trow:hover .px b{color:var(--terra)}
 .tnote{max-width:68ch;margin-top:clamp(1.2rem,2.4vw,2rem);font-size:.95rem}
+/* TARIFS : effet d'entrée */
+#tarifs{overflow:clip;isolation:isolate}
+#tarifs .wrap{position:relative;z-index:1}
+.tbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
+#tarifs.live .tbg{opacity:1}
+.teuro{position:absolute;right:-4vw;top:8%;z-index:0;pointer-events:none;font-family:var(--serif);font-style:italic;font-size:clamp(22rem,58vw,62rem);line-height:.8;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--lo) 62%,transparent);opacity:0;transform:translate3d(0,calc((var(--sp,0) - .5)*-18%),0) rotate(calc(-8deg + var(--sp,0)*10deg)) scale(.85);transition:opacity 1.6s var(--ease);will-change:transform}
+#tarifs.live .teuro{opacity:.85}
+.js .trow.fade{transform:translateY(46px) scale(.985);transition-duration:1s;transition-delay:calc(var(--i,0)*120ms)}
+.js .trow.fade.in{transform:none}
+.js .trow .px b{display:inline-block;opacity:0;transform:translateX(30px) scale(.75);transform-origin:right center;transition:opacity .7s var(--ease),transform .9s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*120ms + .25s)}
+.js .trow.in .px b{opacity:1;transform:none}
+.trow.hot .tag::before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-right:.7rem;border-radius:50%;background:var(--lo);box-shadow:0 0 0 0 color-mix(in srgb,var(--lo) 60%,transparent);animation:hotp 2s infinite}
+@keyframes hotp{70%{box-shadow:0 0 0 .8rem transparent}100%{box-shadow:0 0 0 0 transparent}}
+.trow::after{content:"";position:absolute;left:0;top:-1.5px;height:1.5px;width:100%;background:var(--lo);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*120ms + .1s)}
+.trow.in::after{transform:scaleX(1);opacity:0;transition:transform 1.1s var(--ease),opacity .6s 1.1s}
+@media(prefers-reduced-motion:reduce){.tbg,.teuro{display:none}.trow.hot .tag::before{animation:none}.js .trow .px b{opacity:1;transform:none;transition:none}.trow::after{display:none}}
 .upsell{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:clamp(1.6rem,3vw,2.6rem)}
 .upsell p{max-width:62ch;font-size:clamp(1.15rem,1.9vw,1.55rem);letter-spacing:-.015em;line-height:1.3}
 .upsell p b{font-weight:600}
@@ -479,7 +495,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     </div>
     <div class="hero-bot">
       <div class="fade" style="--i:1">
-        <p class="lead" data-i="h_lead">Sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.</p>
+        <p class="lead" data-i="h_lead">Sites vitrines, boutiques en ligne et newsletters pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.</p>
         <div class="cta">
           <a href="#contact" class="btn pri pulse mag"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
           <a href="#realisations" class="btn mag"><span data-i="h_cta2">Voir les projets</span></a>
@@ -514,30 +530,32 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <article class="orow fade">
         <span class="no">02</span>
         <div>
-          <span class="tag mono mute" data-i="o2_tag">E-commerce &amp; automatisation</span>
+          <span class="tag mono mute" data-i="o2_tag">E-commerce &amp; newsletter</span>
           <h3 data-i="o2_t">Vendre en ligne, sans y passer <em>vos soirées.</em></h3>
         </div>
         <div class="col2">
           <p class="d mute" data-i="o2_p">Pour les PME qui vendent sur internet : une boutique pensée pour convertir, un marketing qu'on peut mesurer.</p>
-          <ul><li data-i="o2_l1">Boutique Shopify clé en main</li><li data-i="o2_l2">SEO et GEO : être mieux visible sur Google et dans les réponses des IA</li><li data-i="o2_l3">Publicités et campagnes orientées résultats</li><li data-i="o2_l4">Automatisations (relances, tri des demandes, rapports)</li></ul>
+          <ul><li data-i="o2_l1">Boutique Shopify clé en main</li><li data-i="o2_l2">SEO et GEO : être mieux visible sur Google et dans les réponses des IA</li><li data-i="o2_l3">Publicités et campagnes orientées résultats</li><li data-i="o2_l4">Newsletter Mailchimp : relances pour les fêtes, anniversaires, nouveautés</li></ul>
         </div>
       </article>
     </div>
     <div class="upsell fade">
-      <p data-i="o_up">Une fois le site en ligne, on peut aussi <b>automatiser ce qui vous prend du temps</b> : réponses aux demandes, suivi des clients, rapports.</p>
-      <a href="#contact" class="btn pri mag"><span data-i="o_upcta">Parler d'automatisation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+      <p data-i="o_up">Une fois le site en ligne, on peut aussi <b>relancer vos clients par e-mail</b> : une newsletter Mailchimp pour les fêtes, un anniversaire, une nouveauté.</p>
+      <a href="#contact" class="btn pri mag"><span data-i="o_upcta">Parler newsletter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
 
 <section id="tarifs" data-theme="paper">
+  <canvas class="tbg" aria-hidden="true"></canvas>
+  <span class="teuro" aria-hidden="true">€</span>
   <div class="wrap">
     <div class="sec-h">
       <h2 class="big" data-split="" data-i="t_title">Des prix <em>clairs,</em> avant le premier appel.</h2>
       <span class="mono" data-i="t_eyebrow">Tarifs</span>
     </div>
     <div class="rows">
-      <article class="orow trow fade">
+      <article class="orow trow hot fade">
         <div>
           <span class="tag mono mute" data-i="t1_tag">3 premiers clients</span>
           <h3 data-i="t1_t">Lancement</h3>
@@ -595,7 +613,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     </div>
     <p class="tnote mute fade" data-i="t_note">Prix en euros. Retouches en plus du forfait : 45 € de l'heure. Les abonnements d'outils tiers (boutique en ligne, e-mailing, applications) sont à votre nom et à votre charge. Devis gratuit et sans engagement.</p>
     <div class="upsell fade">
-      <p data-i="t_up">Une boutique plus grande, ou une <b>relance de vos clients par e-mail</b> (newsletter, e-mails automatiques) ? Le prix dépend de votre commerce : devis après un appel de 20 minutes.</p>
+      <p data-i="t_up">Une boutique plus grande, ou une <b>newsletter Mailchimp</b> pour relancer vos clients (fêtes, anniversaires, nouveautés) ? Le prix dépend de votre commerce : devis après un appel de 20 minutes.</p>
       <a href="#contact" class="btn pri mag"><span data-i="t_cta">Demander un devis</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
@@ -664,11 +682,11 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <div class="step"><span class="n">1</span><h3 data-i="p1_t">On se parle</h3><p data-i="p1_p">Un appel gratuit pour comprendre votre activité, vos clients et ce que vous voulez changer.</p></div>
       <div class="step"><span class="n">2</span><h3 data-i="p2_t">Je vous montre</h3><p data-i="p2_p">Une maquette concrète avant de construire, pour valider le style et les contenus ensemble.</p></div>
       <div class="step"><span class="n">3</span><h3 data-i="p3_t">Mise en ligne</h3><p data-i="p3_p">Le site est publié, relié à votre nom de domaine et testé sur mobile et sur ordinateur.</p></div>
-      <div class="step"><span class="n">4</span><h3 data-i="p4_t">On continue</h3><p data-i="p4_p">Ajustements, nouveaux contenus, puis automatisations quand vous êtes prêt.</p></div>
+      <div class="step"><span class="n">4</span><h3 data-i="p4_t">On continue</h3><p data-i="p4_p">Ajustements, nouveaux contenus, puis newsletter pour relancer vos clients quand vous êtes prêt.</p></div>
     </div>
     <div class="faq fade" id="faq">
       <h3 class="big" data-i="fq_title">Questions <em>fréquentes.</em></h3>
-      <details><summary><span data-i="fq1">Combien ça coûte ?</span><i aria-hidden="true"></i></summary><p data-i="fa1">Cela dépend du projet : nombre de pages, réservation en ligne, boutique, automatisations. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.</p></details>
+      <details><summary><span data-i="fq1">Combien ça coûte ?</span><i aria-hidden="true"></i></summary><p data-i="fa1">Cela dépend du projet : nombre de pages, réservation en ligne, boutique, newsletter. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.</p></details>
       <details><summary><span data-i="fq2">Combien de temps pour avoir mon site ?</span><i aria-hidden="true"></i></summary><p data-i="fa2">Un site vitrine se construit généralement en 2 à 4 semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.</p></details>
       <details><summary><span data-i="fq3">J'ai déjà un site, vous pouvez le reprendre ?</span><i aria-hidden="true"></i></summary><p data-i="fa3">Oui. On regarde d'abord ce qui fonctionne et ce qui mérite d'être refait, et je vous le dis franchement plutôt que de tout reconstruire pour rien.</p></details>
       <details><summary><span data-i="fq4">Le site et le nom de domaine seront à qui ?</span><i aria-hidden="true"></i></summary><p data-i="fa4">Le nom de domaine se prend à votre nom, pour que le site reste le vôtre. Je vous explique les options d'hébergement et leur coût avant de choisir.</p></details>
@@ -819,15 +837,15 @@ const T={
 fr:{
 nav_label:"Navigation principale",n_lang:"Langue",sk:"Aller au contenu",menu_open:"Ouvrir le menu",menu_close:"Fermer le menu",
 m_title:"Vicino AI · Sites web & e-commerce à Enghien, Belgique",
-m_desc:"Studio web à Enghien : sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. Un seul interlocuteur.",
+m_desc:"Studio web à Enghien : sites vitrines, boutiques en ligne et newsletters e-mail pour les commerçants et PME de Belgique. Un seul interlocuteur.",
 n_offers:"Offres",n_work:"Projets",n_process:"Méthode",n_about:"À propos",n_cta:"Prendre rendez-vous",
 h_k1:"Studio web · Enghien, Belgique",h_k2:"Vicino = « proche » en italien",
 h_title:"Plus <em>près</em><span class='l2'>de vos clients.</span>",
-h_pre:"Je crée",h_cyc:["le site de votre salon.","la boutique qui vend la nuit.","l'assistant qui répond à vos mails."],
-h_lead:"Sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.",
+h_pre:"Je crée",h_cyc:["le site de votre salon.","la boutique qui vend la nuit.","la newsletter qui ramène vos clients."],
+h_lead:"Sites vitrines, boutiques en ligne et newsletters pour les commerçants et PME de Belgique. <b>Un seul interlocuteur</b>, pas de jargon, pas de modèle copié-collé.",
 h_cta1:"Prendre rendez-vous",h_reass:"Appel gratuit de 20 minutes · sans engagement",r_cta:"Votre commerce pourrait être <em>le prochain.</em>",h_cta2:"Voir les projets",h_m1:"Disponible pour de nouveaux projets",
 badge:"Fait à Enghien · Belgique · ",
-band:["Sites web","Boutiques en ligne","SEO","Automatisations","Réservation en ligne"],
+band:["Sites web","Boutiques en ligne","SEO","Newsletters","Réservation en ligne"],
 n_pricing:"Tarifs",t_eyebrow:"Tarifs",t_title:"Des prix <em>clairs,</em> avant le premier appel.",
 t1_tag:"3 premiers clients",t1_t:"Lancement",t1_p:"Je démarre, d'où ce prix. En échange : un avis Google, un témoignage et l'accord de présenter le projet.",t1_l1:"Site d'une page, adapté au mobile",t1_l2:"Lien de réservation (téléphone, formulaire ou votre outil)",t1_l3:"Fiche Google alignée sur le site",t1_px:"590 €",t1_pn:"une fois",
 t2_tag:"Commerce local",t2_t:"Essentiel",t2_p:"Le site complet d'un commerce, sur une seule page.",t2_l1:"Une langue, photos optimisées",t2_l2:"Formulaire de contact",t2_l3:"Mentions légales incluses",t2_px:"890 €",t2_pn:"une fois",
@@ -835,13 +853,13 @@ t3_tag:"Pour aller plus loin",t3_t:"Complet",t3_p:"Un site de plusieurs pages po
 t4_tag:"Après la mise en ligne",t4_t:"Suivi mensuel",t4_p:"Je garde votre site à jour, vous gardez la main.",t4_l1:"Hébergement et nom de domaine",t4_l2:"30 min de mises à jour par mois",t4_l3:"Horaires, carte, congés : un message suffit",t4_px:"dès 29 €",t4_pn:"par mois, jusqu'à 39 €",
 tb_tag:"Vendre en ligne",tb_t:"Boutique en ligne",tb_p:"Une boutique Shopify prête à encaisser, pour les commerces qui vendent des produits.",tb_l1:"Jusqu'à 20 produits, paiement Bancontact et carte",tb_l2:"Livraison ou retrait en magasin, pages légales de vente en ligne",tb_l3:"1 h de prise en main",tb_px:"1 590 €",tb_pn:"une fois · abonnement Shopify à votre charge",
 t_note:"Prix en euros. Retouches en plus du forfait : 45 € de l'heure. Les abonnements d'outils tiers (boutique en ligne, e-mailing, applications) sont à votre nom et à votre charge. Devis gratuit et sans engagement.",
-t_up:"Une boutique plus grande, ou une <b>relance de vos clients par e-mail</b> (newsletter, e-mails automatiques) ? Le prix dépend de votre commerce : devis après un appel de 20 minutes.",t_cta:"Demander un devis",
+t_up:"Une boutique plus grande, ou une <b>newsletter Mailchimp</b> pour relancer vos clients (fêtes, anniversaires, nouveautés) ? Le prix dépend de votre commerce : devis après un appel de 20 minutes.",t_cta:"Demander un devis",
 o_eyebrow:"Ce que je fais",o_title:"Deux <em>façons</em> de vous rapprocher du client.",
 o1_tag:"Commerces locaux",o1_t:"Un site qui donne envie de <em>pousser la porte.</em>",o1_p:"Salons, restaurants, bars, indépendants : une vitrine soignée, pensée pour le mobile et pour Google.",
 o1_l1:"Site vitrine sur mesure, rapide, bilingue",o1_l2:"Réservation ou demande de rendez-vous en ligne",o1_l3:"Fiche Google et présence locale optimisées",o1_l4:"Visuels et contenus prêts pour Instagram",
-o2_tag:"E-commerce & automatisation",o2_t:"Vendre en ligne, sans y passer <em>vos soirées.</em>",o2_p:"Pour les PME qui vendent sur internet : une boutique pensée pour convertir, un marketing qu'on peut mesurer.",
-o2_l1:"Boutique Shopify clé en main",o2_l2:"SEO et GEO : être mieux visible sur Google et dans les réponses des IA",o2_l3:"Publicités et campagnes orientées résultats",o2_l4:"Automatisations (relances, tri des demandes, rapports)",
-o_up:"Une fois le site en ligne, on peut aussi <b>automatiser ce qui vous prend du temps</b> : réponses aux demandes, suivi des clients, rapports.",o_upcta:"Parler d'automatisation",
+o2_tag:"E-commerce & newsletter",o2_t:"Vendre en ligne, sans y passer <em>vos soirées.</em>",o2_p:"Pour les PME qui vendent sur internet : une boutique pensée pour convertir, un marketing qu'on peut mesurer.",
+o2_l1:"Boutique Shopify clé en main",o2_l2:"SEO et GEO : être mieux visible sur Google et dans les réponses des IA",o2_l3:"Publicités et campagnes orientées résultats",o2_l4:"Newsletter Mailchimp : relances pour les fêtes, anniversaires, nouveautés",
+o_up:"Une fois le site en ligne, on peut aussi <b>relancer vos clients par e-mail</b> : une newsletter Mailchimp pour les fêtes, un anniversaire, une nouveauté.",o_upcta:"Parler newsletter",
 w_visit:"Voir le site<span class='sr'> Flo Hair Artist (nouvel onglet)</span>",w_eyebrow:"Projets",w_title:"De vrais commerces, <em>près de chez moi.</em>",
 w_cur1:"Voir le site",w_cur2:"Bientôt en ligne",
 w1_al:"Voir le site Flo Hair Artist (s'ouvre dans un nouvel onglet)",w2_al:"Aperçu vidéo du site The Ball, en cours de réalisation",
@@ -854,9 +872,9 @@ p_eyebrow:"Comment ça se passe",p_title:"Simple, rapide, <em>sans surprise.</em
 p1_t:"On se parle",p1_p:"Un appel gratuit pour comprendre votre activité, vos clients et ce que vous voulez changer.",
 p2_t:"Je vous montre",p2_p:"Une maquette concrète avant de construire, pour valider le style et les contenus ensemble.",
 p3_t:"Mise en ligne",p3_p:"Le site est publié, relié à votre nom de domaine et testé sur mobile et sur ordinateur.",
-p4_t:"On continue",p4_p:"Ajustements, nouveaux contenus, puis automatisations quand vous êtes prêt.",
+p4_t:"On continue",p4_p:"Ajustements, nouveaux contenus, puis newsletter pour relancer vos clients quand vous êtes prêt.",
 fq_title:"Questions <em>fréquentes.</em>",
-fq1:"Combien ça coûte ?",fa1:"Cela dépend du projet : nombre de pages, réservation en ligne, boutique, automatisations. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.",
+fq1:"Combien ça coûte ?",fa1:"Cela dépend du projet : nombre de pages, réservation en ligne, boutique, newsletter. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.",
 fq2:"Combien de temps pour avoir mon site ?",fa2:"Un site vitrine se construit généralement en 2 à 4 semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.",
 fq3:"J'ai déjà un site, vous pouvez le reprendre ?",fa3:"Oui. On regarde d'abord ce qui fonctionne et ce qui mérite d'être refait, et je vous le dis franchement plutôt que de tout reconstruire pour rien.",
 fq4:"Le site et le nom de domaine seront à qui ?",fa4:"Le nom de domaine se prend à votre nom, pour que le site reste le vôtre. Je vous explique les options d'hébergement et leur coût avant de choisir.",
@@ -882,15 +900,15 @@ lg2_b:"<p>Cette page explique quelles données personnelles sont collectées via
 en:{
 nav_label:"Main navigation",n_lang:"Language",sk:"Skip to content",menu_open:"Open menu",menu_close:"Close menu",
 m_title:"Vicino AI · Websites & e-commerce in Enghien, Belgium",
-m_desc:"Web studio in Enghien, Belgium: showcase sites, online shops and automations for Belgian shopkeepers and small businesses. One point of contact.",
+m_desc:"Web studio in Enghien, Belgium: showcase sites, online shops and e-mail newsletters for Belgian shopkeepers and small businesses. One point of contact.",
 n_offers:"Services",n_work:"Work",n_process:"Process",n_about:"About",n_cta:"Book a call",
 h_k1:"Web studio · Enghien, Belgium",h_k2:"Vicino = “close” in Italian",
 h_title:"<em>Closer</em><span class='l2'>to your customers.</span>",
-h_pre:"I build",h_cyc:["your salon's website.","the shop that sells at night.","the assistant that answers your emails."],
-h_lead:"Websites, online shops and automations for Belgian shopkeepers and small businesses. <b>One point of contact</b>, no jargon, no copy-paste template.",
+h_pre:"I build",h_cyc:["your salon's website.","the shop that sells at night.","the newsletter that brings customers back."],
+h_lead:"Websites, online shops and newsletters for Belgian shopkeepers and small businesses. <b>One point of contact</b>, no jargon, no copy-paste template.",
 h_cta1:"Book a call",h_reass:"Free 20-minute call · no strings attached",r_cta:"Your business could be <em>next.</em>",h_cta2:"See the work",h_m1:"Open to new projects",
 badge:"Made in Enghien · Belgium · ",
-band:["Websites","Online shops","SEO","Automations","Online booking"],
+band:["Websites","Online shops","SEO","Newsletters","Online booking"],
 n_pricing:"Pricing",t_eyebrow:"Pricing",t_title:"<em>Clear</em> prices, before the first call.",
 t1_tag:"First 3 clients",t1_t:"Launch",t1_p:"I'm just starting out, hence this price. In return: a Google review, a testimonial and your OK to show the project.",t1_l1:"One-page site, mobile-friendly",t1_l2:"Booking link (phone, form or your own tool)",t1_l3:"Google profile aligned with the site",t1_px:"€590",t1_pn:"one-off",
 t2_tag:"Local business",t2_t:"Essential",t2_p:"A business's full site on a single page.",t2_l1:"One language, optimised photos",t2_l2:"Contact form",t2_l3:"Legal notices included",t2_px:"€890",t2_pn:"one-off",
@@ -898,13 +916,13 @@ t3_tag:"Going further",t3_t:"Complete",t3_p:"A multi-page site to present your w
 t4_tag:"After launch",t4_t:"Monthly care",t4_p:"I keep your site up to date, you stay in control.",t4_l1:"Hosting and domain name",t4_l2:"30 min of updates per month",t4_l3:"Opening hours, menu, holidays: one message is enough",t4_px:"from €29",t4_pn:"per month, up to €39",
 tb_tag:"Sell online",tb_t:"Online store",tb_p:"A Shopify store ready to take payments, for businesses that sell products.",tb_l1:"Up to 20 products, Bancontact and card payments",tb_l2:"Delivery or in-store pickup, legal pages for online sales",tb_l3:"1 h hands-on training",tb_px:"€1,590",tb_pn:"one-off · Shopify subscription at your cost",
 t_note:"Prices in euros. Changes beyond the package: €45 per hour. Third-party tool subscriptions (online store, e-mailing, apps) are in your name and at your cost. Free quote, no commitment.",
-t_up:"Need a bigger store, or <b>e-mail follow-ups with your customers</b> (newsletter, automatic e-mails)? The price depends on your business: quote after a 20-minute call.",t_cta:"Ask for a quote",
+t_up:"Need a bigger store, or a <b>Mailchimp newsletter</b> to win your customers back (holidays, birthdays, new arrivals)? The price depends on your business: quote after a 20-minute call.",t_cta:"Ask for a quote",
 o_eyebrow:"What I do",o_title:"Two <em>ways</em> to get closer to your customers.",
 o1_tag:"Local businesses",o1_t:"A website that makes people want to <em>walk in.</em>",o1_p:"Salons, restaurants, bars, independents: a polished storefront built for mobile and for Google.",
 o1_l1:"Custom, fast, bilingual showcase site",o1_l2:"Online booking or appointment requests",o1_l3:"Google profile and local presence optimised",o1_l4:"Visuals and content ready for Instagram",
-o2_tag:"E-commerce & automation",o2_t:"Sell online without giving up <em>your evenings.</em>",o2_p:"For small businesses selling on the internet: a shop built to convert, marketing you can measure.",
-o2_l1:"Turnkey Shopify store",o2_l2:"SEO and GEO: be more visible on Google and in AI assistants' answers",o2_l3:"Ads and results-driven campaigns",o2_l4:"Automations (follow-ups, request triage, reporting)",
-o_up:"Once the site is live, we can also <b>automate what eats your time</b>: replying to enquiries, customer follow-up, reporting.",o_upcta:"Talk automation",
+o2_tag:"E-commerce & newsletter",o2_t:"Sell online without giving up <em>your evenings.</em>",o2_p:"For small businesses selling on the internet: a shop built to convert, marketing you can measure.",
+o2_l1:"Turnkey Shopify store",o2_l2:"SEO and GEO: be more visible on Google and in AI assistants' answers",o2_l3:"Ads and results-driven campaigns",o2_l4:"Mailchimp newsletter: follow-ups for holidays, birthdays, new arrivals",
+o_up:"Once the site is live, we can also <b>follow up with your customers by e-mail</b>: a Mailchimp newsletter for the holidays, a birthday, something new.",o_upcta:"Talk newsletter",
 w_visit:"Visit the site<span class='sr'> Flo Hair Artist (new tab)</span>",w_eyebrow:"Work",w_title:"Real shops, <em>right around here.</em>",
 w_cur1:"Visit the site",w_cur2:"Coming soon",
 w1_al:"Visit the Flo Hair Artist site (opens in a new tab)",w2_al:"Video preview of The Ball website, in progress",
@@ -917,9 +935,9 @@ p_eyebrow:"How it works",p_title:"Simple, fast, <em>no surprises.</em>",
 p1_t:"We talk",p1_p:"A free call to understand your business, your customers and what you want to change.",
 p2_t:"I show you",p2_p:"A concrete mockup before building, so we agree on style and content together.",
 p3_t:"Go live",p3_p:"The site is published, connected to your domain and tested on mobile and desktop.",
-p4_t:"We keep going",p4_p:"Tweaks, new content, then automations whenever you're ready.",
+p4_t:"We keep going",p4_p:"Tweaks, new content, then a newsletter to win customers back whenever you're ready.",
 fq_title:"Frequently asked <em>questions.</em>",
-fq1:"How much does it cost?",fa1:"It depends on the project: number of pages, online booking, shop, automations. After a first conversation, I send you a written quote before starting anything.",
+fq1:"How much does it cost?",fa1:"It depends on the project: number of pages, online booking, shop, newsletter. After a first conversation, I send you a written quote before starting anything.",
 fq2:"How long until my site is live?",fa2:"A showcase site usually takes 2 to 4 weeks. The timing mostly depends on your texts and photos, and it is confirmed in the quote.",
 fq3:"I already have a website. Can you take it over?",fa3:"Yes. We first look at what works and what deserves a redo, and I'll tell you frankly rather than rebuild everything for nothing.",
 fq4:"Who will own the site and the domain name?",fa4:"The domain name is registered in your name, so the site stays yours. I explain the hosting options and their cost before we choose.",
@@ -1592,6 +1610,68 @@ addEventListener('load',()=>{measureTops();measureBands();updateAbout()});
 /* le fond 3D démarre une fois la page chargée, pour ne pas retarder l'affichage du texte */
 const wavePlease=()=>setTimeout(()=>idle(startWave),700);
 if(document.readyState==='complete')wavePlease();else addEventListener('load',wavePlease);
+
+/* TARIFS : fond animé (rubans), chiffres qui montent, parallaxe du « € » */
+(function(){
+  const sec=document.getElementById('tarifs');if(!sec||reduce)return;
+  const cv=sec.querySelector('.tbg'),eu=sec.querySelector('.teuro'),ctx=cv.getContext('2d');
+  sec.querySelectorAll('.trow').forEach((r,i)=>r.style.setProperty('--i',i));
+  let W=0,H=0,dpr=1,vis=false,raf=0,t0=0,born=0;
+  const P={x:.5,y:.4,tx:.5,ty:.4,on:0};
+  function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=sec.clientWidth;H=sec.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  size();new ResizeObserver(size).observe(sec);
+  sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();P.tx=(e.clientX-r.left)/r.width;P.ty=(e.clientY-r.top)/r.height;P.on=1});
+  sec.addEventListener('pointerleave',()=>{P.on=0});
+  const N=11;
+  function frame(now){
+    raf=0;if(!vis)return;
+    if(!t0)t0=now;const t=(now-t0)/1000,age=(now-born)/1000;
+    const burst=1+3.2*Math.exp(-age*1.5);
+    P.x+=(P.tx-P.x)*.06;P.y+=(P.ty-P.y)*.06;
+    if(!P.on){P.tx=.5+Math.cos(t*.35)*.3;P.ty=.45+Math.sin(t*.28)*.25}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const px=P.x*W,py=P.y*H;
+    const g=ctx.createRadialGradient(px,py,0,px,py,Math.max(W,H)*.42);
+    g.addColorStop(0,'rgba(212,105,63,.42)');g.addColorStop(.5,'rgba(212,105,63,.12)');g.addColorStop(1,'rgba(212,105,63,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.lineWidth=1.6;const step=Math.max(10,Math.round(W/90));
+    for(let k=0;k<N;k++){
+      const f=k/(N-1),base=H*(.08+f*.86),amp=(14+f*34)*burst,ph=k*.7+t*(.35+f*.25);
+      ctx.beginPath();
+      for(let x=0;x<=W+step;x+=step){
+        const nx=x/W,d=Math.hypot(x-px,base-py),pull=Math.exp(-d*d/(2*(W*.14)**2));
+        const y=base+Math.sin(nx*5.2+ph)*amp+Math.sin(nx*11+ph*1.7)*amp*.25-pull*60;
+        x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle='rgba(168,74,37,'+(.2+.34*(1-Math.abs(f-.5)*2))+')';ctx.stroke();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function setSp(){const r=sec.getBoundingClientRect(),vh=innerHeight;sec.style.setProperty('--sp',Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height))).toFixed(3))}
+  addEventListener('scroll',()=>{if(vis)requestAnimationFrame(setSp)},{passive:true});
+  /* chiffres : 0 → prix, une seule fois */
+  const money=[...sec.querySelectorAll('.px b')];
+  function count(el){
+    const txt=el.textContent,m=txt.match(/\d[\d\s\u00a0,.]*\d|\d/);if(!m)return;
+    const raw=m[0],sep=/\u00a0| /.test(raw)?' ':(/,/.test(raw)?',':''),n=parseInt(raw.replace(/\D/g,''),10);
+    const pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length);
+    const fmt=v=>{let s=String(v);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return pre+s+post};
+    const d=1500,s0=performance.now();let last=txt;
+    (function st(now){
+      if(el.textContent!==last)return; /* langue changée : on laisse faire */
+      const p=Math.min(1,(now-s0)/d),e=1-Math.pow(1-p,4),v=Math.round(n*e);
+      const out=p>=1?txt:fmt(v);el.textContent=out;last=out;
+      if(p<1)requestAnimationFrame(st);
+    })(s0);
+  }
+  let counted=false;
+  new IntersectionObserver(es=>{
+    const on=es[0].isIntersecting;
+    if(on&&!vis){vis=true;born=performance.now();sec.classList.add('live');setSp();if(!raf)raf=requestAnimationFrame(frame)}
+    if(!on)vis=false;
+    if(on&&!counted){counted=true;setTimeout(()=>money.forEach((b,i)=>setTimeout(()=>count(b),i*140)),350)}
+  },{threshold:.12}).observe(sec);
+})();
 </script>
 
 
