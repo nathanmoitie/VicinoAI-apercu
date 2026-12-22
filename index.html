@@ -1652,18 +1652,21 @@ if(document.readyState==='complete')wavePlease();else addEventListener('load',wa
   /* chiffres : 0 → prix, une seule fois */
   const money=[...sec.querySelectorAll('.px b')];
   function count(el){
+    if(el._busy)return;
     const txt=el.textContent,m=txt.match(/\d[\d\s\u00a0,.]*\d|\d/);if(!m)return;
     const raw=m[0],sep=/\u00a0| /.test(raw)?' ':(/,/.test(raw)?',':''),n=parseInt(raw.replace(/\D/g,''),10);
     const pre=txt.slice(0,m.index),post=txt.slice(m.index+raw.length);
-    const fmt=v=>{let s=String(v);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return pre+s+post};
-    const d=1500,s0=performance.now();let last=txt;
+    const fmt=v=>{let s=String(v);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,sep===','?',':'\u00a0');return pre+s+post};
+    const d=1500,s0=performance.now();let last=txt;el._busy=true;
     (function st(now){
-      if(el.textContent!==last)return; /* langue changée : on laisse faire */
+      if(el.textContent!==last){el._busy=false;return} /* langue changée : on laisse faire */
       const p=Math.min(1,(now-s0)/d),e=1-Math.pow(1-p,4),v=Math.round(n*e);
       const out=p>=1?txt:fmt(v);el.textContent=out;last=out;
-      if(p<1)requestAnimationFrame(st);
+      if(p<1)requestAnimationFrame(st);else el._busy=false;
     })(s0);
   }
+  /* à chaque survol d'une offre, le prix repart de 0 (1,5 s) */
+  sec.querySelectorAll('.trow').forEach(r=>{const b=r.querySelector('.px b');if(b)r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')count(b)})});
   let counted=false;
   new IntersectionObserver(es=>{
     const on=es[0].isIntersecting;
