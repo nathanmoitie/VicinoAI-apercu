@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Vicino AI"><meta property="og:title" content="Vicino AI · Sites web &amp; e-commerce à Enghien, Belgique"><meta property="og:description" content="Studio web à Enghien : sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. Un seul interlocuteur."><meta property="og:url" content="https://nathanmoitie.github.io/VicinoAI-apercu/"><meta property="og:image" content="https://nathanmoitie.github.io/VicinoAI-apercu/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_BE"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nathanmoitie.github.io/VicinoAI-apercu/og-share.jpg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Vicino AI · Sites web &amp; e-commerce à Enghien, Belgique</title>
+<title>Vicino AI · Sites web &amp; e-commerce à Enghien, Belgique</title>
 <meta name="claude:search" content="Editorial, poster-style one-page website for Vicino AI, a one-person web and automation studio in Enghien, Belgium. Oversized type, black / paper / terracotta sections that change colour as you scroll, crossing marquee bands, two client sites shown as videos, French and English toggle. Similar to a design studio portfolio.">
 <meta name="description" content="Studio web à Enghien : sites vitrines, boutiques en ligne et automatisations pour les commerçants et PME de Belgique. Un seul interlocuteur.">
 <meta name="theme-color" content="#0c0b0a">
@@ -337,6 +337,29 @@ body.mo nav{--ink:#efe8dc;--bg:#0c0b0a;--lo:#d4693f;--line:#3a3631;color:#efe8dc
 .c-info{margin-top:1.4rem;color:var(--mute)}
 .c-info a{text-decoration:underline;text-underline-offset:3px}
 
+/* RÉSERVATION D'APPEL (créneaux) */
+.c-grid>*{min-width:0}
+.book{margin-top:clamp(1.8rem,3.4vw,3rem);min-width:0;max-width:100%}
+.book-t{font-size:clamp(1.8rem,3.4vw,3rem);font-weight:760;letter-spacing:-.04em;line-height:1}
+.book-s{margin:.7rem 0 1.2rem;max-width:44ch;line-height:1.5}
+.b-days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin}
+.b-days button{flex:none;width:4.4rem;padding:.6rem 0;background:var(--lg);border:1.5px solid var(--line);color:var(--ink);display:grid;justify-items:center;line-height:1.15;cursor:pointer;font:inherit;transition:border-color .25s,background .25s}
+.b-days small{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--mute);text-transform:capitalize}
+.b-days b{font-size:1.5rem;font-weight:720}
+.b-days button:hover{border-color:var(--lo)}
+.b-days button[aria-pressed=true]{background:var(--lo);border-color:var(--lo);color:var(--cta)}
+.b-days button[aria-pressed=true] small{color:var(--cta)}
+.b-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr));gap:.5rem;margin-top:1rem}
+.b-slots button{height:2.7rem;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 .95rem var(--mono);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.b-slots button:hover{border-color:var(--lo)}
+.b-slots button[aria-pressed=true]{background:var(--ink);color:var(--cta);border-color:var(--ink)}
+.book .note{margin-top:.9rem}
+.recap{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.9rem 1rem;border:1.5px solid var(--lo)}
+.recap[hidden]{display:none}
+.recap .copy{background:var(--ink);color:var(--bg);border:0;padding:.45rem .7rem;cursor:pointer}
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.b-days button:focus-visible,.b-slots button:focus-visible{outline:2px solid var(--lo);outline-offset:2px}
+
 /* MENTIONS LÉGALES / CONFIDENTIALITÉ */
 dialog.dlg{--bg:#ece4d6;--ink:#14110f;--mute:#5d564b;--lo:#a84a25;--line:#b9ae9b;background:#ece4d6;color:#14110f;border:0;padding:0;width:min(760px,94vw);max-height:88vh;margin:auto;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)}
 dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
@@ -563,7 +586,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     <div class="faq fade" id="faq">
       <h3 class="big" data-i="fq_title">Questions <em>fréquentes.</em></h3>
       <details><summary><span data-i="fq1">Combien ça coûte ?</span><i aria-hidden="true"></i></summary><p data-i="fa1">Cela dépend du projet : nombre de pages, réservation en ligne, boutique, automatisations. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.</p></details>
-      <details><summary><span data-i="fq2">Combien de temps pour avoir mon site ?</span><i aria-hidden="true"></i></summary><p data-i="fa2">Un site vitrine se construit généralement en quelques semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.</p></details>
+      <details><summary><span data-i="fq2">Combien de temps pour avoir mon site ?</span><i aria-hidden="true"></i></summary><p data-i="fa2">Un site vitrine se construit généralement en 2 à 4 semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.</p></details>
       <details><summary><span data-i="fq3">J'ai déjà un site, vous pouvez le reprendre ?</span><i aria-hidden="true"></i></summary><p data-i="fa3">Oui. On regarde d'abord ce qui fonctionne et ce qui mérite d'être refait, et je vous le dis franchement plutôt que de tout reconstruire pour rien.</p></details>
       <details><summary><span data-i="fq4">Le site et le nom de domaine seront à qui ?</span><i aria-hidden="true"></i></summary><p data-i="fa4">Le nom de domaine se prend à votre nom, pour que le site reste le vôtre. Je vous explique les options d'hébergement et leur coût avant de choisir.</p></details>
       <details><summary><span data-i="fq5">Je ne suis pas à l'aise avec la technique.</span><i aria-hidden="true"></i></summary><p data-i="fa5">C'est précisément le but : un seul interlocuteur, des explications simples, et pas de jargon.</p></details>
@@ -586,9 +609,17 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
     <div class="c-grid">
       <div>
         <a href="mailto:contact@vicinoai.com" class="mail">contact@vicinoai.com</a>
-        <p class="c-info mono" data-i="c_info">Enghien, Belgique · Français · English</p>
+        <p class="c-info mono" data-i="c_info">Enghien, Belgique · Français · English · <a href="tel:+32472378315">+32 472 37 83 15</a></p>
+        <div class="book" id="book" hidden="">
+          <h3 class="book-t" data-i="b_title">Réserver <em>un appel</em></h3>
+          <p class="note book-s" data-i="b_sub">Choisissez un créneau, puis complétez le formulaire : je vous confirme le rendez-vous par e-mail.</p>
+          <div class="b-days" id="bDays" role="group" data-al="b_days_al" aria-label="Jours disponibles"></div>
+          <div class="b-slots" id="bSlots" role="group" data-al="b_slots_al" aria-label="Créneaux disponibles"></div>
+          <p class="note" id="bHint" aria-live="polite"></p>
+        </div>
       </div>
       <form id="f" aria-describedby="fstat">
+        <p class="recap" id="fRecap" hidden=""><span id="fRecapT"></span><button type="button" class="copy mono" id="fRecapX" data-i="b_change">Changer</button></p>
         <div class="row">
           <label class="fld"><span data-i="f_name">Votre nom</span><input name="n" required="" autocomplete="name"></label>
           <label class="fld"><span data-i="f_mail">Votre e-mail</span><input name="e" type="email" required="" autocomplete="email" inputmode="email"></label>
@@ -601,10 +632,21 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
             <option value="other" data-i="f_o3">Autre</option>
           </select></label>
         </div>
+        <label class="fld"><span data-i="f_src">Comment m’avez-vous connu ? (facultatif)</span><select name="s">
+          <option value="" data-i="f_s0">—</option>
+          <option value="google" data-i="f_s1">Recherche Google</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="bouche" data-i="f_s2">Bouche-à-oreille</option>
+          <option value="salon" data-i="f_s3">Salon, événement</option>
+          <option value="partenaire" data-i="f_s4">Partenaire, réseau</option>
+          <option value="autre" data-i="f_s5">Autre</option>
+        </select></label>
         <label class="fld"><span data-i="f_msg">Votre projet en quelques mots</span><textarea name="m" required=""></textarea></label>
+        <label class="hp" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
         <div class="f-act">
           <button class="btn pri pulse mag" type="submit"><span data-i="f_send">Envoyer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
-          <span class="note" data-i="f_note">Ouvre votre messagerie avec le message prêt.</span>
+          <span class="note" data-i="f_note">Votre message m’arrive directement.</span>
         </div>
         <p class="note f-legal" data-i="f_legal">En envoyant ce message, vous acceptez que vos données servent à répondre à votre demande. <a href="#confidentialite" data-dlg="confidentialite">Politique de confidentialité</a>.</p>
         <div class="fstat" id="fstat" role="status" aria-live="polite"></div>
@@ -626,8 +668,8 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </footer>
 
-<dialog class="dlg" id="mentions" aria-labelledby="mentionsT"><div class="dlg-in"><button class="dlg-x mono" type="button" data-close="" data-i="lg_close">Fermer ✕</button><h2 id="mentionsT" data-i="lg1_t">Mentions légales</h2><div data-i="lg1_b"><h3>Éditeur du site</h3><ul class="idl"><li><span>Dénomination</span> Vicino AI</li><li><span>Responsable</span> <b class="todo">À compléter</b></li><li><span>Forme juridique</span> <b class="todo">À compléter</b></li><li><span>Adresse</span> <b class="todo">À compléter</b></li><li><span>E-mail</span> <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a></li><li><span>Téléphone</span> <b class="todo">À compléter</b></li><li><span>N° d’entreprise (BCE)</span> <b class="todo">À compléter</b></li><li><span>N° de TVA</span> <b class="todo">À compléter</b></li></ul><h3>Propriété intellectuelle</h3><p>Les textes, le logo et la mise en page de ce site appartiennent à Vicino AI. Les sites présentés dans la section Projets appartiennent à leurs propriétaires respectifs. Toute reproduction sans autorisation écrite est interdite.</p><h3>Responsabilité</h3><p>Les informations de ce site sont données à titre indicatif et peuvent évoluer. Le site contient des liens vers des sites tiers, dont Vicino AI n'est pas responsable.</p><h3>Droit applicable</h3><p>Le droit belge s'applique à ce site. En cas de litige, les tribunaux belges sont compétents, sauf disposition légale contraire.</p></div></div></dialog>
-<dialog class="dlg" id="confidentialite" aria-labelledby="privT"><div class="dlg-in"><button class="dlg-x mono" type="button" data-close="" data-i="lg_close">Fermer ✕</button><h2 id="privT" data-i="lg2_t">Politique de confidentialité</h2><div data-i="lg2_b"><p>Cette page explique quelles données personnelles sont collectées via ce site et comment elles sont utilisées, conformément au règlement général sur la protection des données (RGPD).</p><h3>Responsable du traitement</h3><p>Vicino AI, dont les coordonnées figurent dans les <a href="#mentions" data-dlg="mentions">mentions légales</a>. Contact : <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a>.</p><h3>Données collectées</h3><p>Uniquement ce que vous envoyez vous-même, via le formulaire de contact ou par e-mail : nom, adresse e-mail, téléphone (facultatif) et contenu de votre message.</p><h3>Pourquoi et sur quelle base</h3><p>Pour répondre à votre demande et, le cas échéant, préparer un devis (mesures précontractuelles prises à votre demande, art. 6.1.b du RGPD), puis suivre notre relation professionnelle (intérêt légitime, art. 6.1.f).</p><h3>Qui y a accès</h3><p>Uniquement le responsable du site. Le fournisseur de messagerie qui reçoit vos e-mails intervient comme sous-traitant technique. Vos données ne sont ni vendues ni partagées à des fins commerciales.</p><h3>Combien de temps</h3><p>Les échanges sans suite sont supprimés après 12 mois. Si nous travaillons ensemble, les données nécessaires au contrat et aux obligations comptables et légales sont conservées aussi longtemps que la loi l'exige.</p><h3>Vos droits</h3><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a>.</p><h3>Réclamation</h3><p>Vous pouvez introduire une plainte auprès de l'Autorité de protection des données : Rue de la Presse 35, 1000 Bruxelles, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</p><h3>Cookies et traceurs</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il ne charge ni police, ni script, ni statistique provenant de services tiers.</p></div></div></dialog>
+<dialog class="dlg" id="mentions" aria-labelledby="mentionsT"><div class="dlg-in"><button class="dlg-x mono" type="button" data-close="" data-i="lg_close">Fermer ✕</button><h2 id="mentionsT" data-i="lg1_t">Mentions légales</h2><div data-i="lg1_b"><h3>Éditeur du site</h3><ul class="idl"><li><span>Dénomination</span> Vicino AI</li><li><span>Responsable</span> Nathan Moitié</li><li><span>Forme juridique</span> <b class="todo">À compléter</b></li><li><span>Adresse</span> Rue de Strihoux 25, 7850 Enghien, Belgique</li><li><span>E-mail</span> <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a></li><li><span>Téléphone</span> <a href="tel:+32472378315">+32 472 37 83 15</a></li><li><span>N° d’entreprise (BCE)</span> <b class="todo">À compléter</b></li><li><span>N° de TVA</span> <b class="todo">À compléter</b></li></ul><h3>Propriété intellectuelle</h3><p>Les textes, le logo et la mise en page de ce site appartiennent à Vicino AI. Les sites présentés dans la section Projets appartiennent à leurs propriétaires respectifs. Toute reproduction sans autorisation écrite est interdite.</p><h3>Responsabilité</h3><p>Les informations de ce site sont données à titre indicatif et peuvent évoluer. Le site contient des liens vers des sites tiers, dont Vicino AI n'est pas responsable.</p><h3>Droit applicable</h3><p>Le droit belge s'applique à ce site. En cas de litige, les tribunaux belges sont compétents, sauf disposition légale contraire.</p></div></div></dialog>
+<dialog class="dlg" id="confidentialite" aria-labelledby="privT"><div class="dlg-in"><button class="dlg-x mono" type="button" data-close="" data-i="lg_close">Fermer ✕</button><h2 id="privT" data-i="lg2_t">Politique de confidentialité</h2><div data-i="lg2_b"><p>Cette page explique quelles données personnelles sont collectées via ce site et comment elles sont utilisées, conformément au règlement général sur la protection des données (RGPD).</p><h3>Responsable du traitement</h3><p>Nathan Moitié (Vicino AI), dont les coordonnées figurent dans les <a href="#mentions" data-dlg="mentions">mentions légales</a>. Contact : <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a>.</p><h3>Données collectées</h3><p>Uniquement ce que vous envoyez vous-même, via le formulaire de contact ou par e-mail : nom, adresse e-mail, téléphone (facultatif) et contenu de votre message et, si vous les indiquez, le créneau d’appel choisi et la façon dont vous m’avez connu.</p><h3>Pourquoi et sur quelle base</h3><p>Pour répondre à votre demande et, le cas échéant, préparer un devis (mesures précontractuelles prises à votre demande, art. 6.1.b du RGPD), puis suivre notre relation professionnelle (intérêt légitime, art. 6.1.f).</p><h3>Qui y a accès</h3><p>Uniquement le responsable du site. Le fournisseur de messagerie qui reçoit vos e-mails (Google Workspace) intervient comme sous-traitant technique. L’hébergeur du site (GitHub Pages) reçoit l’adresse IP des visiteurs dans ses journaux techniques. Ces deux prestataires sont établis aux États-Unis : des données peuvent donc être traitées hors de l’Union européenne.  Les demandes et réservations envoyées via le formulaire sont aussi enregistrées dans un tableur du compte Google Workspace du responsable du site. Vos données ne sont ni vendues ni partagées à des fins commerciales.</p><h3>Combien de temps</h3><p>Les échanges sans suite sont supprimés après 12 mois. Si nous travaillons ensemble, les données nécessaires au contrat et aux obligations comptables et légales sont conservées aussi longtemps que la loi l'exige.</p><h3>Vos droits</h3><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à <a href="mailto:contact@vicinoai.com">contact@vicinoai.com</a>.</p><h3>Réclamation</h3><p>Vous pouvez introduire une plainte auprès de l'Autorité de protection des données : Rue de la Presse 35, 1000 Bruxelles, <a href="mailto:contact@apd-gba.be">contact@apd-gba.be</a>, <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">autoriteprotectiondonnees.be</a>.</p><h3>Cookies et traceurs</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il ne charge ni police, ni script, ni statistique provenant de services tiers.</p></div></div></dialog>
 
 <div class="cur" id="cur"></div>
 
@@ -640,15 +682,29 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
    ───────────────────────────────────────────────────────────── */
 const CONTACT_INFO={
   email:'contact@vicinoai.com',
-  phone:'',        /* ex. +32 4xx xx xx xx : obligatoire pour un service en ligne */
-  owner:'',        /* prénom et nom du responsable */
+  phone:'+32 472 37 83 15',        /* ex. +32 4xx xx xx xx : obligatoire pour un service en ligne */
+  owner:'Nathan Moitié',        /* prénom et nom du responsable */
   legalForm:'',    /* ex. personne physique (indépendant) */
-  address:'',      /* adresse de l'établissement (siège ou domicile déclaré) */
+  address:'Rue de Strihoux 25, 7850 Enghien, Belgique',      /* adresse de l'établissement (siège ou domicile déclaré) */
   bce:'',          /* numéro d'entreprise BCE, ex. 0123.456.789 */
   vat:'',          /* numéro de TVA (BE 0123.456.789) ou mention de franchise */
   retention:'12 mois' /* durée de conservation des demandes sans suite : à valider */
 };
 const REQUIRED_INFO=['owner','legalForm','address','phone','bce','vat'];
+/* Calendrier d'appel : jours (1 = lundi … 7 = dimanche), heures de Bruxelles, durée en minutes.
+   Sans CRM, ces valeurs servent seules et chaque créneau est une demande que je confirme par e-mail.
+   Avec le CRM, ce sont les disponibilités des Réglages du CRM qui s'appliquent. */
+const CAL={jours:[1,2,3,4,5],debut:'09:00',fin:'18:00',duree:20,delai:24 /* heures de préavis minimum sans CRM */};
+/* Envoi direct du formulaire sans CRM : URL de l'application web Google Apps Script (se termine par /exec).
+   Les demandes arrivent par e-mail et dans une feuille Google Sheets ; les créneaux déjà demandés disparaissent du calendrier.
+   Laisser vide = le formulaire ouvre la messagerie du visiteur. Le CRM (ci-dessous), s'il est rempli, a la priorité. */
+const SHEET={url:'https://script.google.com/macros/s/AKfycbwK8rdbWNKVEElc1lcsjj9SxIZeSiU9GUxih_GlFXODlDk-nE51ope9Xxsu-fHW39QR/exec'};
+/* CRM (Supabase) : coller l'URL du projet et la clé publique (Project Settings → API Keys).
+   Laisser vide = pas de réservation en ligne, et le formulaire ouvre la messagerie comme avant. */
+const CRM={
+  url:'',      /* ex. https://abcdefgh.supabase.co */
+  anonKey:''   /* clé « publishable » (sb_publishable_…) ou « anon » : faite pour être publique. Jamais la clé « secret » / service_role */
+};
 const IDL={
   fr:{name:'Dénomination',owner:'Responsable',legalForm:'Forme juridique',address:'Adresse',email:'E-mail',phone:'Téléphone',bce:'N° d’entreprise (BCE)',vat:'N° de TVA',todo:'À compléter'},
   en:{name:'Business name',owner:'Responsible person',legalForm:'Legal form',address:'Address',email:'Email',phone:'Phone',bce:'Company number (BCE/KBO)',vat:'VAT number',todo:'To be completed'}
@@ -666,6 +722,11 @@ function fill(s,l){
   const c=CONTACT_INFO;
   return s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{
     if(k==='ident')return ident(l);
+    if(k==='bookSub')return CRM.url&&CRM.anonKey?(l==='en'?'Pick a slot, then complete the form: I’ll call you at the chosen time.':'Choisissez directement un créneau, puis complétez le formulaire : je vous appelle à l’heure choisie.'):(l==='en'?'Pick a slot, then complete the form: I’ll confirm it by email.':'Choisissez un créneau, puis complétez le formulaire : je vous confirme le rendez-vous par e-mail.');
+    if(k==='bConfirm')return CRM.url&&CRM.anonKey?(l==='en'?'Confirm the appointment':'Confirmer le rendez-vous'):(l==='en'?'Request this slot':'Demander ce créneau');
+    if(k==='formNote')return (CRM.url&&CRM.anonKey)||SHEET.url?(l==='en'?'Your message comes straight to me.':'Votre message m’arrive directement.'):(l==='en'?'Opens your email app with the message ready.':'Ouvre votre messagerie avec le message prêt.');
+    if(k==='crmWho')return CRM.url&&CRM.anonKey?(l==='en'?' Messages and bookings sent through the form are stored by Supabase, on servers located in the European Union, which acts as a technical processor.':' Les demandes et réservations envoyées via le formulaire sont enregistrées chez Supabase, sur des serveurs situés dans l’Union européenne, qui intervient comme sous-traitant technique.'):SHEET.url?(l==='en'?' Messages and call requests sent through the form are also saved in a spreadsheet of the site owner’s Google Workspace account.':' Les demandes et réservations envoyées via le formulaire sont aussi enregistrées dans un tableur du compte Google Workspace du responsable du site.'):'';
+    if(k==='crmData')return (CRM.url&&CRM.anonKey)||SHEET.url?(l==='en'?' and, if you give them, the call slot you chose and how you heard about me':' et, si vous les indiquez, le créneau d’appel choisi et la façon dont vous m’avez connu'):'';
     if(k==='phoneSep')return c.phone?` · <a href="${telHref(c.phone)}">${c.phone}</a>`:'';
     return c[k]||'';
   });
@@ -705,7 +766,7 @@ p3_t:"Mise en ligne",p3_p:"Le site est publié, relié à votre nom de domaine e
 p4_t:"On continue",p4_p:"Ajustements, nouveaux contenus, puis automatisations quand vous êtes prêt.",
 fq_title:"Questions <em>fréquentes.</em>",
 fq1:"Combien ça coûte ?",fa1:"Cela dépend du projet : nombre de pages, réservation en ligne, boutique, automatisations. Après un premier échange, je vous envoie un devis écrit avant de démarrer quoi que ce soit.",
-fq2:"Combien de temps pour avoir mon site ?",fa2:"Un site vitrine se construit généralement en quelques semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.",
+fq2:"Combien de temps pour avoir mon site ?",fa2:"Un site vitrine se construit généralement en 2 à 4 semaines. Le délai dépend surtout de vos textes et de vos photos, et il est confirmé dans le devis.",
 fq3:"J'ai déjà un site, vous pouvez le reprendre ?",fa3:"Oui. On regarde d'abord ce qui fonctionne et ce qui mérite d'être refait, et je vous le dis franchement plutôt que de tout reconstruire pour rien.",
 fq4:"Le site et le nom de domaine seront à qui ?",fa4:"Le nom de domaine se prend à votre nom, pour que le site reste le vôtre. Je vous explique les options d'hébergement et leur coût avant de choisir.",
 fq5:"Je ne suis pas à l'aise avec la technique.",fa5:"C'est précisément le but : un seul interlocuteur, des explications simples, et pas de jargon.",
@@ -716,14 +777,16 @@ c_title:"On en <em>parle ?</em>",c_lead:"Dites-moi en quelques lignes ce que vou
 c_info:"Enghien, Belgique · Français · English{{phoneSep}}",
 f_name:"Votre nom",f_mail:"Votre e-mail",f_tel:"Téléphone (facultatif)",f_type:"Type de projet",f_msg:"Votre projet en quelques mots",
 f_o1:"Commerce local",f_o2:"E-commerce / PME",f_o3:"Autre",f_send:"Envoyer",
-f_note:"Ouvre votre messagerie avec le message prêt.",
+f_src:"Comment m’avez-vous connu ? (facultatif)",f_s0:"—",f_s1:"Recherche Google",f_s2:"Bouche-à-oreille",f_s3:"Salon, événement",f_s4:"Partenaire, réseau",f_s5:"Autre",
+b_title:"Réserver <em>un appel</em>",b_sub:"{{bookSub}}",b_days_al:"Jours disponibles",b_slots_al:"Créneaux disponibles",b_change:"Changer",b_confirm:"{{bConfirm}}",
+f_note:"{{formNote}}",
 f_legal:"En envoyant ce message, vous acceptez que vos données servent à répondre à votre demande. <a href=\"#confidentialite\" data-dlg=\"confidentialite\">Politique de confidentialité</a>.",
 f_after:"Votre messagerie devrait s'ouvrir. Sinon, écrivez directement à <b>{{email}}</b>.",f_copy:"Copier l'adresse",f_copied:"Adresse copiée ✓",
 ft_tag:"Un site qui vend, un business qui tourne.",ft_legal:"Mentions légales",ft_priv:"Confidentialité",lg_close:"Fermer ✕",
 lg1_t:"Mentions légales",
 lg1_b:"<h3>Éditeur du site</h3>{{ident}}<h3>Propriété intellectuelle</h3><p>Les textes, le logo et la mise en page de ce site appartiennent à Vicino AI. Les sites présentés dans la section Projets appartiennent à leurs propriétaires respectifs. Toute reproduction sans autorisation écrite est interdite.</p><h3>Responsabilité</h3><p>Les informations de ce site sont données à titre indicatif et peuvent évoluer. Le site contient des liens vers des sites tiers, dont Vicino AI n'est pas responsable.</p><h3>Droit applicable</h3><p>Le droit belge s'applique à ce site. En cas de litige, les tribunaux belges sont compétents, sauf disposition légale contraire.</p>",
 lg2_t:"Politique de confidentialité",
-lg2_b:"<p>Cette page explique quelles données personnelles sont collectées via ce site et comment elles sont utilisées, conformément au règlement général sur la protection des données (RGPD).</p><h3>Responsable du traitement</h3><p>Vicino AI, dont les coordonnées figurent dans les <a href=\"#mentions\" data-dlg=\"mentions\">mentions légales</a>. Contact : <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Données collectées</h3><p>Uniquement ce que vous envoyez vous-même, via le formulaire de contact ou par e-mail : nom, adresse e-mail, téléphone (facultatif) et contenu de votre message.</p><h3>Pourquoi et sur quelle base</h3><p>Pour répondre à votre demande et, le cas échéant, préparer un devis (mesures précontractuelles prises à votre demande, art. 6.1.b du RGPD), puis suivre notre relation professionnelle (intérêt légitime, art. 6.1.f).</p><h3>Qui y a accès</h3><p>Uniquement le responsable du site. Le fournisseur de messagerie qui reçoit vos e-mails intervient comme sous-traitant technique. Vos données ne sont ni vendues ni partagées à des fins commerciales.</p><h3>Combien de temps</h3><p>Les échanges sans suite sont supprimés après {{retention}}. Si nous travaillons ensemble, les données nécessaires au contrat et aux obligations comptables et légales sont conservées aussi longtemps que la loi l'exige.</p><h3>Vos droits</h3><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Réclamation</h3><p>Vous pouvez introduire une plainte auprès de l'Autorité de protection des données : Rue de la Presse 35, 1000 Bruxelles, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies et traceurs</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il ne charge ni police, ni script, ni statistique provenant de services tiers.</p>"
+lg2_b:"<p>Cette page explique quelles données personnelles sont collectées via ce site et comment elles sont utilisées, conformément au règlement général sur la protection des données (RGPD).</p><h3>Responsable du traitement</h3><p>Nathan Moitié (Vicino AI), dont les coordonnées figurent dans les <a href=\"#mentions\" data-dlg=\"mentions\">mentions légales</a>. Contact : <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Données collectées</h3><p>Uniquement ce que vous envoyez vous-même, via le formulaire de contact ou par e-mail : nom, adresse e-mail, téléphone (facultatif) et contenu de votre message{{crmData}}.</p><h3>Pourquoi et sur quelle base</h3><p>Pour répondre à votre demande et, le cas échéant, préparer un devis (mesures précontractuelles prises à votre demande, art. 6.1.b du RGPD), puis suivre notre relation professionnelle (intérêt légitime, art. 6.1.f).</p><h3>Qui y a accès</h3><p>Uniquement le responsable du site. Le fournisseur de messagerie qui reçoit vos e-mails (Google Workspace) intervient comme sous-traitant technique. L’hébergeur du site (GitHub Pages) reçoit l’adresse IP des visiteurs dans ses journaux techniques. Ces deux prestataires sont établis aux États-Unis : des données peuvent donc être traitées hors de l’Union européenne. {{crmWho}} Vos données ne sont ni vendues ni partagées à des fins commerciales.</p><h3>Combien de temps</h3><p>Les échanges sans suite sont supprimés après {{retention}}. Si nous travaillons ensemble, les données nécessaires au contrat et aux obligations comptables et légales sont conservées aussi longtemps que la loi l'exige.</p><h3>Vos droits</h3><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Réclamation</h3><p>Vous pouvez introduire une plainte auprès de l'Autorité de protection des données : Rue de la Presse 35, 1000 Bruxelles, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies et traceurs</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il ne charge ni police, ni script, ni statistique provenant de services tiers.</p>"
 },
 en:{
 nav_label:"Main navigation",n_lang:"Language",sk:"Skip to content",menu_open:"Open menu",menu_close:"Close menu",
@@ -758,7 +821,7 @@ p3_t:"Go live",p3_p:"The site is published, connected to your domain and tested 
 p4_t:"We keep going",p4_p:"Tweaks, new content, then automations whenever you're ready.",
 fq_title:"Frequently asked <em>questions.</em>",
 fq1:"How much does it cost?",fa1:"It depends on the project: number of pages, online booking, shop, automations. After a first conversation, I send you a written quote before starting anything.",
-fq2:"How long until my site is live?",fa2:"A showcase site usually takes a few weeks. The timing mostly depends on your texts and photos, and it is confirmed in the quote.",
+fq2:"How long until my site is live?",fa2:"A showcase site usually takes 2 to 4 weeks. The timing mostly depends on your texts and photos, and it is confirmed in the quote.",
 fq3:"I already have a website. Can you take it over?",fa3:"Yes. We first look at what works and what deserves a redo, and I'll tell you frankly rather than rebuild everything for nothing.",
 fq4:"Who will own the site and the domain name?",fa4:"The domain name is registered in your name, so the site stays yours. I explain the hosting options and their cost before we choose.",
 fq5:"I'm not comfortable with tech.",fa5:"That's exactly the point: one point of contact, plain explanations, no jargon.",
@@ -769,14 +832,16 @@ c_title:"Shall we <em>talk?</em>",c_lead:"Tell me in a few lines what you'd like
 c_info:"Enghien, Belgium · Français · English{{phoneSep}}",
 f_name:"Your name",f_mail:"Your email",f_tel:"Phone (optional)",f_type:"Project type",f_msg:"Your project in a few words",
 f_o1:"Local business",f_o2:"E-commerce / SME",f_o3:"Other",f_send:"Send",
-f_note:"Opens your email app with the message ready.",
+f_src:"How did you hear about me? (optional)",f_s0:"—",f_s1:"Google search",f_s2:"Word of mouth",f_s3:"Trade show, event",f_s4:"Partner, network",f_s5:"Other",
+b_title:"Book <em>a call</em>",b_sub:"{{bookSub}}",b_days_al:"Available days",b_slots_al:"Available time slots",b_change:"Change",b_confirm:"{{bConfirm}}",
+f_note:"{{formNote}}",
 f_legal:"By sending this message, you agree that your data is used to answer your request. <a href=\"#confidentialite\" data-dlg=\"confidentialite\">Privacy policy</a>.",
 f_after:"Your email app should open. If not, write directly to <b>{{email}}</b>.",f_copy:"Copy address",f_copied:"Address copied ✓",
 ft_tag:"A site that sells, a business that runs.",ft_legal:"Legal notice",ft_priv:"Privacy",lg_close:"Close ✕",
 lg1_t:"Legal notice",
 lg1_b:"<h3>Site publisher</h3>{{ident}}<h3>Intellectual property</h3><p>The texts, logo and layout of this site belong to Vicino AI. The sites shown in the Work section belong to their respective owners. Any reproduction without written permission is prohibited.</p><h3>Liability</h3><p>The information on this site is indicative and may change. The site links to third-party sites for which Vicino AI is not responsible.</p><h3>Applicable law</h3><p>Belgian law applies to this site. In case of dispute, Belgian courts have jurisdiction, unless the law provides otherwise.</p>",
 lg2_t:"Privacy policy",
-lg2_b:"<p>This page explains which personal data is collected through this site and how it is used, in line with the General Data Protection Regulation (GDPR).</p><h3>Data controller</h3><p>Vicino AI, whose details are in the <a href=\"#mentions\" data-dlg=\"mentions\">legal notice</a>. Contact: <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Data collected</h3><p>Only what you send yourself, through the contact form or by email: name, email address, phone number (optional) and the content of your message.</p><h3>Why, and on what basis</h3><p>To answer your request and, where relevant, prepare a quote (pre-contractual steps taken at your request, art. 6.1.b GDPR), then to follow our business relationship (legitimate interest, art. 6.1.f).</p><h3>Who has access</h3><p>Only the person responsible for the site. The email provider that receives your messages acts as a technical processor. Your data is neither sold nor shared for commercial purposes.</p><h3>How long</h3><p>Conversations that lead nowhere are deleted after {{retention}}. If we work together, the data needed for the contract and for accounting and legal obligations is kept as long as the law requires.</p><h3>Your rights</h3><p>You can ask for access to your data, its correction or erasure, restriction of processing, or object to it, by writing to <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Complaints</h3><p>You can lodge a complaint with the Belgian Data Protection Authority: Rue de la Presse 35, 1000 Brussels, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies and trackers</h3><p>This site uses no advertising cookies and no audience-measurement tool. It loads no font, script or statistics from third-party services.</p>"
+lg2_b:"<p>This page explains which personal data is collected through this site and how it is used, in line with the General Data Protection Regulation (GDPR).</p><h3>Data controller</h3><p>Nathan Moitié (Vicino AI), whose details are in the <a href=\"#mentions\" data-dlg=\"mentions\">legal notice</a>. Contact: <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Data collected</h3><p>Only what you send yourself, through the contact form or by email: name, email address, phone number (optional) and the content of your message{{crmData}}.</p><h3>Why, and on what basis</h3><p>To answer your request and, where relevant, prepare a quote (pre-contractual steps taken at your request, art. 6.1.b GDPR), then to follow our business relationship (legitimate interest, art. 6.1.f).</p><h3>Who has access</h3><p>Only the person responsible for the site. The email provider that receives your messages (Google Workspace) acts as a technical processor. The site host (GitHub Pages) receives visitors’ IP addresses in its technical logs. Both providers are based in the United States, so data may be processed outside the European Union. {{crmWho}} Your data is neither sold nor shared for commercial purposes.</p><h3>How long</h3><p>Conversations that lead nowhere are deleted after {{retention}}. If we work together, the data needed for the contract and for accounting and legal obligations is kept as long as the law requires.</p><h3>Your rights</h3><p>You can ask for access to your data, its correction or erasure, restriction of processing, or object to it, by writing to <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Complaints</h3><p>You can lodge a complaint with the Belgian Data Protection Authority: Rue de la Presse 35, 1000 Brussels, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies and trackers</h3><p>This site uses no advertising cookies and no audience-measurement tool. It loads no font, script or statistics from third-party services.</p>"
 }};
 /*END-DATA*/
 
@@ -994,18 +1059,168 @@ if(!reduce&&fine){
   hero.addEventListener('pointerleave',()=>{g1.style.transform='';g2.style.transform=''});
 })();
 
-/* formulaire -> mailto, avec une solution de repli visible */
+/* formulaire + réservation d'appel : CRM (Supabase) si configuré, sinon messagerie */
 (function(){
-  const form=document.getElementById('f'),stat=document.getElementById('fstat');
+  const form=document.getElementById('f'),stat=document.getElementById('fstat'),btn=form.querySelector('[type=submit]');
+  const book=document.getElementById('book'),bDays=document.getElementById('bDays'),bSlots=document.getElementById('bSlots'),bHint=document.getElementById('bHint');
+  const recap=document.getElementById('fRecap'),recapT=document.getElementById('fRecapT');
+  const crmOn=!!(CRM.url&&CRM.anonKey),sheetOn=!crmOn&&!!SHEET.url,TZ='Europe/Brussels';
+  const M={
+    fr:{busy:'Envoi en cours…',booking:'Réservation en cours…',ok:'Merci ! Votre message est bien arrivé. Je vous recontacte rapidement.',
+        booked:(d,h)=>'C’est réservé ! Rendez-vous le '+d+' à '+h+'. Vous allez recevoir un e-mail de confirmation.',
+        requested:(d,h)=>'Demande envoyée pour le '+d+' à '+h+'. Je vous confirme le rendez-vous par e-mail très vite.',
+        invalid:'Vérifiez votre nom, votre e-mail et votre message, puis réessayez.',needTel:'Indiquez votre téléphone pour que je puisse vous appeler.',
+        taken:'Ce créneau vient d’être pris : choisissez-en un autre.',
+        limit:'Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure ou écrivez directement à ',
+        err:'L’envoi n’a pas abouti. Votre messagerie s’ouvre avec le message prêt.',
+        recap:(n,d,h)=>'Appel de '+n+' minutes le <b>'+d+' à '+h+'</b>'+(crmOn?'':' · à confirmer par e-mail'),pick:'Choisissez un jour puis une heure (heure de Belgique).',none:'Aucun créneau libre pour le moment : utilisez le formulaire.',slot:'Créneau souhaité : '},
+    en:{busy:'Sending…',booking:'Booking…',ok:'Thank you! Your message has arrived. I’ll get back to you shortly.',
+        booked:(d,h)=>'Booked! See you on '+d+' at '+h+'. You will receive a confirmation email.',
+        requested:(d,h)=>'Request sent for '+d+' at '+h+'. I’ll confirm the appointment by email very soon.',
+        invalid:'Please check your name, email and message, then try again.',needTel:'Please give your phone number so I can call you.',
+        taken:'That slot has just been taken: please pick another one.',
+        limit:'You’ve already sent several messages. Try again in an hour or write directly to ',
+        err:'Sending failed. Your email app is opening with the message ready.',
+        recap:(n,d,h)=>n+'-minute call on <b>'+d+' at '+h+'</b>'+(crmOn?'':' · to be confirmed by email'),pick:'Pick a day, then a time (Belgian time).',none:'No free slot at the moment: please use the form.',slot:'Preferred slot: '}
+  };
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  async function rpc(fn,body){
+    const k=CRM.anonKey,h={'Content-Type':'application/json',apikey:k};
+    if(k.startsWith('eyJ'))h.Authorization='Bearer '+k; /* ancienne clé « anon » (JWT) */
+    const r=await fetch(CRM.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body||{})});
+    const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null;
+  }
+  /* heures de Bruxelles -> ISO (gère l'heure d'été) */
+  function off(ms){const p=new Date(ms).toLocaleString('en-US',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).match(/(\d+)\/(\d+)\/(\d+),\s(\d+):(\d+)/);
+    return (Date.UTC(+p[3],+p[1]-1,+p[2],+p[4]%24,+p[5])-ms)/6e4}
+  function iso(d,hm){const [y,m,j]=d.split('-').map(Number),[hh,mi]=hm.split(':').map(Number);let t=Date.UTC(y,m-1,j,hh,mi);t-=off(t)*6e4;t=Date.UTC(y,m-1,j,hh,mi)-off(t)*6e4;return new Date(t).toISOString()}
+  const addD=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+  const mins=s=>{const [a,b]=s.split(':').map(Number);return a*60+b};
+  const hmOf=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const loc=()=>lang==='en'?'en-GB':'fr-BE';
+  const fmtJour=d=>new Date(d+'T12:00:00Z').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+
+  let dispo=null,occ=[],days=[],dSel=null,sel=null; /* sel = {s:ISO, h:'09:20', d:'YYYY-MM-DD'} */
+
+  function computeDays(){
+    days=[];if(!dispo)return;
+    const lim=Date.now()+(crmOn?2:CAL.delai)*36e5;let d=new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+    for(let n=0;days.length<12&&n<45;n++,d=addD(d,1)){
+      const w=new Date(d+'T12:00:00Z').getUTCDay()||7;if(!dispo.jours.includes(w))continue;
+      const slots=[];
+      for(let m=mins(dispo.debut);m+dispo.duree<=mins(dispo.fin);m+=dispo.duree){
+        const s=iso(d,hmOf(m)),e=new Date(+new Date(s)+dispo.duree*6e4).toISOString();
+        if(+new Date(s)<lim||occ.some(o=>new Date(o.debut).toISOString()<e&&new Date(o.fin).toISOString()>s))continue;
+        slots.push({h:hmOf(m),s});
+      }
+      if(slots.length)days.push({d,slots});
+    }
+    if(!days.find(x=>x.d===dSel))dSel=days[0]&&days[0].d;
+    if(sel&&!days.some(x=>x.slots.some(y=>y.s===sel.s)))sel=null;
+  }
+  function draw(){
+    if(!dispo)return;
+    const m=M[lang],j=days.find(x=>x.d===dSel);
+    bDays.innerHTML=days.map(x=>{const t=new Date(x.d+'T12:00:00Z');
+      return '<button type="button" data-d="'+x.d+'" aria-pressed="'+(x.d===dSel)+'"><small>'+t.toLocaleDateString(loc(),{weekday:'short',timeZone:'UTC'})+'</small><b>'+t.getUTCDate()+'</b><small>'+t.toLocaleDateString(loc(),{month:'short',timeZone:'UTC'})+'</small></button>'}).join('');
+    bSlots.innerHTML=(j?j.slots:[]).map(x=>'<button type="button" data-s="'+x.s+'" data-h="'+x.h+'" aria-pressed="'+(!!sel&&sel.s===x.s)+'">'+x.h+'</button>').join('');
+    bHint.textContent=days.length?m.pick:m.none;
+    book.hidden=false;paintForm();
+  }
+  function paintForm(){
+    const m=M[lang],span=btn.firstElementChild;
+    if(sel){recapT.innerHTML=m.recap(dispo.duree,esc(fmtJour(sel.d)),esc(sel.h));recap.hidden=false}else recap.hidden=true;
+    span.dataset.i=sel?'b_confirm':'f_send';span.innerHTML=fill(T[lang][span.dataset.i],lang);
+    form.m.required=!sel;form.p.required=!!sel;
+  }
+  bDays.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dSel=b.dataset.d;sel=null;draw()});
+  bSlots.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sel={s:b.dataset.s,h:b.dataset.h,d:dSel};draw();form.n.focus({preventScroll:false})});
+  document.getElementById('fRecapX').addEventListener('click',()=>{sel=null;draw()});
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{draw();paintForm()},0)));
+
+  let loaded=false;
+  async function load(){
+    try{
+      const r=await Promise.all([rpc('disponibilites'),rpc('creneaux_occupes',{p_from:new Date().toISOString(),p_to:new Date(Date.now()+45*864e5).toISOString()})]);
+      dispo=r[0];occ=r[1]||[];computeDays();
+      if(!days.length){book.hidden=true;return} /* aucun créneau : seul le formulaire reste */
+      draw();
+    }catch(err){book.hidden=true}
+  }
+  async function loadSheet(){ /* créneaux déjà demandés (Apps Script) */
+    try{
+      const r=await (await fetch(SHEET.url+(SHEET.url.includes('?')?'&':'?')+'a=creneaux')).json();
+      occ=(r.occupes||[]).map(x=>({debut:x,fin:new Date(+new Date(x)+CAL.duree*6e4).toISOString()}));
+    }catch(err){}
+    computeDays();if(days.length)draw();else book.hidden=true;
+  }
+  const reload=()=>crmOn?load():loadSheet();
+  if(!crmOn){ /* sans CRM : créneaux calculés sur place */
+    dispo=CAL;computeDays();if(days.length)draw();
+  }
+  if(crmOn||sheetOn){ /* chargé seulement quand le visiteur approche du formulaire (aucune requête avant) */
+    const go=()=>{if(loaded)return;loaded=true;reload()};
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();go()}},{rootMargin:'600px 0px'});io.observe(document.getElementById('contact'))}
+    else go();
+  }
+
   function legacyCopy(txt){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
-  form.addEventListener('submit',e=>{
-    e.preventDefault();const f=e.target,c=CONTACT_INFO;
-    const sub=encodeURIComponent('Vicino AI — '+f.t.selectedOptions[0].textContent);
+  function viaMail(f){
+    const c=CONTACT_INFO,m=M[lang];
+    const sub=encodeURIComponent(sel?(lang==='en'?'Vicino AI — Call request, ':'Vicino AI — Demande d’appel, ')+fmtJour(sel.d)+' '+sel.h:'Vicino AI — '+f.t.selectedOptions[0].textContent);
     const lines=[f.m.value,'','— '+f.n.value+' ('+f.e.value+')'];
     if(f.p.value.trim())lines.push('Tél. / Phone : '+f.p.value.trim());
+    if(sel)lines.push(m.slot+fmtJour(sel.d)+' '+sel.h);
     const body=encodeURIComponent(lines.join('\n'));
     stat.innerHTML='<span>'+fill(T[lang].f_after,lang)+'</span> <button type="button" class="copy mono" id="copyMail">'+T[lang].f_copy+'</button>';
     location.href='mailto:'+c.email+'?subject='+sub+'&body='+body;
+  }
+  async function viaCrm(f){
+    const typeLabel=f.t.selectedOptions[0].textContent,src=(f.s&&f.s.value)||null;
+    try{
+      if(sel){
+        await rpc('reserver_appel',{p_nom:f.n.value,p_email:f.e.value,p_telephone:f.p.value,p_debut:sel.s,
+          p_message:('['+typeLabel+'] '+f.m.value).trim().slice(0,1000),p_langue:lang,p_source:src});
+        return 'booked';
+      }
+      await rpc('submit_contact',{p_nom:f.n.value,p_email:f.e.value,p_telephone:f.p.value,p_type:f.t.value,p_message:f.m.value,
+        p_langue:lang,p_piege:f.website?f.website.value:'',p_source:src});
+      return 'ok';
+    }catch(err){
+      const t=String(err.message);
+      if(t.includes('creneau_pris'))return 'taken';
+      if(t.includes('trop_de'))return 'limit';
+      if(t.includes('email_invalide')||t.includes('champs_manquants'))return 'invalid';
+      throw err;
+    }
+  }
+  async function viaSheet(f){
+    const r=await fetch(SHEET.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+      nom:f.n.value,email:f.e.value,tel:f.p.value,type:f.t.value,typeLabel:f.t.selectedOptions[0].textContent,message:f.m.value,
+      source:(f.s&&f.s.value)||'',langue:lang,website:f.website?f.website.value:'',creneau:sel?sel.s:''})});
+    const j=await r.json();
+    if(j&&j.ok)return sel?'requested':'ok';
+    if(j&&j.error==='taken')return 'taken';
+    if(j&&j.error==='limit')return 'limit';
+    if(j&&j.error==='invalid')return 'invalid';
+    throw new Error(j&&j.error||'err');
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.target,m=M[lang];
+    if(f.website&&f.website.value)return; /* champ piège rempli : robot */
+    if(!crmOn&&!sheetOn){viaMail(f);return}
+    if(sel&&!f.p.value.trim()){stat.textContent=m.needTel;f.p.focus();return}
+    btn.disabled=true;stat.textContent=sel?m.booking:m.busy;
+    try{
+      const was=sel,res=crmOn?await viaCrm(f):await viaSheet(f);
+      if(res==='ok'){stat.textContent=m.ok;f.reset()}
+      else if(res==='booked'){stat.textContent=m.booked(fmtJour(was.d),was.h);f.reset();sel=null;occ=occ.concat([{debut:was.s,fin:new Date(+new Date(was.s)+dispo.duree*6e4).toISOString()}]);computeDays();if(days.length)draw();else book.hidden=true}
+      else if(res==='requested'){stat.textContent=m.requested(fmtJour(was.d),was.h);f.reset();sel=null;occ=occ.concat([{debut:was.s,fin:new Date(+new Date(was.s)+CAL.duree*6e4).toISOString()}]);computeDays();if(days.length)draw();else book.hidden=true}
+      else if(res==='taken'){stat.textContent=m.taken;sel=null;await reload()}
+      else if(res==='limit'){stat.innerHTML='<span>'+m.limit+'<a href="mailto:'+CONTACT_INFO.email+'">'+CONTACT_INFO.email+'</a>.</span>'}
+      else stat.textContent=m.invalid;
+    }catch(err){stat.textContent=m.err;const f2=f;setTimeout(()=>viaMail(f2),1400)}
+    finally{btn.disabled=false}
   });
   stat.addEventListener('click',e=>{
     const b=e.target.closest('#copyMail');if(!b)return;
