@@ -134,7 +134,7 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 .cta-band p{font-size:clamp(1.5rem,3.6vw,2.8rem);font-weight:760;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
 .cta-band p em{font-family:var(--serif,'Instrument Serif',serif);font-weight:400;color:var(--lo)}
 .fab{white-space:nowrap;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,160%);transition:transform .5s var(--ease),opacity .3s;opacity:0;pointer-events:none;display:none}
-@media (max-width:960px){.fab{display:inline-flex;--lo:#d4693f;--cta:#120b07;--ink:#efe8dc;--bg:#0c0b0a;box-shadow:0 14px 40px -10px rgba(0,0,0,.6)}.fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}}
+@media (max-width:960px){.fab{display:flex;gap:10px;align-items:stretch;--lo:#d4693f;--cta:#120b07;--ink:#efe8dc;--bg:#0c0b0a}.fab .btn{box-shadow:0 14px 40px -10px rgba(0,0,0,.6)}.fab-call{display:grid;place-items:center;width:3.6rem;background:var(--bg);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);box-shadow:0 14px 40px -10px rgba(0,0,0,.6);transition:background .3s,color .3s}.fab-call[hidden]{display:none}.fab-call svg{width:22px;height:22px}.fab-call:hover,.fab-call:active{background:var(--ink);color:var(--bg)}.fab-call:focus-visible{outline:2px solid var(--lo);outline-offset:3px}@media (max-width:359px){.fab-call{display:none}}.fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}}
 .avail{display:flex;align-items:center;gap:.6rem}
 .dot{width:8px;height:8px;background:var(--terra);border-radius:50%;animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,105,63,.7)}70%,100%{box-shadow:0 0 0 10px rgba(212,105,63,0)}}
@@ -463,7 +463,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </nav>
 
-<a class="btn pri fab" id="fab" href="#contact"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<div class="fab" id="fab"><a class="btn pri" href="#contact"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a><a class="fab-call" id="fabCall" href="#contact" hidden="" data-al="h_call" aria-label="Appeler Nathan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a></div>
 
 <div class="menu" id="menu">
   <a class="ml" href="#realisations" data-i="n_work">Projets</a>
@@ -911,7 +911,7 @@ a_text:"Je suis Nathan, fondateur de Vicino AI à Enghien. Vicino veut dire <em>
 a_f1:"Basé à Enghien",a_f2:"E-business · EPHEC",a_f3:"Français · English",
 c_title:"On en <em>parle ?</em>",c_lead:"Dites-moi en quelques lignes ce que vous voulez améliorer. Je vous recontacte pour un appel de vingt minutes, sans engagement.",
 c_info:"Enghien, Belgique · Français · English{{phoneSep}}",
-f_hp:"Ne pas remplir",f_name:"Votre nom",f_mail:"Votre e-mail",f_tel:"Téléphone (facultatif)",f_type:"Type de projet",f_msg:"Votre projet en quelques mots",
+h_call:"Appeler Nathan",f_hp:"Ne pas remplir",f_name:"Votre nom",f_mail:"Votre e-mail",f_tel:"Téléphone (facultatif)",f_type:"Type de projet",f_msg:"Votre projet en quelques mots",
 f_o1:"Commerce local",f_o2:"E-commerce / PME",f_o3:"Autre",f_send:"Envoyer",
 f_src:"Comment m’avez-vous connu ? (facultatif)",f_s0:"—",f_s1:"Recherche Google",f_s2:"Bouche-à-oreille",f_s3:"Salon, événement",f_s4:"Partenaire, réseau",f_s5:"Autre",
 b_title:"Réserver <em>un appel</em>",b_sub:"{{bookSub}}",b_days_al:"Jours disponibles",b_slots_al:"Créneaux disponibles",b_change:"Changer",b_confirm:"{{bConfirm}}",
@@ -977,7 +977,7 @@ a_text:"I'm Nathan, founder of Vicino AI in Enghien. Vicino means <em>close</em>
 a_f1:"Based in Enghien",a_f2:"E-business · EPHEC",a_f3:"Français · English",
 c_title:"Shall we <em>talk?</em>",c_lead:"Tell me in a few lines what you'd like to improve. I'll get back to you for a twenty-minute call, no strings attached.",
 c_info:"Enghien, Belgium · Français · English{{phoneSep}}",
-f_hp:"Do not fill in",f_name:"Your name",f_mail:"Your email",f_tel:"Phone (optional)",f_type:"Project type",f_msg:"Your project in a few words",
+h_call:"Call Nathan",f_hp:"Do not fill in",f_name:"Your name",f_mail:"Your email",f_tel:"Phone (optional)",f_type:"Project type",f_msg:"Your project in a few words",
 f_o1:"Local business",f_o2:"E-commerce / SME",f_o3:"Other",f_send:"Send",
 f_src:"How did you hear about me? (optional)",f_s0:"—",f_s1:"Google search",f_s2:"Word of mouth",f_s3:"Trade show, event",f_s4:"Partner, network",f_s5:"Other",
 b_title:"Book <em>a call</em>",b_sub:"{{bookSub}}",b_days_al:"Available days",b_slots_al:"Available time slots",b_change:"Change",b_confirm:"{{bConfirm}}",
@@ -1043,7 +1043,7 @@ a_text:"Ik ben Nathan, oprichter van Vicino AI in Edingen. Vicino betekent <em>d
 a_f1:"Gevestigd in Edingen",a_f2:"E-business · EPHEC",a_f3:"Français · English",
 c_title:"Zullen we <em>praten?</em>",c_lead:"Vertel me in enkele regels wat u wilt verbeteren. Ik neem contact met u op voor een gesprek van twintig minuten, vrijblijvend.",
 c_info:"Edingen, België · Français · English{{phoneSep}}",
-f_hp:"Niet invullen",f_name:"Uw naam",f_mail:"Uw e-mailadres",f_tel:"Telefoon (optioneel)",f_type:"Soort project",f_msg:"Uw project in enkele woorden",
+h_call:"Bel Nathan",f_hp:"Niet invullen",f_name:"Uw naam",f_mail:"Uw e-mailadres",f_tel:"Telefoon (optioneel)",f_type:"Soort project",f_msg:"Uw project in enkele woorden",
 f_o1:"Lokale zaak",f_o2:"Webshop / kmo",f_o3:"Andere",f_send:"Verzenden",
 f_src:"Hoe hebt u mij leren kennen? (optioneel)",f_s0:"—",f_s1:"Zoeken op Google",f_s2:"Mond-tot-mondreclame",f_s3:"Beurs, evenement",f_s4:"Partner, netwerk",f_s5:"Andere",
 b_title:"Boek <em>een gesprek</em>",b_sub:"{{bookSub}}",b_days_al:"Beschikbare dagen",b_slots_al:"Beschikbare tijdstippen",b_change:"Wijzigen",b_confirm:"{{bConfirm}}",
@@ -1187,6 +1187,8 @@ new ResizeObserver(()=>{measureTops();onScroll()}).observe(document.body);
 (function(){
   const fab=document.getElementById('fab'),hero=document.getElementById('top'),ct=document.getElementById('contact');
   if(!fab||!hero||!ct)return;
+  const call=document.getElementById('fabCall');
+  if(call&&CONTACT_INFO.phone){call.href=telHref(CONTACT_INFO.phone);call.hidden=false}
   let ho=false,ci=false;
   const set=()=>fab.classList.toggle('show',ho&&!ci&&!document.body.classList.contains('mo'));
   new IntersectionObserver(e=>{ho=!e[0].isIntersecting;set()}).observe(hero);
