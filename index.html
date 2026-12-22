@@ -137,6 +137,7 @@ html[data-mode=dark] .mode:active .k{transform:translateX(20px)}
 .hero-mark .vo{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .35s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadeg{to{opacity:1}}
+.wm-fx{position:relative;width:100%;height:clamp(70px,16vw,230px);margin:0 0 clamp(1rem,2.6vw,2rem);pointer-events:none}.wm-fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}.wm-fx.on canvas{opacity:1}.wm-lab{position:absolute;left:0;top:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 .3rem .4rem;font-size:11px;letter-spacing:.08em;white-space:nowrap;opacity:.6;pointer-events:none;will-change:transform}.wm-fb{display:none;font-weight:800;letter-spacing:-.02em;font-size:clamp(3rem,14vw,12rem);line-height:1}.wm-fb b{color:var(--lo);font-weight:800}.wm-fx.nogl{height:auto}.wm-fx.nogl .wm-fb{display:block}.wm-fx.nogl canvas,.wm-fx.nogl .wm-lab{display:none}
 .hero .kicker{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;color:var(--mute);margin-bottom:clamp(1.2rem,3vw,2.4rem);position:relative}
 .hero h1{font-size:clamp(2.7rem,9.4vw,9rem);position:relative}
 .hero h1 .l2{display:block}
@@ -168,7 +169,7 @@ html[data-mode=dark] .mode:active .k{transform:translateX(20px)}
 /* le champ de points remplace le grand V du hero (le V reste dans le menu, le badge et les bandeaux) */
 .hero-mark{display:none}
 .hero.no-wave .hero-mark{display:block}
-.hero .lead,.hero .cyc-row,.hero .kicker{text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
+.hero .lead,.hero .cyc-row{text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
 #wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease)}
 #wave.on{opacity:1}
 
@@ -414,7 +415,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   .step p{grid-column:2}
   .c-grid{grid-template-columns:1fr}
   .hero-mark{opacity:.55;right:-14vw;height:62vh}
-  .badge{bottom:auto;top:96px;right:5vw}
+  .badge{display:none}
 }
 @media(max-width:560px){
   form .row{grid-template-columns:1fr}
@@ -482,9 +483,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 
   <div class="wrap">
-    <div class="kicker mono">
-      <span data-i="h_k1">Studio web · Enghien, Belgique</span><span data-i="h_k2">Vicino = « proche » en italien</span>
-    </div>
+    <div class="wm-fx" id="wmFx" aria-hidden="true"><canvas></canvas><span class="wm-lab mono"></span><span class="wm-lab mono"></span><span class="wm-lab mono"></span><span class="wm-fb">VICINO <b>AI</b></span></div>
     <h1 class="big" data-split="" data-i="h_title">Plus <em>près</em><span class="l2">de vos clients.</span></h1>
     <div class="cyc-row fade">
       <span class="pre" data-i="h_pre">Je crée</span>
@@ -1150,7 +1149,7 @@ const MODE_COLORS={dark:{hero:'#0c0b0a',work:'#1b1612',offers:'#281b13',pricing:
 const root_=document.documentElement,modeSw=document.getElementById('modeSw');
 let mode=root_.dataset.mode==='light'?'light':'dark';
 function paintMeta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=MODE_COLORS[mode][document.body.dataset.t]||MODE_COLORS[mode].hero}
-function setMode(m){mode=m;root_.dataset.mode=m;modeSw.setAttribute('aria-checked',String(m==='dark'));try{localStorage.setItem('vm',m)}catch(e){}paintMeta();if(window.waveMode)window.waveMode(m)}
+function setMode(m){mode=m;root_.dataset.mode=m;modeSw.setAttribute('aria-checked',String(m==='dark'));try{localStorage.setItem('vm',m)}catch(e){}paintMeta();if(window.waveMode)window.waveMode(m);if(window.wmMode)window.wmMode(m)}
 modeSw.setAttribute('aria-checked',String(mode==='dark'));
 modeSw.addEventListener('click',()=>setMode(mode==='dark'?'light':'dark'));
 let secTops=[],ticking=false;
@@ -1459,6 +1458,178 @@ if(!reduce&&fine){
   });
   const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h))open(h)};
   addEventListener('hashchange',fromHash);fromHash();
+})();
+
+/* En-tête « VICINO AI » : mot vectoriel (WebGL), points sur le contour et cadre qui suit le curseur */
+(function(){
+  const host=document.getElementById('wmFx'),hero=document.getElementById('top');
+  if(!host||!hero)return;
+  const canvas=host.querySelector('canvas'),labs=[...host.querySelectorAll('.wm-lab')];
+  const fail=()=>host.classList.add('nogl');
+  const attrs={alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true};
+  const gl=canvas.getContext('webgl2',attrs)||canvas.getContext('webgl',attrs);
+  if(!gl){fail();return}
+  const isGL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+  const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TEXT='VICINO AI',FONT='Bricolage',WEIGHT=800,SPACING='-0.02em',MAXTEX=4096;
+  const HANDLES=3,CELL_ASPECT=.6,DRIFT_X=.08,DRIFT_Y=.04,DRIFT_RATE=1.3,DRIFT_RATE_Y=1.69,SWEEP_RATE=.5,SWEEP_BAND=.28,RESNAP=.2,DAMP_REF=20,SPEED=1,DAMPING=.6,SPREAD=.27;
+  const DOT_D=4/440,DOT_P=12/440;
+  const COL={dark:{text:[.937,.91,.863],shade:[.831,.412,.247],acc:[.831,.412,.247,.55],css:'#d4693f'},light:{text:[.078,.067,.059],shade:[.659,.29,.145],acc:[.659,.29,.145,.55],css:'#a84a25'}};
+  let pal=document.documentElement.dataset.mode==='light'?'light':'dark';
+  const clamp=(x,a,b)=>x<a?a:x>b?b:x,fract=x=>x-Math.floor(x);
+  const VERT='attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}';
+  const FRAG=`precision highp float;
+uniform sampler2D uMap;uniform vec2 uRes;uniform vec2 uAtlas;uniform vec2 uPtr;uniform float uReach;
+uniform vec3 uText;uniform vec3 uShade;uniform vec4 uAccent;uniform vec2 uV0;uniform vec2 uV1;uniform vec2 uV2;uniform float uHalf;
+varying vec2 vUv;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec2 blurRG(vec2 uv,float e){vec4 sum=vec4(0.0);for(int i=0;i<6;i++){float fi=float(i);float th=radians(fi/6.0*360.0);vec2 dir=vec2(cos(th),sin(th));vec2 off=dir*(hash(vec2(fi,uv.x+uv.y))+e);sum+=texture2D(uMap,uv+off*e);}return (sum/6.0).rg;}
+vec2 segment(vec2 p,vec2 a,vec2 b){vec2 ab=b-a;vec2 ap=p-a;float t=clamp(dot(ap,ab)/max(dot(ab,ab),1e-8),0.0,1.0);return vec2(length(ap-ab*t),t);}
+float stroke(float d,float lw,float px){return 1.0-smoothstep(lw,lw+px,d);}
+float dashedLine(vec2 p,vec2 a,vec2 b,float lw,float px){vec2 s=segment(p,a,b);float dash=step(0.5,fract(s.y*length(b-a)*100.0));return stroke(s.x,lw,px)*dash;}
+float boxEdge(vec2 p,vec2 c,float h,float lw,float px){vec2 q=abs(p-c)-vec2(h);float d=length(max(q,0.0))+min(max(q.x,q.y),0.0);return stroke(abs(d),lw,px);}
+void main(){
+  float aspect=uRes.x/uRes.y;
+  vec2 E=(vUv*uRes-(uRes-uAtlas)*0.5)/uAtlas;
+  float inside=step(0.0,E.x)*step(E.x,1.0)*step(0.0,E.y)*step(E.y,1.0);
+  vec2 safeUv=clamp(E,0.0,1.0);
+  float b=clamp(1.0-E.y*3.5,0.0,1.0)*0.008;
+  vec2 soft=blurRG(safeUv,b);vec2 sharp=blurRG(safeUv,b*0.1);
+  float d=length((vUv-uPtr)/vec2(1.0,aspect));
+  float k=1.0-pow(smoothstep(0.0,max(uReach,1e-4),d),3.0);
+  float mask=mix(soft.r,sharp.g,k)*inside;
+  vec3 fill=mix(uShade,uText,smoothstep(0.0,1.0,E.y));
+  vec2 P=vec2(vUv.x*aspect,vUv.y);
+  float px=1.0/uRes.y;float lw=px*0.2;
+  float lines=max(max(dashedLine(P,uV0,uV1,lw,px),dashedLine(P,uV1,uV2,lw,px)),dashedLine(P,uV2,uV0,lw,px));
+  float boxes=max(max(boxEdge(P,uV0,uHalf,lw,px),boxEdge(P,uV1,uHalf,lw,px)),boxEdge(P,uV2,uHalf,lw,px));
+  float A=max(lines,boxes)*uAccent.a*(1.0-vUv.y);
+  vec4 card=vec4(fill*mask,mask);
+  vec4 comp=vec4(uAccent.rgb*A,A)+card*(1.0-A);
+  gl_FragColor=comp*pow(clamp(E.y,0.0,1.0),0.7);
+}`;
+  const mk=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,FRAG));
+  gl.bindAttribLocation(prog,0,'aPos');gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){fail();return}
+  const U={};['uMap','uRes','uAtlas','uPtr','uReach','uText','uShade','uAccent','uV0','uV1','uV2','uHalf'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+  const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.disable(gl.BLEND);
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+
+  let boxW=1,boxH=1,dpr=1,bufW=0,bufH=0,dirty=true,fontPx=40,ratioW=1,ratioH=1,atlasKey='',vis=true,running=true;
+  const fs=px=>`normal ${WEIGHT} ${px}px ${FONT}`;
+  function setFont(ctx,px){ctx.font=fs(px);try{if('letterSpacing' in ctx)ctx.letterSpacing=SPACING}catch(e){}}
+  const probe=document.createElement('canvas').getContext('2d');
+  function fitPx(){setFont(probe,100);const w=probe.measureText(TEXT).width||600;return boxW*.985/(w/100)}
+  function buildAtlas(px){
+    let f=Math.max(8,px*dpr);setFont(probe,f);let m=probe.measureText(TEXT);
+    let asc=m.actualBoundingBoxAscent||f*.8,desc=m.actualBoundingBoxDescent||f*.22,pad=f*.12;
+    const over=Math.max((m.width+pad*2)/MAXTEX,(asc+desc+pad*2)/MAXTEX);
+    if(over>1){f=Math.max(8,f/over);setFont(probe,f);m=probe.measureText(TEXT);asc=m.actualBoundingBoxAscent||f*.8;desc=m.actualBoundingBoxDescent||f*.22;pad=f*.12}
+    const w=Math.max(1,Math.ceil(m.width+pad*2)),h=Math.max(1,Math.ceil(asc+desc+pad*2));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
+    c.fillStyle='#000';c.fillRect(0,0,w,h);setFont(c,f);c.textBaseline='alphabetic';c.textAlign='left';c.globalCompositeOperation='lighter';
+    c.fillStyle='#ff0000';c.fillText(TEXT,pad,pad+asc);
+    const block=asc+desc;c.strokeStyle='#00ff00';c.lineCap='round';c.lineJoin='round';c.lineWidth=Math.max(1,block*DOT_D);c.setLineDash([0,Math.max(2,block*DOT_P)]);c.strokeText(TEXT,pad,pad+asc);
+    const per=px/f;return{cv,cssW:w*per,cssH:h*per}
+  }
+  function rebuild(){
+    const a=buildAtlas(fontPx);ratioW=a.cssW/fontPx;ratioH=a.cssH/fontPx;
+    gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a.cv);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    const cw=a.cv.width,ch=a.cv.height,pot=(cw&(cw-1))===0&&(ch&(ch-1))===0;
+    if(isGL2||pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+    else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    const hh=Math.ceil(ratioH*fontPx*1.22);if(Math.abs(host.offsetHeight-hh)>1){host.style.height=hh+'px'}
+  }
+  function resize(){
+    boxW=Math.max(1,host.offsetWidth);boxH=Math.max(1,host.offsetHeight);dpr=Math.min(2,devicePixelRatio||1);
+    const w=Math.round(boxW*dpr),h=Math.round(boxH*dpr);if(w!==bufW||h!==bufH){bufW=w;bufH=h;canvas.width=w;canvas.height=h}
+  }
+  function sync(){
+    if(dirty){dirty=false;resize()}
+    fontPx=fitPx();
+    const key=[boxW,dpr,Math.ceil(fontPx/64)].join('|');
+    if(key!==atlasKey){atlasKey=key;rebuild();resize()}
+  }
+  const target={x:-.5,y:.5},eased={x:-.5,y:.5},cells=[],verts=[];
+  for(let i=0;i<HANDLES;i++){cells.push({x:-.5,y:.5});verts.push({x:-.5,y:.5})}
+  let hasPtr=false,sweepClock=0,driftT=0;
+  function snap(x,y,cw,ch){
+    const cx=Math.floor(x/cw),cy=Math.floor(y/ch),found=[];
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const px=(cx+i+.5)*cw,py=(cy+j+.5)*ch;found.push({x:px,y:py,d:Math.hypot(px-x,py-y)})}
+    found.sort((a,b)=>a.d-b.d);for(let i=0;i<HANDLES;i++){cells[i].x=found[i+1].x;cells[i].y=found[i+1].y}
+  }
+  hero.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    const r=host.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
+    hasPtr=true;target.x=(e.clientX-r.left)/r.width;target.y=1-(e.clientY-r.top)/r.height;
+  },{passive:true});
+  function step(dt){
+    const rate=SPEED,cw=SPREAD,ch=cw*CELL_ASPECT,aspect=boxW/boxH;
+    if(!hasPtr){
+      const band=ratioH*fontPx/boxH;
+      target.x+=dt*SWEEP_RATE*rate;target.y=(1-band)/2+SWEEP_BAND*band;
+      if(target.x>1.5){target.x=-.5;eased.x=-.5}
+      sweepClock+=dt;if(sweepClock>=RESNAP){sweepClock=0;snap(target.x*aspect,target.y,cw,ch)}
+    }else snap(target.x*aspect,target.y,cw,ch);
+    const damp=clamp(DAMPING*DAMP_REF*dt,0,1);eased.x+=(target.x-eased.x)*damp;eased.y+=(target.y-eased.y)*damp;
+    driftT+=dt*rate;
+    for(let i=0;i<HANDLES;i++){
+      const c=cells[i],sx=Math.round(c.x/cw-.5),sy=Math.round(c.y/ch-.5);
+      const h1=fract(Math.sin(sx*127.1+sy*311.7)*43758.5453),h2=fract(Math.sin(sx*269.5+sy*183.3)*43758.5453);
+      verts[i].x=c.x+DRIFT_X*cw*Math.sin(driftT*DRIFT_RATE+h1*Math.PI*2);
+      verts[i].y=c.y+DRIFT_Y*ch*Math.sin(driftT*DRIFT_RATE_Y+h2*Math.PI*2);
+    }
+  }
+  const handleHalf=()=>Math.max(18,109*(boxH/800))/2;
+  function writeLabels(){
+    const aspect=boxW/boxH,half=handleHalf();
+    for(let i=0;i<HANDLES;i++){
+      const el=labs[i];if(!el)continue;
+      const bx=verts[i].x/aspect,by=verts[i].y;
+      el.style.transform=`translate(${bx*boxW-half}px,${(1-by)*boxH-half}px)`;
+      el.textContent=Math.round(clamp(bx*100,0,100))+', '+Math.round(clamp(by*100,0,100));
+    }
+  }
+  function draw(){
+    const C=COL[pal];
+    gl.viewport(0,0,bufW,bufH);gl.useProgram(prog);gl.uniform1i(U.uMap,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.uniform2f(U.uRes,boxW,boxH);gl.uniform2f(U.uAtlas,ratioW*fontPx,ratioH*fontPx);gl.uniform2f(U.uPtr,eased.x,eased.y);
+    gl.uniform1f(U.uReach,290/1200);
+    gl.uniform3f(U.uText,C.text[0],C.text[1],C.text[2]);gl.uniform3f(U.uShade,C.shade[0],C.shade[1],C.shade[2]);gl.uniform4f(U.uAccent,C.acc[0],C.acc[1],C.acc[2],C.acc[3]);
+    gl.uniform2f(U.uV0,verts[0].x,verts[0].y);gl.uniform2f(U.uV1,verts[1].x,verts[1].y);gl.uniform2f(U.uV2,verts[2].x,verts[2].y);
+    gl.uniform1f(U.uHalf,handleHalf()/boxH);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  let raf=0,last=0;
+  function paintLab(){labs.forEach(l=>{l.style.color=COL[pal].css;l.style.fontSize=Math.max(9,Math.min(11,boxW/110))+'px';l.style.width=l.style.height=handleHalf()*2+'px'})}
+  const frame=now=>{
+    raf=requestAnimationFrame(frame);
+    if(!vis)return;
+    const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+    sync();step(dt);writeLabels();draw();host.classList.add('on');
+  };
+  function once(){ // mouvement réduit : une image fixe, rig posé sur le mot
+    sync();hasPtr=true;target.x=.5;target.y=.45;eased.x=.5;eased.y=.45;
+    const aspect=boxW/boxH;snap(.5*aspect,.45,SPREAD,SPREAD*CELL_ASPECT);
+    for(let i=0;i<HANDLES;i++){verts[i].x=cells[i].x;verts[i].y=cells[i].y}
+    paintLab();writeLabels();draw();host.classList.add('on');
+  }
+  new ResizeObserver(()=>{dirty=true;if(reduceM)once()}).observe(host);
+  if(!reduceM){
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(host);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){last=0;raf=requestAnimationFrame(frame)}});
+    raf=requestAnimationFrame(frame);
+  }
+  const rebake=()=>{atlasKey='';if(reduceM)once()};
+  if(document.fonts){document.fonts.load(fs(64),TEXT).then(rebake,rebake);document.fonts.ready.then(rebake,()=>{})}
+  window.wmMode=m=>{pal=m==='light'?'light':'dark';paintLab();if(reduceM)once()};
+  paintLab();new ResizeObserver(paintLab).observe(host);
 })();
 
 /* Fond 3D : champ de points en vagues (WebGL), le curseur creuse le relief */
