@@ -1,10 +1,11 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!DOCTYPE html><html lang="fr" data-mode="dark"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vicino AI · Sites web &amp; e-commerce à Enghien, Belgique</title>
 <meta name="claude:search" content="Editorial, poster-style one-page website for Vicino AI, a one-person web studio in Enghien, Belgium. Oversized type, black / paper / terracotta sections that change colour as you scroll, crossing marquee bands, two client sites shown as videos, French and English toggle. Similar to a design studio portfolio.">
 <meta name="description" content="Studio web à Enghien : sites vitrines, boutiques en ligne et newsletters e-mail pour les commerçants et PME de Belgique. Un seul interlocuteur.">
 <meta name="theme-color" content="#0c0b0a">
+<script>try{var m=localStorage.getItem("vm");if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.mode=m;if(m==="light")document.querySelector("meta[name=theme-color]").content="#f6f0e4"}catch(e){}</script>
 <meta name="robots" content="noindex">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M19 14 L30 50 L41 14' fill='none' stroke='%23262624' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 17 L34 52 L45 17' fill='none' stroke='%23d4693f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -31,8 +32,16 @@
   --mono:"Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 body{--cta:#120b07;--bg:#0c0b0a;--ink:#efe8dc;--mute:#8d857a;--line:#3a3631;--lg:#262320;--lo:#d4693f}
-body[data-t=paper]{--cta:#fff7ee;--bg:#ece4d6;--ink:#14110f;--mute:#6b6358;--line:#b9ae9b;--lg:#cfc5b3;--lo:#a84a25}
-body[data-t=terra]{--cta:#120b07;--bg:#2a1710;--ink:#efe8dc;--mute:#b8a595;--line:#5a3a2b;--lg:#3d2418;--lo:#d4693f}
+html[data-mode=dark] body[data-t=hero],html[data-mode=dark] body[data-t=pricing],html[data-mode=dark] body[data-t=about]{--cta:#120b07;--bg:#0c0b0a;--ink:#efe8dc;--mute:#8d857a;--line:#3a3631;--lg:#262320;--lo:#d4693f}
+html[data-mode=dark] body[data-t=work],html[data-mode=dark] body[data-t=method]{--cta:#120b07;--bg:#1b1612;--ink:#efe8dc;--mute:#9a9084;--line:#463d34;--lg:#2e2720;--lo:#d4693f}
+html[data-mode=dark] body[data-t=offers]{--cta:#120b07;--bg:#281b13;--ink:#efe8dc;--mute:#a89a8a;--line:#503c2c;--lg:#37271b;--lo:#d4693f}
+html[data-mode=dark] body[data-t=contact]{--cta:#120b07;--bg:#2a1710;--ink:#efe8dc;--mute:#b8a595;--line:#5a3a2b;--lg:#3d2418;--lo:#d4693f}
+html[data-mode=light] body[data-t=hero]{--cta:#fff7ee;--bg:#f6f0e4;--ink:#14110f;--mute:#6b6358;--line:#c9bfab;--lg:#e0d6c2;--lo:#a84a25}
+html[data-mode=light] body[data-t=work],html[data-mode=light] body[data-t=method]{--cta:#fff7ee;--bg:#e2d5bd;--ink:#14110f;--mute:#6b6358;--line:#b3a68e;--lg:#cdbfa5;--lo:#a84a25}
+html[data-mode=light] body[data-t=offers],html[data-mode=light] body[data-t=about]{--cta:#fff7ee;--bg:#ece4d6;--ink:#14110f;--mute:#6b6358;--line:#b9ae9b;--lg:#cfc5b3;--lo:#a84a25}
+html[data-mode=light] body[data-t=pricing]{--cta:#fff7ee;--bg:#f8f4ec;--ink:#14110f;--mute:#6b6358;--line:#d0c7b5;--lg:#e6dfcf;--lo:#a84a25}
+html[data-mode=light] body[data-t=contact]{--cta:#120b07;--bg:#2a1710;--ink:#efe8dc;--mute:#b8a595;--line:#5a3a2b;--lg:#3d2418;--lo:#d4693f}
+html[data-mode=dark]{color-scheme:dark}html[data-mode=light]{color-scheme:light}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -86,6 +95,17 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 .links a:hover::after{transform:scaleX(1)}
 .nav-r{display:flex;align-items:center;gap:1.2rem}
+.mode{position:relative;flex:none;width:54px;height:30px;padding:0;border-radius:99px;cursor:pointer;color:var(--cta);border:1.5px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--ink) 8%,transparent);transition:border-color .4s,background .4s}
+.mode:hover{border-color:var(--lo)}
+.mode:focus-visible{outline:2px solid var(--lo);outline-offset:3px}
+.mode .k{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--lo);display:grid;place-items:center;transition:transform .5s var(--ease),background .5s}
+.mode .k svg{position:absolute;width:13px;height:13px;transition:opacity .3s,transform .5s var(--ease)}
+html[data-mode=dark] .mode .k{transform:translateX(24px)}
+html[data-mode=dark] .mode .i-sun,html[data-mode=light] .mode .i-moon{opacity:0;transform:rotate(-70deg) scale(.5)}
+@media(max-width:380px){.logo{gap:.5rem}.logo .wm{font-size:.8rem;letter-spacing:.14em}.nav-r{gap:.4rem}.lang{gap:0}.lang button{padding:.2rem .1rem}.burger{margin-right:-14px}}
+.mode:active .k{width:26px}
+html[data-mode=dark] .mode:active .k{transform:translateX(20px)}
+@media(max-width:600px){.nav-r{gap:.7rem}.mode{width:46px;height:26px}.mode .k{width:18px;height:18px}html[data-mode=dark] .mode .k{transform:translateX(20px)}.mode .k svg{width:11px;height:11px}}
 .lang{display:flex;gap:.2rem;align-items:center}
 .lang button{background:none;border:0;cursor:pointer;opacity:.72;padding:.2rem .15rem;transition:opacity .3s}
 .lang a{opacity:.72;padding:.2rem .15rem}.lang a[aria-current=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
@@ -155,10 +175,10 @@ nav.solid{background:var(--bg);border-bottom-color:var(--line)}
 /* BANDEAUX qui se croisent */
 .bands{position:relative;z-index:3;padding:clamp(3rem,8vw,7rem) max(4vw,calc(50% - 640px)) clamp(3rem,8vw,7rem);overflow-x:clip}
 .stk{display:block;list-style:none;margin:0;padding:0}
-.stk li{position:relative;display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem);padding:.05em 0;border-top:1px solid rgba(236,228,214,.14);font-size:clamp(2rem,6.4vw,5.8rem);line-height:.98;font-weight:780;letter-spacing:-.045em;text-transform:uppercase}
-.stk li:last-child{border-bottom:1px solid rgba(236,228,214,.14)}
-.stk .no{font:500 .72rem/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:rgba(236,228,214,.5);flex:none;width:2.2rem;align-self:flex-start;padding-top:1.1em}
-.stk .w{display:inline-block;padding:.08em .04em .1em 0;color:transparent;background:linear-gradient(var(--terra),var(--terra)) no-repeat 0 0/calc(var(--p,0)*100%) 100%,linear-gradient(rgba(236,228,214,.2),rgba(236,228,214,.2));-webkit-background-clip:text;background-clip:text}
+.stk li{position:relative;display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem);padding:.05em 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:clamp(2rem,6.4vw,5.8rem);line-height:.98;font-weight:780;letter-spacing:-.045em;text-transform:uppercase}
+.stk li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.stk .no{font:500 .72rem/1 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:color-mix(in srgb,var(--ink) 50%,transparent);flex:none;width:2.2rem;align-self:flex-start;padding-top:1.1em}
+.stk .w{display:inline-block;padding:.08em .04em .1em 0;color:transparent;background:linear-gradient(var(--terra),var(--terra)) no-repeat 0 0/calc(var(--p,0)*100%) 100%,linear-gradient(color-mix(in srgb,var(--ink) 20%,transparent),color-mix(in srgb,var(--ink) 20%,transparent));-webkit-background-clip:text;background-clip:text}
 .stk em.w{text-transform:none;font-size:1.1em}
 .stk .vm{height:.5em;width:auto;--vd:30;--vo:13;margin-left:auto;align-self:center;opacity:calc(.25 + var(--p,0)*.75);flex:none}
 @media (hover:hover){.stk li{transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}.stk li:hover{padding-left:clamp(.6rem,2vw,1.6rem)}}
@@ -246,27 +266,6 @@ section{position:relative;padding:clamp(80px,11vw,170px) 0}
 
 
 /* GALERIE coverflow : une grande image au centre, des tranches de chaque côté */
-.cf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
-.cf-head h3{font-size:clamp(2rem,4.6vw,4.2rem)}
-.cf-head .mono{color:var(--mute)}
-.cf-tools{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-bottom:.4rem}
-.cf{position:relative;overflow:hidden;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;height:460px}
-.cf:focus-visible{outline:1.5px solid var(--lo);outline-offset:4px}
-.cf-stage{position:absolute;inset:0;isolation:isolate;z-index:0}
-.cf-card{position:absolute;left:50%;top:50%;width:0;height:0;cursor:pointer;will-change:transform,opacity}
-.cf-in{position:absolute;left:0;top:0;transform:translate(-50%,-50%);overflow:hidden;background:#161311;box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(239,232,220,.08)}
-.cf-in img{width:100%;height:100%;object-fit:cover;object-position:24% top;display:block;pointer-events:none;-webkit-user-drag:none}
-.cf-dim{position:absolute;inset:0;background:#0c0b0a;opacity:0;pointer-events:none}
-.cf-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2000;width:54px;height:54px;border:0;border-radius:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background-color .3s,color .3s,transform .3s var(--ease)}
-.cf-btn:hover{background:var(--terra);color:#120b07}
-.cf-btn:active{transform:translateY(-50%) scale(.94)}
-.cf-btn.prev{left:2%}.cf-btn.next{right:2%}
-.cf-btn svg{width:20px;height:20px}
-.cf-cap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;border-top:1.5px solid var(--ink);padding-top:1rem}
-.cf-cap b{font-weight:500}
-.cf-cap span{color:var(--mute)}
-@media(max-width:560px){.cf-btn{width:44px;height:44px}}
-@media(prefers-reduced-motion:reduce){.cf-btn{transition:none}}
 
 /* MÉTHODE */
 .steps{border-top:1.5px solid var(--ink)}
@@ -398,11 +397,6 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 .idl .todo{background:#d4693f;color:#120b07;padding:.05rem .45rem;font-weight:500}
 
 /* GALERIE : bouton pause */
-.cf-pp{display:inline-flex;align-items:center;gap:.6rem;background:none;border:1.5px solid currentColor;padding:.5rem .8rem;cursor:pointer;color:var(--ink)}
-.cf-pp svg{width:12px;height:12px}
-.cf-pp .i-play{display:none}
-.cf-pp[data-state=paused] .i-play{display:block}.cf-pp[data-state=paused] .i-pause{display:none}
-.cf-pp:hover{background:var(--ink);color:var(--bg)}
 @media(pointer:coarse){.lang button,.lang a{padding:.75rem .55rem}}
 
 @media(max-width:600px){.cyc-row{font-size:clamp(.92rem,4.1vw,1.25rem)}} /* la plus longue phrase du hero doit tenir sur une ligne */
@@ -440,7 +434,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 }
 </style>
 </head>
-<body data-t="dark">
+<body data-t="hero">
 <a class="skip" href="#main" data-i="sk">Aller au contenu</a>
 
 <nav id="nav" data-al="nav_label" aria-label="Navigation principale">
@@ -457,6 +451,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <div class="lang mono" role="group" data-al="n_lang" aria-label="Langue">
         <button type="button" data-l="fr" lang="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button><span aria-hidden="true">/</span><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button>
       </div>
+      <button type="button" class="mode" id="modeSw" role="switch" aria-checked="true" data-al="t_mode" aria-label="Mode sombre"><span class="k" aria-hidden="true"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></span></button>
       <a href="#contact" class="btn pri sm mag"><span data-i="n_cta">Prendre rendez-vous</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-al="menu_open" aria-label="Ouvrir le menu"><i></i><i></i></button>
     </div>
@@ -477,7 +472,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 
 <main id="main" tabindex="-1">
 
-<div class="hero" id="top" data-theme="dark">
+<div class="hero" id="top" data-theme="hero">
   <canvas id="wave" aria-hidden="true"></canvas>
   <svg class="vmark hero-mark" id="heroMark" viewBox="170 140 280 360" aria-hidden="true"><g class="g1"><path class="vg" d="M195 163 L300 466 L405 163"></path></g><g class="g2"><path class="vo" pathLength="1" d="M221 183 L321 476 L422 183"></path></g></svg>
 
@@ -511,7 +506,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 
 <div class="bands" aria-hidden="true"><ul class="stk"></ul></div>
 
-<section id="realisations" data-theme="dark">
+<section id="realisations" data-theme="work">
   <div class="wrap">
     <div class="sec-h">
       <h2 class="big" data-split="" data-i="w_title">De vrais commerces, <em>près de chez moi.</em></h2>
@@ -545,26 +540,11 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       </div>
     </article>
 
-    <div class="cf-wrap fade">
-      <div class="cf-head">
-        <h3 class="big" data-i="g_title">Dans <em>le détail.</em></h3>
-        <div class="cf-tools">
-          <span class="mono" data-i="g_eyebrow">Aperçu des pages</span>
-          <button class="cf-pp mono" id="cfPP" type="button" data-state="playing"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="3.2" height="10"></rect><rect x="7.3" y="1" width="3.2" height="10"></rect></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"></path></svg><span></span></button>
-        </div>
-      </div>
-      <div class="cf" id="cf" tabindex="0" role="group" aria-roledescription="carousel" data-al="g_label" aria-label="Galerie des pages de Flo Hair Artist et The Ball">
-        <div class="cf-stage" id="cfStage"></div>
-        <button class="cf-btn prev" type="button" data-al="g_prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg></button>
-        <button class="cf-btn next" type="button" data-al="g_next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
-      </div>
-      <p class="cf-cap mono" id="cfCap" aria-live="off"></p>
-    </div>
     <div class="cta-band"><p data-i="r_cta">Votre commerce pourrait être <em>le prochain.</em></p><a href="#contact" class="btn pri mag"><span data-i="h_cta1">Prendre rendez-vous</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
   </div>
 </section>
 
-<section id="offres" data-theme="paper">
+<section id="offres" data-theme="offers">
   <div class="wrap">
     <div class="sec-h">
       <h2 class="big" data-split="" data-i="o_title">Deux <em>façons</em> de vous rapprocher du client.</h2>
@@ -601,7 +581,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </section>
 
-<section id="tarifs" data-theme="paper">
+<section id="tarifs" data-theme="pricing">
   <canvas class="tbg" aria-hidden="true"></canvas>
   <span class="teuro" aria-hidden="true">€</span>
   <div class="wrap">
@@ -674,7 +654,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </section>
 
-<section id="methode" data-theme="paper">
+<section id="methode" data-theme="method">
   <div class="wrap">
     <div class="sec-h">
       <h2 class="big" data-split="" data-i="p_title">Simple, rapide, <em>sans surprise.</em></h2>
@@ -700,7 +680,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </section>
 
-<section id="apropos" data-theme="dark">
+<section id="apropos" data-theme="about">
   <div class="wrap">
     <span class="mono mute" data-i="a_eyebrow" style="display:block;margin-bottom:2rem">À propos</span>
     <p class="about-t big" id="about" data-sw="" data-i="a_text">Je suis Nathan, fondateur de Vicino AI à Enghien. Vicino veut dire <em>proche</em> en italien, et c'est exactement ce que je vends : un site ou une boutique en ligne créés par quelqu'un du coin, qui connaît vos clients parce qu'il les croise tous les jours. Formé en e-business à l'EPHEC, je mets ces outils au service des commerces d'ici, sans jargon et sans intermédiaire.</p>
@@ -708,7 +688,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   </div>
 </section>
 
-<section class="contact" id="contact" data-theme="terra">
+<section class="contact" id="contact" data-theme="contact">
   <div class="wrap">
     <h2 class="big" data-split="" data-i="c_title">On en <em>parle ?</em></h2>
     <p class="sub" data-i="c_lead">Dites-moi en quelques lignes ce que vous voulez améliorer. Je vous recontacte pour un appel de vingt minutes, sans engagement.</p>
@@ -762,7 +742,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
 </section>
 </main>
 
-<footer data-theme="terra">
+<footer data-theme="contact">
   <div class="wrap foot">
     <div class="brand"><svg class="vmark" viewBox="170 140 280 360" aria-hidden="true"><path class="vg" d="M195 163 L300 466 L405 163"></path><path class="vo" d="M221 183 L321 476 L422 183"></path></svg><div><span class="mono" style="letter-spacing:.28em;font-weight:500">Vicino AI</span><span class="tag2 mono" data-i="ft_tag">Un site qui vend, un business qui tourne.</span></div></div>
     <div class="foot-r mono">
@@ -859,7 +839,7 @@ function fill(s,l){
 
 const T={
 fr:{
-nav_label:"Navigation principale",n_lang:"Langue",sk:"Aller au contenu",menu_open:"Ouvrir le menu",menu_close:"Fermer le menu",
+nav_label:"Navigation principale",t_mode:"Mode sombre",n_lang:"Langue",sk:"Aller au contenu",menu_open:"Ouvrir le menu",menu_close:"Fermer le menu",
 m_title:"Vicino AI · Sites web & e-commerce à Enghien, Belgique",
 m_desc:"Studio web à Enghien : sites vitrines, boutiques en ligne et newsletters e-mail pour les commerçants et PME de Belgique. Un seul interlocuteur.",
 n_offers:"Offres",n_work:"Projets",n_process:"Méthode",n_about:"À propos",n_cta:"Prendre rendez-vous",
@@ -925,7 +905,7 @@ lg2_t:"Politique de confidentialité",
 lg2_b:"<p>Cette page explique quelles données personnelles sont collectées via ce site et comment elles sont utilisées, conformément au règlement général sur la protection des données (RGPD).</p><h3>Responsable du traitement</h3><p>Nathan Moitié (Vicino AI), dont les coordonnées figurent dans les <a href=\"#mentions\" data-dlg=\"mentions\">mentions légales</a>. Contact : <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Données collectées</h3><p>Uniquement ce que vous envoyez vous-même, via le formulaire de contact ou par e-mail : nom, adresse e-mail, téléphone (facultatif) et contenu de votre message{{crmData}}.</p><h3>Pourquoi et sur quelle base</h3><p>Pour répondre à votre demande et, le cas échéant, préparer un devis (mesures précontractuelles prises à votre demande, art. 6.1.b du RGPD), puis suivre notre relation professionnelle (intérêt légitime, art. 6.1.f).</p><h3>Qui y a accès</h3><p>Uniquement le responsable du site. Le fournisseur de messagerie qui reçoit vos e-mails (Google Workspace) intervient comme sous-traitant technique. L’hébergeur du site (GitHub Pages) reçoit l’adresse IP des visiteurs dans ses journaux techniques. Ces deux prestataires sont établis aux États-Unis : des données peuvent donc être traitées hors de l’Union européenne. {{crmWho}} Vos données ne sont ni vendues ni partagées à des fins commerciales.</p><h3>Combien de temps</h3><p>Les échanges sans suite sont supprimés après {{retention}}. Si nous travaillons ensemble, les données nécessaires au contrat et aux obligations comptables et légales sont conservées aussi longtemps que la loi l'exige.</p><h3>Vos droits</h3><p>Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement, la limitation du traitement, ou vous y opposer, en écrivant à <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Réclamation</h3><p>Vous pouvez introduire une plainte auprès de l'Autorité de protection des données : Rue de la Presse 35, 1000 Bruxelles, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies et traceurs</h3><p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Il ne charge ni police, ni script, ni statistique provenant de services tiers.</p>"
 },
 en:{
-nav_label:"Main navigation",n_lang:"Language",sk:"Skip to content",menu_open:"Open menu",menu_close:"Close menu",
+nav_label:"Main navigation",t_mode:"Dark mode",n_lang:"Language",sk:"Skip to content",menu_open:"Open menu",menu_close:"Close menu",
 m_title:"Vicino AI · Websites & e-commerce in Enghien, Belgium",
 m_desc:"Web studio in Enghien, Belgium: showcase sites, online shops and e-mail newsletters for Belgian shopkeepers and small businesses. One point of contact.",
 n_offers:"Services",n_work:"Work",n_process:"Process",n_about:"About",n_cta:"Book a call",
@@ -991,7 +971,7 @@ lg2_t:"Privacy policy",
 lg2_b:"<p>This page explains which personal data is collected through this site and how it is used, in line with the General Data Protection Regulation (GDPR).</p><h3>Data controller</h3><p>Nathan Moitié (Vicino AI), whose details are in the <a href=\"#mentions\" data-dlg=\"mentions\">legal notice</a>. Contact: <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Data collected</h3><p>Only what you send yourself, through the contact form or by email: name, email address, phone number (optional) and the content of your message{{crmData}}.</p><h3>Why, and on what basis</h3><p>To answer your request and, where relevant, prepare a quote (pre-contractual steps taken at your request, art. 6.1.b GDPR), then to follow our business relationship (legitimate interest, art. 6.1.f).</p><h3>Who has access</h3><p>Only the person responsible for the site. The email provider that receives your messages (Google Workspace) acts as a technical processor. The site host (GitHub Pages) receives visitors’ IP addresses in its technical logs. Both providers are based in the United States, so data may be processed outside the European Union. {{crmWho}} Your data is neither sold nor shared for commercial purposes.</p><h3>How long</h3><p>Conversations that lead nowhere are deleted after {{retention}}. If we work together, the data needed for the contract and for accounting and legal obligations is kept as long as the law requires.</p><h3>Your rights</h3><p>You can ask for access to your data, its correction or erasure, restriction of processing, or object to it, by writing to <a href=\"mailto:{{email}}\">{{email}}</a>.</p><h3>Complaints</h3><p>You can lodge a complaint with the Belgian Data Protection Authority: Rue de la Presse 35, 1000 Brussels, <a href=\"mailto:contact@apd-gba.be\">contact@apd-gba.be</a>, <a href=\"https://www.autoriteprotectiondonnees.be\" target=\"_blank\" rel=\"noopener\">autoriteprotectiondonnees.be</a>.</p><h3>Cookies and trackers</h3><p>This site uses no advertising cookies and no audience-measurement tool. It loads no font, script or statistics from third-party services.</p>"
 },
 nl:{
-nav_label:"Hoofdnavigatie",n_lang:"Taal",sk:"Naar de inhoud",menu_open:"Menu openen",menu_close:"Menu sluiten",
+nav_label:"Hoofdnavigatie",t_mode:"Donkere modus",n_lang:"Taal",sk:"Naar de inhoud",menu_open:"Menu openen",menu_close:"Menu sluiten",
 m_title:"Vicino AI · Websites & webshops in Edingen, België",
 m_desc:"Webstudio in Edingen (Enghien): websites, webshops en e-mailnieuwsbrieven voor Belgische handelaars en kmo's. Eén aanspreekpunt, geen jargon.",
 n_offers:"Aanbod",n_work:"Projecten",n_process:"Werkwijze",n_about:"Over mij",n_cta:"Maak een afspraak",
@@ -1166,14 +1146,20 @@ document.getElementById('y').textContent=new Date().getFullYear();
 /* scroll : un seul écouteur, une seule lecture de la mise en page par image */
 const nav=document.getElementById('nav');
 const secs=[...document.querySelectorAll('[data-theme]')];
-const themeColors={dark:'#0c0b0a',paper:'#ece4d6',terra:'#2a1710'};
+const MODE_COLORS={dark:{hero:'#0c0b0a',work:'#1b1612',offers:'#281b13',pricing:'#0c0b0a',method:'#1b1612',about:'#0c0b0a',contact:'#2a1710'},light:{hero:'#f6f0e4',work:'#e2d5bd',offers:'#ece4d6',pricing:'#f8f4ec',method:'#e2d5bd',about:'#ece4d6',contact:'#2a1710'}};
+const root_=document.documentElement,modeSw=document.getElementById('modeSw');
+let mode=root_.dataset.mode==='light'?'light':'dark';
+function paintMeta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=MODE_COLORS[mode][document.body.dataset.t]||MODE_COLORS[mode].hero}
+function setMode(m){mode=m;root_.dataset.mode=m;modeSw.setAttribute('aria-checked',String(m==='dark'));try{localStorage.setItem('vm',m)}catch(e){}paintMeta();if(window.waveMode)window.waveMode(m)}
+modeSw.setAttribute('aria-checked',String(mode==='dark'));
+modeSw.addEventListener('click',()=>setMode(mode==='dark'?'light':'dark'));
 let secTops=[],ticking=false;
 function measureTops(){secTops=secs.map(s=>s.getBoundingClientRect().top+scrollY)}
 function pickTheme(){
   const mid=scrollY+innerHeight*.5;let cur=secs[0];
   secs.forEach((s,i)=>{if(secTops[i]<=mid)cur=s});
   document.body.dataset.t=cur.dataset.theme;
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=themeColors[cur.dataset.theme];
+  paintMeta();
 }
 function onScroll(){
   if(ticking)return;ticking=true;
@@ -1475,100 +1461,6 @@ if(!reduce&&fine){
   addEventListener('hashchange',fromHash);fromHash();
 })();
 
-/* galerie coverflow : une image active au centre, des tranches autour, boucle infinie */
-(function(){
-  const root=document.getElementById('cf');if(!root)return;
-  const stage=document.getElementById('cfStage'),capEl=document.getElementById('cfCap'),pp=document.getElementById('cfPP');
-  const SL=[
-    {src:'img/g1.jpg',p:'Flo Hair Artist',fr:'Accueil',en:'Home',nl:'Startpagina'},
-    {src:'img/g2.jpg',p:'The Ball',fr:'Accueil',en:'Home',nl:'Startpagina'},
-    {src:'img/g3.jpg',p:'Flo Hair Artist',fr:'La carte',en:'The menu',nl:'De menukaart'},
-    {src:'img/g4.jpg',p:'The Ball',fr:'Le Spritz',en:'The Spritz',nl:'De Spritz'},
-    {src:'img/g5.jpg',p:'Flo Hair Artist',fr:'La galerie',en:'The gallery',nl:'De galerij'},
-    {src:'img/g6.jpg',p:'The Ball',fr:'La carte',en:'The menu',nl:'De menukaart'},
-    {src:'img/g7.jpg',p:'Flo Hair Artist',fr:'Les avis',en:'Reviews',nl:'De recensies'},
-    {src:'img/g8.jpg',p:'The Ball',fr:'Le burger en 3D',en:'The 3D burger',nl:'De 3D-burger'}
-  ];
-  const count=SL.length,R=Math.max(1,Math.min(6,Math.floor(count/2)-1));
-  const MOVE=.45,DWELL=2.55,HOLD=4; /* 3 s par image : 2,55 s d'arrêt + 0,45 s de glissement ; pause de 4 s après une action manuelle */
-  const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paused=reduceM; /* avec « réduire les animations », la galerie démarre à l'arrêt */
-  const cards=SL.map((s,i)=>{
-    const el=document.createElement('div');el.className='cf-card';
-    const inn=document.createElement('div');inn.className='cf-in';
-    const img=document.createElement('img');img.src=s.src;img.width=900;img.height=563;img.loading=i<4?'eager':'lazy';img.decoding='async';img.draggable=false;img.alt='';
-    const dim=document.createElement('div');dim.className='cf-dim';
-    inn.append(img,dim);el.append(inn);stage.append(el);
-    el.addEventListener('click',()=>{if(moved)return;goTo(i)});
-    return {el,inn,dim,img};
-  });
-  let pos=0,target=0,raf=null,lastT=null,dwellAcc=0,holdAcc=0,vis=false,moved=false,shown=-1,sz;
-  const relOf=(i,p)=>{let r=(((i-p)%count)+count)%count;if(r>count/2)r-=count;return r};
-  const xFor=(rel)=>{const ar=Math.abs(rel),c1=sz.aw/2+sz.gap+sz.rw/2,pitch=sz.rw+sz.gap;
-    const mag=ar<=1?ar*c1:c1+(ar-1)*pitch;return(rel<0?-1:1)*mag};
-  function measure(){
-    const W=root.clientWidth,aw=Math.min(600,W*.62);
-    sz={aw,ah:aw*2/3,rw:aw/3,rh:aw/3*1.35,gap:30*aw/600};
-    root.style.height=Math.round(sz.ah+56)+'px';render();
-  }
-  function render(){
-    if(!sz)return;
-    cards.forEach((c,i)=>{
-      const rel=relOf(i,pos),ar=Math.abs(rel),a=Math.min(ar,1);
-      const w=sz.aw+(sz.rw-sz.aw)*a,h=sz.ah+(sz.rh-sz.ah)*a;
-      c.el.style.transform=`translate3d(${xFor(rel).toFixed(1)}px,0,0)`;
-      c.el.style.opacity=ar<=R?1:ar>=R+1?0:1-(ar-R);
-      c.el.style.zIndex=Math.round(1000-ar*100);
-      c.inn.style.width=w.toFixed(1)+'px';c.inn.style.height=h.toFixed(1)+'px';
-      c.dim.style.opacity=(a*.5).toFixed(3);
-      c.el.style.pointerEvents=ar>R?'none':'auto';
-    });
-    const idx=(((Math.round(pos))%count)+count)%count;
-    if(idx!==shown){shown=idx;caption()}
-  }
-  function caption(){
-    const l=pickLang(docEl.lang),t=T[l],s=SL[shown<0?0:shown];
-    capEl.innerHTML=`<b>${s.p}</b><span>${s[l]}</span><span>${String(shown+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}</span>`;
-    cards.forEach((c,i)=>c.img.alt=SL[i].p+' — '+SL[i][l]);
-    root.querySelector('.prev').setAttribute('aria-label',t.g_prev);root.querySelector('.next').setAttribute('aria-label',t.g_next);
-  }
-  /* pause / lecture : obligatoire pour une animation automatique de plus de 5 s (WCAG 2.2.2) */
-  function sync(){
-    const t=T[pickLang(docEl.lang)];
-    pp.dataset.state=paused?'paused':'playing';
-    pp.setAttribute('aria-label',paused?t.g_play_l:t.g_pause_l);
-    pp.querySelector('span').textContent=paused?t.g_play:t.g_pause;
-    capEl.setAttribute('aria-live',paused?'polite':'off');
-  }
-  window.cfRefresh=()=>{if(shown>=0)caption();sync()};
-  pp.addEventListener('click',()=>{paused=!paused;dwellAcc=0;sync();if(!paused)start()});
-  const kbd=()=>{try{return root.matches(':focus-visible')||!!root.querySelector(':focus-visible')}catch(e){return false}};
-  function tick(t){
-    raf=requestAnimationFrame(tick);
-    const last=lastT==null?t:lastT,dt=Math.min((t-last)/1000,1/30);lastT=t;
-    const diff=target-pos,step=dt/MOVE;
-    if(reduceM||Math.abs(diff)<=step){
-      if(diff!==0){pos=target;render()}
-      if(holdAcc>0)holdAcc-=dt;
-      else if(!paused&&!kbd()){dwellAcc+=dt;if(dwellAcc>=DWELL){dwellAcc=0;target+=1}}
-    }else{pos+=Math.sign(diff)*step;render()}
-  }
-  function start(){if(raf==null){lastT=null;raf=requestAnimationFrame(tick)}}
-  function stop(){if(raf!=null){cancelAnimationFrame(raf);raf=null}}
-  const next=()=>{target+=1;dwellAcc=0;holdAcc=HOLD;start()},prev=()=>{target-=1;dwellAcc=0;holdAcc=HOLD;start()};
-  function goTo(i){let d=((i-target)%count+count)%count;if(d>count/2)d-=count;target+=d;dwellAcc=0;holdAcc=HOLD;start()}
-  root.querySelector('.next').addEventListener('click',e=>{e.stopPropagation();next()});
-  root.querySelector('.prev').addEventListener('click',e=>{e.stopPropagation();prev()});
-  root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();prev()}else if(e.key==='ArrowRight'){e.preventDefault();next()}});
-  /* glisser / balayer */
-  let sx=null;
-  root.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false});
-  addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){moved=true;dx<0?next():prev();setTimeout(()=>moved=false,50)}});
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis?start():stop()},{threshold:.2}).observe(root);
-  new ResizeObserver(measure).observe(root);
-  measure();sync();
-})();
-
 /* Fond 3D : champ de points en vagues (WebGL), le curseur creuse le relief */
 function startWave(){
   const canvas=document.getElementById('wave'),host=document.getElementById('top');
@@ -1581,6 +1473,8 @@ function startWave(){
   const CFG={density:LOW?85:145,dotSize:2,scatter:108,cameraHeight:50,
     waveHeight:200,waveLength:2070,waveSpeed:250,tilt:12,roll:0,cursorLift:45,cursorRadius:25,
     colors:['#d4693f','#e8a07a','#efe8dc']};
+  const PAL={dark:['#d4693f','#e8a07a','#efe8dc'],light:['#a84a25','#c9582c','#3a2a20']};
+  let lightW=document.documentElement.dataset.mode==='light';
   const flowSpeed=CFG.waveSpeed*260/160,hoverGlow=Math.min(400,Math.abs(CFG.cursorLift)*100/45);
   const VERT=`
 precision highp float;
@@ -1644,7 +1538,9 @@ void main(){
     camY:U('uCamY'),camZ:U('uCamZ'),pitch:U('uPitch'),roll:U('uRoll'),dot:U('uDot'),colorCount:U('uColorCount'),jit:U('uJit'),colors:U('uColors[0]'),
     cursor:U('uCursor'),curR:U('uCurR'),curS:U('uCurS'),hover:U('uHover')};
   function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]}
-  const palBuf=new Float32Array(8*3);CFG.colors.forEach((c,i)=>palBuf.set(hex(c),i*3));
+  const palBuf=new Float32Array(8*3);
+  function setPal(){PAL[lightW?'light':'dark'].forEach((c,i)=>palBuf.set(hex(c),i*3))}setPal();
+  window.waveMode=m=>{lightW=m==='light';setPal()};
   function mulberry32(a){return function(){a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
   const gridBuf=gl.createBuffer(),seedBuf=gl.createBuffer();
   const cols=Math.max(8,Math.round(CFG.density)),rows=Math.max(8,Math.round(CFG.density*2)),count=cols*rows;
@@ -1656,7 +1552,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER,gridBuf);gl.bufferData(gl.ARRAY_BUFFER,grid,gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER,seedBuf);gl.bufferData(gl.ARRAY_BUFFER,seed,gl.STATIC_DRAW);
   })();
-  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
 
   let cssW=0,cssH=0,dpr=1,areaScale=1;
   function resize(){
@@ -1700,6 +1596,7 @@ void main(){
     gl.uniform1f(u.curR,Math.max(1,CFG.cursorRadius/100*(FIELD_W/2)));gl.uniform1f(u.curS,CFG.cursorLift);gl.uniform1f(u.hover,hoverGlow/100);
     gl.bindBuffer(gl.ARRAY_BUFFER,gridBuf);gl.enableVertexAttribArray(aGrid);gl.vertexAttribPointer(aGrid,2,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,seedBuf);gl.enableVertexAttribArray(aSeed);gl.vertexAttribPointer(aSeed,2,gl.FLOAT,false,0,0);
+    if(lightW)gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);else gl.blendFunc(gl.ONE,gl.ONE);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,count);
   }
   new ResizeObserver(resize).observe(canvas);resize();
