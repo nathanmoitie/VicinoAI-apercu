@@ -1348,7 +1348,7 @@ if(!reduce&&fine){
     const m=M[lang],span=btn.firstElementChild;
     if(sel){recapT.innerHTML=m.recap(dispo.duree,esc(fmtJour(sel.d)),esc(sel.h));recap.hidden=false}else recap.hidden=true;
     span.dataset.i=sel?'b_confirm':'f_send';span.innerHTML=fill(T[lang][span.dataset.i],lang);
-    form.m.required=!sel;form.p.required=!!sel;
+    form.m.required=!sel;form.p.required=false;
   }
   bDays.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dSel=b.dataset.d;sel=null;draw()});
   bSlots.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sel={s:b.dataset.s,h:b.dataset.h,d:dSel};draw();form.n.focus({preventScroll:false})});
@@ -1426,7 +1426,6 @@ if(!reduce&&fine){
     e.preventDefault();const f=e.target,m=M[lang];
     if(f.website&&f.website.value)return; /* champ piège rempli : robot */
     if(!crmOn&&!sheetOn){viaMail(f);return}
-    if(sel&&!f.p.value.trim()){stat.textContent=m.needTel;f.p.focus();return}
     btn.disabled=true;stat.textContent=sel?m.booking:m.busy;
     try{
       const was=sel,res=crmOn?await viaCrm(f):await viaSheet(f);
