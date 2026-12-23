@@ -1,6 +1,6 @@
 /* Service worker du CRM Vicino : l'application s'ouvre même sans Internet,
    et se met à jour dès qu'elle est relancée avec une connexion. Les données (Supabase) ne passent jamais par ce cache. */
-const VERSION = 'crm-vicino-v6';
+const VERSION = 'crm-vicino-v6b';
 const COQUILLE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png'];
 const EXTERNES = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 

@@ -601,9 +601,10 @@ a.r2:hover b{color:var(--acc)}
         <label class="fld"><span>Entreprise</span><input class="inp" name="entreprise" maxlength="160" autocomplete="off"></label>
       </div>
       <div class="two">
-        <label class="fld"><span>E-mail *</span><input class="inp" name="email" type="email" required maxlength="200" autocomplete="off"></label>
+        <label class="fld"><span>E-mail</span><input class="inp" name="email" type="email" maxlength="200" autocomplete="off"></label>
         <label class="fld"><span>Téléphone</span><input class="inp" name="telephone" type="tel" maxlength="40" autocomplete="off"></label>
       </div>
+      <p class="note" style="margin:-4px 0 0">Un e-mail ou un téléphone suffit.</p>
       <div class="two">
         <label class="fld"><span>Étape</span><select class="inp" name="statut"></select></label>
         <label class="fld"><span>Montant estimé (€)</span><input class="inp" name="montant" type="number" min="0" step="50" inputmode="decimal"></label>
@@ -737,9 +738,9 @@ a.r2:hover b{color:var(--acc)}
       <input type="file" id="impFile" accept=".csv,.txt,.tsv,text/csv" class="hide"></label></div>
     <div id="impEtape2" class="hide" style="display:grid;gap:14px">
       <div class="row"><b id="impNom"></b><span class="grow"></span><button type="button" class="btn sm ghost" onclick="openImport()">Autre fichier</button></div>
-      <p class="note" style="margin:0">Vérifie quelle colonne du fichier va dans chaque champ du CRM. Le nom et l’e-mail sont obligatoires.</p>
+      <p class="note" style="margin:0">Vérifie quelle colonne du fichier va dans chaque champ du CRM. Il faut un nom, et un e-mail ou un téléphone.</p>
       <div class="imp-map" id="impMap"></div>
-      <label class="fld"><span>Si l’e-mail existe déjà dans le CRM</span><select class="inp" id="impExist" onchange="bilanImport()"><option value="completer">Compléter les champs vides de la fiche</option><option value="ignorer">Ne rien changer</option></select></label>
+      <label class="fld"><span>Si le contact existe déjà dans le CRM (même e-mail ou téléphone)</span><select class="inp" id="impExist" onchange="bilanImport()"><option value="completer">Compléter les champs vides de la fiche</option><option value="ignorer">Ne rien changer</option></select></label>
       <div class="mini" id="impBilan"></div>
     </div>
   </div>
@@ -897,6 +898,7 @@ function fail(e) {
   if (m === 'fichier_trop_lourd') return toast('Fichier trop lourd pour cette version (150 Ko max). Ajoute plutôt un lien Drive ou WeTransfer.', { err:true });
   if (m === 'envoi_installe') return toast('L’envoi direct fonctionne une fois le CRM installé (Supabase + Resend).', { err:true });
   if (e?.code === '23503') return toast('Impossible : des documents sont liés à cet élément.', { err:true });
+  if (m === 'contact_requis' || /clients_contact_requis/.test(m)) return toast('Il faut au moins un e-mail ou un téléphone.', { err:true });
   toast(e?.code === '23505' ? 'Un client avec cet e-mail existe déjà.' : /JWT|session/i.test(m) ? 'Session expirée : reconnecte-toi.' :
     /check|violat/i.test(m) ? 'Une valeur n’est pas valide.' : 'Erreur : ' + (m || 'action impossible'), { err:true });
 }
@@ -1189,7 +1191,7 @@ function apiLocal(be) {
   const stat = c => { const ds = all('demandes').filter(d => d.client_id === c.id);
     return derive({ ...c, nb_demandes: ds.length, derniere_demande: ds.map(d => d.recue_le).sort().pop() || null }); };
   const withNom = e => ({ ...e, clients:{ nom: M.clients.get(e.client_id)?.nom } });
-  const byEmail = e => all('clients').find(x => String(x.email).toLowerCase() === String(e).toLowerCase());
+  const byEmail = e => e ? all('clients').find(x => x.email && x.email.toLowerCase() === String(e).toLowerCase()) : null;
   const byDate = (k, f, asc) => (a, b) => asc ? a[f].localeCompare(b[f]) : b[f].localeCompare(a[f]);
   const api = {
     M, _cb:null,
@@ -1202,7 +1204,7 @@ function apiLocal(be) {
     async exportTout() { const o = {}; for (const k of Object.keys(M)) o[k] = all(k).map(x => structuredClone(x)); return o; },
     async restaurer(p) {
       const d = { ...p }; if (d.stats_site) { d.stats = d.stats_site.map(x => ({ id:x.jour + '_' + x.type, ...x })); delete d.stats_site; }
-      for (const c of d.clients || []) { const ex = byEmail(c.email); if (ex && ex.id !== c.id) throw { code:'23505' }; }
+      for (const c of d.clients || []) { const ex = c.email && byEmail(c.email); if (ex && ex.id !== c.id) throw { code:'23505' }; }
       const bilan = {};
       for (const k of ['clients','demandes','fil','catalogue','modeles','depenses','temps','taches','documents','abonnements','fichiers','reglages','stats','corbeille']) {
         const L = Array.isArray(d[k]) ? d[k].filter(o => o && o.id) : []; if (!L.length) continue;
@@ -1231,6 +1233,7 @@ function apiLocal(be) {
         await ev(i, 'relance', c.prochaine_relance ? 'Relance prévue le ' + fNum(c.prochaine_relance) : 'Relance supprimée');
     },
     async create(d) {
+      if (!d.email && !d.telephone) throw { message:'contact_requis' };
       if (byEmail(d.email)) throw { code:'23505' };
       const t = nowIso();
       const c = { id:uid(), telephone:null, entreprise:null, montant:null, dernier_contact:null, type_projet:'other', statut:'nouveau', prochaine_relance:null, ...d, source:'manuel', cree_le:t, maj_le:t };
@@ -1309,7 +1312,7 @@ function apiLocal(be) {
       return c.id;
     },
     async seed() {
-      const s = makeSeed(), existing = new Set(all('clients').map(c => c.email.toLowerCase()));
+      const s = makeSeed(), existing = new Set(all('clients').map(c => String(c.email || '').toLowerCase()));
       const keep = new Set(s.clients.filter(c => !existing.has(c.email.toLowerCase())).map(c => c.id));
       const jobs = [...s.clients.filter(c => keep.has(c.id)).map(c => ['clients', c]),
                     ...s.demandes.filter(d => keep.has(d.client_id)).map(d => ['demandes', d]),
@@ -1464,7 +1467,7 @@ function vPipeline() {
 function deal(c) {
   return `<article class="deal" draggable="true" data-deal="${h(c.id)}" data-open="${h(c.id)}" style="${sc(c.statut)}" tabindex="0">
     <div class="qa">${c.telephone ? `<a href="${telHref(c.telephone)}" title="Appeler">${ic('phone')}</a><a href="${waHref(c)}" target="_blank" rel="noopener" title="WhatsApp">${ic('wa')}</a>` : ''}<button type="button" data-mail="${h(c.id)}" title="E-mail">${ic('mail')}</button></div>
-    <b>${h(c.nom)}</b><small>${h(c.entreprise || TYPES[c.type_projet] || c.email)}</small>
+    <b>${h(c.nom)}</b><small>${h(c.entreprise || TYPES[c.type_projet] || c.email || c.telephone)}</small>
     <div class="ft"><span class="amt">${c.montant ? eur(c.montant) : '<span class="mute">—</span>'}</span>${clos(c) ? '' : dueChip(c.prochaine_relance) || '<span class="chip">Pas de relance</span>'}</div>
   </article>`;
 }
@@ -1489,7 +1492,7 @@ async function moveTo(id, statut) {
 
 async function quickAdd(btn, statut) {
   const f = document.createElement('form'); f.className = 'qform';
-  f.innerHTML = `<input class="inp" name="nom" placeholder="Nom *" required maxlength="120"><input class="inp" name="email" type="email" placeholder="E-mail *" required maxlength="200">
+  f.innerHTML = `<input class="inp" name="nom" placeholder="Nom *" required maxlength="120"><input class="inp" name="email" placeholder="E-mail ou téléphone *" required maxlength="200">
     <input class="inp" name="montant" type="number" min="0" step="50" placeholder="Montant estimé (€)"><div class="row"><span class="grow"></span><button class="btn sm ghost" type="button" data-x>Annuler</button><button class="btn sm pri">Ajouter</button></div>`;
   btn.replaceWith(f); f.nom.focus();
   f.querySelector('[data-x]').onclick = () => vPipeline();
@@ -1497,7 +1500,10 @@ async function quickAdd(btn, statut) {
   f.onsubmit = async e => {
     e.preventDefault();
     try {
-      await api.create({ nom:f.nom.value.trim(), email:f.email.value.trim().toLowerCase(), statut, montant: f.montant.value ? +f.montant.value : null,
+      const v = f.email.value.trim(), estMail = v.includes('@');
+      if (estMail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return toast('E-mail invalide', { err:true });
+      if (!estMail && normTel(v).length < 8) return toast('Indique un e-mail ou un numéro de téléphone', { err:true });
+      await api.create({ nom:f.nom.value.trim(), email:estMail ? v.toLowerCase() : null, telephone:estMail ? null : v, statut, montant: f.montant.value ? +f.montant.value : null,
         type_projet:'other', prochaine_relance: ['gagne','perdu'].includes(statut) ? null : addBiz(today(), 2) });
       toast('Client ajouté'); refresh();
     } catch (err) { fail(err); }
@@ -1522,7 +1528,7 @@ function vClients() {
     </div>
     ${rows.length ? `<table class="tbl"><thead><tr>${COLS.map(([c, l]) => `<th data-sort="${c}">${l}${k === c ? `<span class="ar">${dir > 0 ? '↑' : '↓'}</span>` : ''}</th>`).join('')}</tr></thead><tbody>
       ${rows.map(c => `<tr data-open="${h(c.id)}">
-        <td><div class="who2">${av(c, 'sm')}<div><b>${h(c.nom)}</b><small>${h(c.entreprise || c.email)}</small></div></div></td>
+        <td><div class="who2">${av(c, 'sm')}<div><b>${h(c.nom)}</b><small>${h(c.entreprise || c.email || c.telephone)}</small></div></div></td>
         <td><span class="st" style="${sc(c.statut)}">${ST[c.statut].l}</span></td>
         <td class="num">${eur(c.montant) || '<span class="mute">—</span>'}</td>
         <td class="opt">${TYPES[c.type_projet] || '—'}</td>
@@ -1903,8 +1909,9 @@ function bindPanel(c) {
     inp.onkeydown = e => { if (e.key === 'Enter' && inp.tagName === 'INPUT') inp.blur(); if (e.key === 'Escape') { inp.value = c[inp.dataset.f] ?? ''; inp.blur(); } };
     inp.onchange = async () => {
       const k = inp.dataset.f; let v = inp.value.trim();
-      if (k === 'montant') v = v === '' ? null : Math.max(0, +v); else if (k === 'email') v = v.toLowerCase(); else if (v === '' && k !== 'nom') v = null;
+      if (k === 'montant') v = v === '' ? null : Math.max(0, +v); else if (k === 'email') v = v.toLowerCase() || null; else if (v === '' && k !== 'nom') v = null;
       if (k === 'nom' && !v) { inp.value = c.nom; return; }
+      if ((k === 'email' && !v && !c.telephone) || (k === 'telephone' && !v && !c.email)) { inp.value = c[k] ?? ''; return toast('Il faut garder au moins un e-mail ou un téléphone', { err:true }); }
       if ((v ?? null) === (c[k] ?? null)) return;
       if (k === 'statut') return;
       try { await api.update(c.id, { [k]: v }); c[k] = v; const fl = inp.closest('.fl'); fl?.classList.add('ok'); setTimeout(() => fl?.classList.remove('ok'), 1200); toast('Enregistré'); refresh(); }
@@ -1942,7 +1949,7 @@ function bindPanel(c) {
     catch (err) { fail(err); }
   });
   $('[data-more]', p).onclick = ev => menu(ev.currentTarget, [
-    { l:'Copier l’e-mail', icon:'mail', fn: () => navigator.clipboard?.writeText(c.email).then(() => toast('E-mail copié'), () => toast(c.email)) },
+    ...(c.email ? [{ l:'Copier l’e-mail', icon:'mail', fn: () => navigator.clipboard?.writeText(c.email).then(() => toast('E-mail copié'), () => toast(c.email)) }] : []),
     ...(c.telephone ? [{ l:'Copier le téléphone', icon:'phone', fn: () => navigator.clipboard?.writeText(c.telephone).then(() => toast('Téléphone copié'), () => toast(c.telephone)) }] : []),
     '-',
     { l:'Supprimer la fiche', icon:'trash', fn: async () => {
@@ -2527,8 +2534,9 @@ async function renewAbo(id) {
 /* ═══ E-MAILS : rédaction avec modèles FR / NL / EN, journalisés dans le fil ═══ */
 function openMail(c, modele = 'relance', doc = null) {
   if (!c) return;
+  if (!c.email && !(c.contacts || []).some(x => x.email)) return toast(`Pas d’e-mail pour ${c.nom}` + (c.telephone ? ' : appelle-le ou écris-lui sur WhatsApp' : ''), { err:true });
   const f = $('#fMail'); S.mail = { c, doc };
-  const dest = [[c.email, c.nom], ...(c.contacts || []).filter(x => x.email).map(x => [x.email, x.nom + (x.role ? ' · ' + x.role : '')])];
+  const dest = [...(c.email ? [[c.email, c.nom]] : []), ...(c.contacts || []).filter(x => x.email).map(x => [x.email, x.nom + (x.role ? ' · ' + x.role : '')])];
   f.to.innerHTML = dest.map(([e, n]) => `<option value="${h(e)}">${h(n)} &lt;${h(e)}&gt;</option>`).join('');
   f.langue.value = c.langue || 'fr'; f.modele.innerHTML = Object.entries(TPL).map(([k, t]) => `<option value="${k}">${h(t.l)}</option>`).join(''); f.modele.value = modele;
   fillMail(); $('#mailSend').classList.toggle('hide', MODE !== 'supabase'); $('#mailOpen').textContent = MODE === 'supabase' ? 'Ouvrir dans ma messagerie' : 'Ouvrir dans ma messagerie et noter';
@@ -2574,7 +2582,7 @@ function cardsFiche(c) {
   </div></section>` : ''}
   ${cardRenta(c)}
   <section class="card"><div class="card-h"><h2>Contacts <span class="n">${contacts.length + 1}</span></h2></div>
-    <div class="dem"><b>${h(c.nom)}</b> <span class="mute">· contact principal</span><br><span class="mute" style="font-size:13.5px">${h(c.email)}${c.telephone ? ' · ' + h(c.telephone) : ''}</span></div>
+    <div class="dem"><b>${h(c.nom)}</b> <span class="mute">· contact principal</span><br><span class="mute" style="font-size:13.5px">${h([c.email, c.telephone].filter(Boolean).join(' · '))}</span></div>
     ${contacts.map((x, i) => `<div class="dem" style="position:relative"><b>${h(x.nom)}</b>${x.role ? ` <span class="mute">· ${h(x.role)}</span>` : ''}<br><span style="font-size:13.5px">${x.email ? `<a href="mailto:${h(x.email)}">${h(x.email)}</a>` : ''}${x.telephone ? ` · <a href="${telHref(x.telephone)}">${h(x.telephone)}</a>` : ''}</span>
       <button class="x" type="button" data-ctdel="${i}" aria-label="Retirer ce contact" style="opacity:1;position:absolute;top:10px;right:10px">${ic('x')}</button></div>`).join('')}
     <form class="card-b form-g" data-ctadd style="border-top:1px solid var(--line)"><div class="two"><input class="inp" name="nom" placeholder="Nom *" required><input class="inp" name="role" placeholder="Rôle (associé, comptable…)"></div>
@@ -3168,6 +3176,9 @@ function lignesFinales(dv) {
    v6 · APPLICATION DE BUREAU
    Comptes, hors connexion, sauvegarde et restauration, import CSV, corbeille
    ═════════════════════════════════════════════════════════════════════ */
+/** Numéro comparable : chiffres seuls, sans indicatif belge ni 0 initial (0470 12 34 56 = +32 470 12 34 56) */
+const normTel = t => String(t || '').replace(/\D/g, '').replace(/^(00)?32/, '').replace(/^0/, '');
+const doublon = (email, tel) => S.clients.find(c => (email && c.email === email) || (tel && normTel(tel).length >= 8 && normTel(c.telephone) === normTel(tel)));
 const prenomMoi = () => S.moi?.user_metadata?.prenom || CONFIG.prenom;
 /* Identifiants : Supabase demande un e-mail, on en fabrique un invisible (domaine réservé, aucun e-mail n'y part) */
 const ID_DOMAINE = 'vicino-crm.example.com';
@@ -3326,7 +3337,7 @@ function choisirRestauration() {
 }
 
 /* ─── Import CSV de clients ─── */
-const IMP_CHAMPS = [['nom','Nom *'],['prenom','Prénom (ajouté devant le nom)'],['email','E-mail *'],['telephone','Téléphone'],['entreprise','Entreprise'],['adresse','Adresse'],['code_postal','Code postal'],['ville','Ville'],['tva_client','N° de TVA'],['montant','Montant estimé'],['statut','Statut'],['source_acq','Source'],['langue','Langue'],['notes','Notes']];
+const IMP_CHAMPS = [['nom','Nom *'],['prenom','Prénom (ajouté devant le nom)'],['email','E-mail'],['telephone','Téléphone'],['entreprise','Entreprise'],['adresse','Adresse'],['code_postal','Code postal'],['ville','Ville'],['tva_client','N° de TVA'],['montant','Montant estimé'],['statut','Statut'],['source_acq','Source'],['langue','Langue'],['notes','Notes']];
 const IMP_SYN = { nom:['nom','name','naam','achternaam','last name','lastname','nom complet','full name','client','contact','raison sociale'], prenom:['prenom','first name','firstname','voornaam'],
   email:['email','e-mail','mail','courriel','adresse e-mail','adresse email'], telephone:['telephone','tel','phone','gsm','mobile','portable','telefoon'], entreprise:['entreprise','societe','company','bedrijf','organisation','firma'],
   adresse:['adresse','address','rue','adres','straat'], code_postal:['code postal','cp','postcode','zip','postal code'], ville:['ville','city','gemeente','localite','stad'], tva_client:['tva','vat','btw','numero de tva','n tva'],
@@ -3368,25 +3379,26 @@ async function lireImport(file) {
 }
 function lignesImport() {
   const m = IMP.map, v = (r, k) => m[k] == null ? '' : String(r[m[k]] ?? '').trim();
-  const mails = new Map(S.clients.map(c => [String(c.email).toLowerCase(), c])), vus = new Set();
+  const mails = new Map(S.clients.filter(c => c.email).map(c => [c.email.toLowerCase(), c])), tels = new Map(S.clients.filter(c => normTel(c.telephone).length >= 8).map(c => [normTel(c.telephone), c])), vus = new Set();
   return IMP.corps.map((r, i) => {
     const email = v(r, 'email').toLowerCase(), nom = [v(r, 'prenom'), v(r, 'nom')].filter(Boolean).join(' ') || v(r, 'entreprise');
     const st = STAT_IMP[sansAccent(v(r, 'statut'))] || 'nouveau', src = SRC_IMP[sansAccent(v(r, 'source_acq'))] || (v(r, 'source_acq') ? 'autre' : null);
     const lg = { fr:'fr', francais:'fr', nl:'nl', nederlands:'nl', neerlandais:'nl', en:'en', english:'en', anglais:'en' }[sansAccent(v(r, 'langue'))] || 'fr';
     const mt = parseFloat(v(r, 'montant').replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
-    const o = { nom:nom.slice(0, 120), email, telephone:v(r, 'telephone').slice(0, 40) || null, entreprise:v(r, 'entreprise').slice(0, 160) || null, adresse:v(r, 'adresse').slice(0, 200) || null,
+    const mailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), tel = normTel(v(r, 'telephone')), cle = mailOk ? email : tel.length >= 8 ? 't' + tel : '';
+    const o = { nom:nom.slice(0, 120), email:mailOk ? email : null, telephone:v(r, 'telephone').slice(0, 40) || null, entreprise:v(r, 'entreprise').slice(0, 160) || null, adresse:v(r, 'adresse').slice(0, 200) || null,
       code_postal:v(r, 'code_postal').slice(0, 12) || null, ville:v(r, 'ville').slice(0, 80) || null, tva_client:v(r, 'tva_client').slice(0, 30) || null,
       montant:isFinite(mt) && mt >= 0 ? Math.round(mt * 100) / 100 : null, statut:st, source_acq:src, langue:lg, type_projet:'other' };
-    const err = !nom ? 'nom manquant' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'e-mail manquant ou invalide' : vus.has(email) ? 'e-mail en double dans le fichier' : null;
-    vus.add(email);
-    return { n:i + 2, o, notes:v(r, 'notes'), err, existe:mails.get(email) || null };
+    const err = !nom ? 'nom manquant' : !cle ? (email ? 'e-mail invalide et pas de téléphone' : 'ni e-mail ni téléphone') : vus.has(cle) ? 'contact en double dans le fichier' : null;
+    vus.add(cle);
+    return { n:i + 2, o, notes:v(r, 'notes'), err, existe:(mailOk && mails.get(email)) || (tel.length >= 8 && tels.get(tel)) || null, mailIgnore:!!email && !mailOk };
   });
 }
 function bilanImport() {
   const L = lignesImport(), ok = L.filter(x => !x.err), nouv = ok.filter(x => !x.existe), ex = ok.filter(x => x.existe), err = L.filter(x => x.err);
-  $('#impBilan').innerHTML = `<div class="r2"><span>Nouveaux clients</span><b>${nouv.length}</b></div><div class="r2"><span>Déjà dans le CRM (même e-mail)</span><b>${ex.length}</b></div>
+  $('#impBilan').innerHTML = `<div class="r2"><span>Nouveaux clients</span><b>${nouv.length}</b></div><div class="r2"><span>Déjà dans le CRM (même e-mail ou téléphone)</span><b>${ex.length}</b></div>
     <div class="r2"><span>Lignes ignorées</span><b>${err.length}</b></div>${err.length ? `<p class="note">${err.slice(0, 6).map(x => `Ligne ${x.n} : ${h(x.err)}`).join('<br>')}${err.length > 6 ? '<br>…' : ''}</p>` : ''}`;
-  $('#impGo').disabled = !ok.length || IMP.map.email == null || (IMP.map.nom == null && IMP.map.entreprise == null && IMP.map.prenom == null);
+  $('#impGo').disabled = !ok.length || (IMP.map.email == null && IMP.map.telephone == null) || (IMP.map.nom == null && IMP.map.entreprise == null && IMP.map.prenom == null);
   $('#impGo').textContent = `Importer ${nouv.length} client${nouv.length > 1 ? 's' : ''}` + (ex.length && $('#impExist').value === 'completer' ? ` et compléter ${ex.length} fiche${ex.length > 1 ? 's' : ''}` : '');
 }
 async function lancerImport() {
@@ -3400,7 +3412,7 @@ async function lancerImport() {
         if (statut !== 'nouveau') await api.update(c.id, { statut });
         await api.addEv(c.id, { type:'note', contenu:'Importé depuis ' + IMP.nomFichier + (x.notes ? ' · ' + x.notes : ''), date_evenement:new Date().toISOString() }); n++;
       } else if (completer) {
-        const p = {}; for (const [kk, v] of Object.entries(x.o)) if (v != null && v !== '' && !['statut', 'email', 'nom', 'langue', 'type_projet'].includes(kk) && (x.existe[kk] == null || x.existe[kk] === '')) p[kk] = v;
+        const p = {}; for (const [kk, v] of Object.entries(x.o)) if (v != null && v !== '' && !['statut', 'nom', 'langue', 'type_projet'].includes(kk) && (x.existe[kk] == null || x.existe[kk] === '')) p[kk] = v;
         if (Object.keys(p).length) { await api.update(x.existe.id, p); m++; }
         if (x.notes) await api.addEv(x.existe.id, { type:'note', contenu:'Import ' + IMP.nomFichier + ' · ' + x.notes, date_evenement:new Date().toISOString() });
       }
@@ -3429,7 +3441,7 @@ function mailMenu(anchor, c) {
   menu(anchor, [{ label:'Modèles d’e-mail' }, ...MODELES.map(m => ({ l:m.l, icon:'mail', fn: () => {
     location.href = mailHref(c, m);
     toast(`E-mail « ${m.l} » préparé`, { action:'Ajouter au fil', fn: async () => { await api.addEv(c.id, { type:'email', contenu:`E-mail envoyé : ${m.l}`, date_evenement:new Date().toISOString() }); toast('Ajouté au fil'); refresh(); } });
-  } })), '-', { l:'E-mail vierge', icon:'ext', href:`mailto:${c.email}` }]);
+  } })), ...(c.email ? ['-', { l:'E-mail vierge', icon:'ext', href:`mailto:${c.email}` }] : [])]);
 }
 function snoozeMenu(anchor, c) {
   const T = today(), set = async v => {
@@ -3542,7 +3554,10 @@ fNew.statut.onchange = () => { if (['gagne','perdu'].includes(fNew.statut.value)
 fNew.onsubmit = async e => {
   e.preventDefault();
   const p = Object.fromEntries(new FormData(fNew)), note = p.note.trim(); delete p.note;
-  p.nom = p.nom.trim(); p.email = p.email.trim().toLowerCase(); p.telephone = p.telephone.trim() || null; p.entreprise = p.entreprise.trim() || null;
+  p.nom = p.nom.trim(); p.email = p.email.trim().toLowerCase() || null; p.telephone = p.telephone.trim() || null; p.entreprise = p.entreprise.trim() || null;
+  if (!p.email && !p.telephone) { fNew.email.focus(); return toast('Indique au moins un e-mail ou un téléphone', { err:true }); }
+  const dbl = doublon(p.email, p.telephone);
+  if (dbl && !(await ask(`${dbl.nom} a déjà ${p.email && dbl.email === p.email ? 'cet e-mail' : 'ce numéro'}. Créer quand même une nouvelle fiche ?`, 'Créer quand même'))) return;
   p.montant = p.montant ? +p.montant : null; p.prochaine_relance = clos(p) ? null : p.prochaine_relance || null; p.source_acq = p.source_acq || null;
   const b = fNew.querySelector('[type=submit]'); b.disabled = true;
   try {
