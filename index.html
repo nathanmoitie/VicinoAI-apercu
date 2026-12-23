@@ -780,7 +780,7 @@ const REQUIRED_INFO=['owner','legalForm','address','phone','bce','vat'];
 /* Calendrier d'appel : jours (1 = lundi … 7 = dimanche), heures de Bruxelles, durée en minutes.
    Sans CRM, ces valeurs servent seules et chaque créneau est une demande que je confirme par e-mail.
    Avec le CRM, ce sont les disponibilités des Réglages du CRM qui s'appliquent. */
-const CAL={jours:[1,2,3,4,5],debut:'09:00',fin:'18:00',duree:20,delai:24 /* heures de préavis minimum sans CRM */};
+const CAL={jours:[1,2,3,4,5,6,7],plages:[['10:00','12:00'],['13:00','19:30']],duree:20,delai:24 /* heures de préavis minimum sans CRM */};
 /* Envoi direct du formulaire sans CRM : URL de l'application web Google Apps Script (se termine par /exec).
    Les demandes arrivent par e-mail et dans une feuille Google Sheets ; les créneaux déjà demandés disparaissent du calendrier.
    Laisser vide = le formulaire ouvre la messagerie du visiteur. Le CRM (ci-dessous), s'il est rempli, a la priorité. */
@@ -1320,7 +1320,7 @@ if(!reduce&&fine){
     for(let n=0;days.length<12&&n<45;n++,d=addD(d,1)){
       const w=new Date(d+'T12:00:00Z').getUTCDay()||7;if(!dispo.jours.includes(w))continue;
       const slots=[];
-      for(let m=mins(dispo.debut);m+dispo.duree<=mins(dispo.fin);m+=dispo.duree){
+      for(const pl of (dispo.plages||[[dispo.debut,dispo.fin]]))for(let m=mins(pl[0]);m+dispo.duree<=mins(pl[1]);m+=dispo.duree){
         const s=iso(d,hmOf(m)),e=new Date(+new Date(s)+dispo.duree*6e4).toISOString();
         if(+new Date(s)<lim||occ.some(o=>new Date(o.debut).toISOString()<e&&new Date(o.fin).toISOString()>s))continue;
         slots.push({h:hmOf(m),s});
