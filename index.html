@@ -479,10 +479,6 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
   <canvas id="wave" aria-hidden="true"></canvas>
   <svg class="vmark hero-mark" id="heroMark" viewBox="170 140 280 360" aria-hidden="true"><g class="g1"><path class="vg" d="M195 163 L300 466 L405 163"></path></g><g class="g2"><path class="vo" pathLength="1" d="M221 183 L321 476 L422 183"></path></g></svg>
 
-  <div class="badge" aria-hidden="true">
-    <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"></path></defs><text><textPath href="#circ" id="badgeTxt" textLength="243" lengthAdjust="spacing">FAIT À ENGHIEN · BELGIQUE · </textPath></text></svg>
-    <svg class="vmark" viewBox="170 140 280 360"><path class="vg" d="M195 163 L300 466 L405 163"></path><path class="vo" d="M221 183 L321 476 L422 183"></path></svg>
-  </div>
 
   <div class="wrap">
     <div class="wm-fx" id="wmFx" aria-hidden="true"><canvas></canvas><span class="wm-lab mono"></span><span class="wm-lab mono"></span><span class="wm-lab mono"></span><span class="wm-fb">VICINO <b>AI</b></span></div>
@@ -1138,7 +1134,6 @@ function apply(){
   document.querySelectorAll('[data-al]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.al]));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   burger.setAttribute('aria-label',t[document.body.classList.contains('mo')?'menu_close':'menu_open']);
-  document.getElementById('badgeTxt').textContent=t.badge.toUpperCase();
   document.querySelectorAll('[data-split]').forEach(el=>{splitWords(el);el.classList.remove('obs','in')});
   wordsToScroll(document.getElementById('about'));
   buildBands();startCycle();observeReveals();if(window.cfRefresh)window.cfRefresh();
