@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ChillFlare, la gourde 2 en 1</title>
+<meta name="claude:search" content="Boutique en ligne de démonstration pour ChillFlare, une marque fictive de gourdes à double compartiment, chaud et froid. La page s'ouvre sur une gourde qui se sépare en pièces, puis se referme, se redresse et se remplit des boissons choisies, on parcourt les gourdes et les accessoires, on choisit couleur et contenance, on remplit un panier et on passe une commande simulée. Site e-commerce, boutique exemple, portfolio.">
+<meta name="description" content="ChillFlare, la gourde à deux compartiments : une boisson chaude et une boisson froide, ensemble. Boutique de démonstration réalisée par Vicino AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D2227">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/p-cap.webp" as="image"><link rel="preload" href="img/p-base.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<aside class="demo" aria-label="Avertissement">Boutique de démonstration : marque fictive, aucune vente réelle. <a href="#a-propos">En savoir plus</a></aside>
+<header class="top clear" id="top">
+  <a class="brand" href="#accueil" aria-label="ChillFlare, accueil">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span>ChillFlare</span>
+  </a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a href="#boutique">Boutique</a>
+    <a href="#accueil" data-go="gammes">Les gourdes</a>
+    <a href="#accueil" data-go="accessoires">Accessoires</a>
+    <a href="#accueil" data-go="questions">Questions</a>
+  </nav>
+  <button class="cartbtn" id="cartbtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12.5H5L6 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span class="lbl">Panier</span><b id="count" aria-live="polite">0</b></button>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i></button>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div data-view="accueil">
+
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="scene" id="scene">
+      <div class="rig" id="rig" aria-hidden="true">
+        <i class="field hot"></i><i class="field cold"></i>
+        <div class="bottle" id="bottle">
+          <div id="layers"><img src="img/p-base.webp" width="640" height="1525" alt="" data-z="-.38"><img src="img/p-gb.webp" width="640" height="1525" alt="" data-z="0"><img src="img/p-wall.webp" width="640" height="1525" alt="" data-z="1.62"><img src="img/p-gf.webp" width="640" height="1525" alt="" data-z="0"><img src="img/p-cap.webp" width="640" height="1525" alt="" data-z="1.8"></div>
+          <canvas id="turn" width="480" height="1144"></canvas>
+          <div id="full"><img src="img/hero-0.webp" width="640" height="1525" alt=""><img class="liq l" id="b0" src="img/hero-1.webp" width="640" height="1525" alt=""><img class="liq r" id="b1" src="img/hero-1.webp" width="640" height="1525" alt=""></div>
+        </div>
+      </div>
+
+      <div class="open" id="open">
+        <h1 id="h1">Deux boissons, une seule gourde.</h1>
+        <ul id="parts" class="wait">
+          <li data-z="-.01"><b>Base</b><span>Elle protège le verre et tient debout sur le bureau.</span></li>
+          <li data-z="1.45"><b>Corps en verre</b><span>On voit d’un coup d’œil ce qu’il reste de chaque côté.</span></li>
+          <li data-z="3.07"><b>Paroi isolante</b><span>Orange côté chaud, bleue côté froid.</span></li>
+          <li data-z="4.24"><b>Bouchon</b><span>Étanche, et interchangeable avec les autres modèles.</span></li>
+        </ul>
+        <p class="go"><span>Faites défiler, elle se referme et se remplit.</span><a class="btn light" href="#boutique">Voir la boutique</a></p>
+      </div>
+
+      <div class="mix" id="mix">
+        <div class="side left">
+          <p class="word" id="w0">Café</p>
+          <fieldset class="picks"><legend>À gauche, le chaud</legend><div id="p0"></div></fieldset>
+        </div>
+        <div class="side right">
+          <p class="word" id="w1">Eau fraîche</p>
+          <fieldset class="picks"><legend>À droite, le froid</legend><div id="p1"></div></fieldset>
+        </div>
+        <div class="pitch"><h2>Composez la vôtre</h2><p>Une paroi isole le chaud du froid. Le café du matin et l’eau de la journée partent ensemble.</p></div>
+        <div class="buy" id="heroBuy">
+          <p><strong>ChillDay</strong><span>1 litre, 49,99 €</span></p>
+          <button class="btn light" type="button" data-add="chillday">Ajouter au panier</button>
+          <a class="btn line" href="#boutique">Voir la boutique</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="melt" aria-hidden="true"><i class="hot"></i><i class="cold"></i></div>
+
+  <section class="range" id="gammes" aria-labelledby="h-gammes">
+    <div class="wrap">
+      <h2 id="h-gammes">Trois modèles, chacun son caractère</h2>
+      <div class="trio" id="trio"></div>
+    </div>
+  </section>
+  <div class="fade" style="--a:var(--ardoise);--b:var(--givre)" aria-hidden="true"></div>
+
+  <section class="compare" aria-labelledby="h-comp">
+    <div class="wrap">
+      <h2 id="h-comp">Laquelle est faite pour vous ?</h2>
+      <div class="scroll"><table>
+        <thead><tr><td></td><th scope="col"><a href="#chillday">ChillDay</a></th><th scope="col"><a href="#chillsport">ChillSport</a></th><th scope="col"><a href="#chillelegance">ChillElegance</a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pour</th><td>Le bureau, les études, la ville</td><td>Le sport et les longues sorties</td><td>La maison, ou un cadeau</td></tr>
+          <tr><th scope="row">Finition</th><td>Coque légère, corps en verre</td><td>Renforcée, grip antidérapant</td><td>Bambou et verre</td></tr>
+          <tr><th scope="row">Bouchon</th><td>Lisse, à visser</td><td>Sport, avec poignée</td><td>Bambou</td></tr>
+          <tr><th scope="row">Volume</th><td>1&nbsp;L, 1,5&nbsp;L ou 2&nbsp;L</td><td>1&nbsp;L, 1,5&nbsp;L ou 2&nbsp;L</td><td>1&nbsp;L, 1,5&nbsp;L ou 2&nbsp;L</td></tr>
+          <tr class="px"><th scope="row">Dès</th><td>49,99 €</td><td>59,99 €</td><td>79,99 €</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="extras" id="accessoires" aria-labelledby="h-acc">
+    <div class="wrap">
+      <div class="gift">
+        <div><h2 id="h-acc">Une gourde achetée, le sac offert</h2>
+        <p>Entrez le code dans votre panier : le sac de transport en néoprène s’ajoute tout seul.</p>
+        <button class="code" id="copycode" type="button"><b>SACCADEAU</b><span>Copier le code</span></button></div>
+        <a href="#sac" aria-label="Voir le sac de transport"><img src="img/sac-sable.webp" width="900" height="900" alt="Sac de transport en néoprène couleur sable, avec une gourde à l’intérieur" loading="lazy"></a>
+      </div>
+      <div class="duo" id="duo"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="h-faq">
+    <div class="wrap two">
+      <div><h2 id="h-faq">Vos questions</h2>
+        <dl class="promise">
+          <div><dt>Livraison en Belgique</dt><dd>3 à 5 jours ouvrables, offerte dès 60 €</dd></div>
+          <div><dt>Retour</dt><dd>14 jours pour changer d’avis</dd></div>
+          <div><dt>Paiement</dt><dd>Bancontact, Visa, Amex, Apple Pay</dd></div>
+        </dl>
+      </div>
+      <div id="faq"></div>
+    </div>
+  </section>
+
+  <section class="news" aria-labelledby="h-news">
+    <div class="wrap">
+      <h2 id="h-news">Les nouveautés, une fois par mois</h2>
+      <form id="newsform" novalidate><label for="news">Votre e-mail</label><div><input id="news" type="email" autocomplete="off" placeholder="prenom@exemple.be"><button class="btn dark" type="submit">S’inscrire</button></div><p class="msg" role="status"></p></form>
+    </div>
+  </section>
+</div>
+
+<div data-view="boutique" hidden></div>
+<div data-view="produit" hidden></div>
+<div data-view="commande" hidden></div>
+<div data-view="merci" hidden></div>
+<div data-view="a-propos" hidden>
+  <article class="wrap prose">
+    <h1>À propos de cette boutique</h1>
+    <p>ChillFlare est une marque fictive. L’idée, les trois gourdes et leurs prix viennent d’un projet de groupe réalisé à l’EPHEC, à Bruxelles. Cette boutique en est une nouvelle version, conçue et développée par <a href="https://vicinoai.com">Vicino AI</a>, à Enghien, pour montrer ce que peut être une boutique en ligne.</p>
+    <h2>Rien n’est vendu ici</h2>
+    <p>Vous pouvez remplir le panier et aller au bout de la commande. Aucun paiement n’est demandé, aucun colis ne part et aucun e-mail n’est envoyé.</p>
+    <h2>Vos données</h2>
+    <p>Ce que vous tapez reste dans votre navigateur. Seul le contenu du panier y est gardé, pour le retrouver à votre prochaine visite.</p>
+    <h2>Les images</h2>
+    <p>Les gourdes n’existent pas encore : elles ont été modélisées en 3D pour cette démonstration. Les caractéristiques, les frais de livraison et les réponses aux questions sont donnés à titre d’exemple.</p>
+    <p><a class="btn dark" href="#boutique">Voir la boutique</a></p>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">ChillFlare</p>
+    <nav aria-label="Pied de page"><a href="#boutique">Boutique</a><a href="#chillday">ChillDay</a><a href="#chillsport">ChillSport</a><a href="#chillelegance">ChillElegance</a><a href="#a-propos">À propos de cette démonstration</a></nav>
+    <p class="by">Boutique de démonstration conçue par <a href="https://vicinoai.com">Vicino AI</a>, Enghien. Marque fictive issue d’un projet de groupe à l’EPHEC.</p>
+  </div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-t"><div class="sheet" id="cartbody"></div></dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#0B0F12"/><circle cx="32" cy="32" r="27.6" fill="none" stroke="#8594A3" stroke-width="2"/>
+  <path fill="#E4531F" d="M17 14c5 5 4 10 1 15-3 6-1 11 4 15 2 2 4 5 5 9-9-2-16-9-17-18-.6-9 7-12 7-21Z"/><path fill="#F28A1C" d="M23 10c7 5 8 11 4 18-4 6-2 11 3 16 3 3 3 7 1 11-3-1-5-4-6-8-6-6-8-12-4-19 3-6 4-11 2-18Z"/>
+  <path fill="#36B5E8" d="M36 12c7 5 8 11 4 17-2 3-2 5-2 8-5-5-5-10-2-15 2-4 2-7 0-10Z"/><path fill="#36B5E8" d="M46 32c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10Z"/><circle cx="49" cy="25" r="3.4" fill="#8594A3"/><circle cx="38" cy="49" r="4.4" fill="#8594A3"/><path fill="#36B5E8" d="M33.700 50a4.400 4.400 0 0 0 8.600 0Z"/><circle cx="45" cy="18" r="1.300" fill="#8594A3"/>
+</symbol></svg>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
