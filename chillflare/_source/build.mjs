@@ -1,5 +1,6 @@
 // Fabrique les pages HTML à la racine du dossier. Usage : node _source/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legal } from './juridique.mjs';
@@ -7,6 +8,8 @@ import { legal } from './juridique.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), read = f => readFileSync(join(root, f), 'utf8');
 const K = new Function(`${read('js/data.js')}\n${read('js/modeles.js')}\nreturn { SHIP, PROMO, SIZES, COLORS, PRODUCTS, FAQ, SHIPMODES, eur, esc, P, img, dim, tone, swatches, card, model };`)();
 const { SHIP, PRODUCTS, FAQ, SIZES, COLORS, eur, P, img, dim, tone, swatches, card, model } = K;
+// L'empreinte du contenu dans l'adresse oblige le navigateur à reprendre le fichier dès qu'il change.
+const v = f => `${f}?v=${createHash('sha256').update(readFileSync(join(root, f))).digest('hex').slice(0, 8)}`;
 const bottles = PRODUCTS.filter(p => p.kind === 'gourde'), extras = PRODUCTS.filter(p => p.kind === 'accessoire');
 
 const MARK = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0B0F12"/><circle cx="32" cy="32" r="27.6" fill="none" stroke="#8594A3" stroke-width="2"/><path fill="#E4531F" d="M17 14c5 5 4 10 1 15-3 6-1 11 4 15 2 2 4 5 5 9-9-2-16-9-17-18-.6-9 7-12 7-21Z"/><path fill="#F28A1C" d="M23 10c7 5 8 11 4 18-4 6-2 11 3 16 3 3 3 7 1 11-3-1-5-4-6-8-6-6-8-12-4-19 3-6 4-11 2-18Z"/><path fill="#36B5E8" d="M36 12c7 5 8 11 4 17-2 3-2 5-2 8-5-5-5-10-2-15 2-4 2-7 0-10Z"/><path fill="#36B5E8" d="M46 32c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10Z"/><circle cx="49" cy="25" r="3.4" fill="#8594A3"/><circle cx="38" cy="49" r="4.4" fill="#8594A3"/><path fill="#36B5E8" d="M33.700 50a4.400 4.400 0 0 0 8.600 0Z"/><circle cx="45" cy="18" r="1.300" fill="#8594A3"/></symbol></svg>`;
@@ -55,7 +58,7 @@ const footer = `<footer><div class="wrap">
 const slim = `<footer class="slim"><div class="wrap"><nav aria-label="Pied de page"><a href="conditions-generales.html">Conditions générales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav><p class="by">${IDENT} Entreprise fictive, paiement simulé.</p></div></footer>`;
 
 function page({ file, title, desc, id, main, js = [], head = '', attr = '', bare = false }) {
-  const scripts = ['data', 'modeles', 'site', ...js].map(s => `<script src="js/${s}.js"></script>`).join('\n');
+  const scripts = ['data', 'modeles', 'site', ...js].map(s => `<script src="${v(`js/${s}.js`)}"></script>`).join('\n');
   writeFileSync(join(root, file), `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -67,7 +70,7 @@ function page({ file, title, desc, id, main, js = [], head = '', attr = '', bare
 <meta name="theme-color" content="#1D2227">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="${v('css/site.css')}">
 ${head}</head>
 <body data-page="${id}"${attr}>
 <a class="skip" href="#contenu">Aller au contenu</a>
