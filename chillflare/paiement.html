@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paiement simulé, ChillFlare</title>
+<meta name="description" content="Paiement simulé, sans donnée bancaire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D2227">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="paiement">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0B0F12"/><circle cx="32" cy="32" r="27.6" fill="none" stroke="#8594A3" stroke-width="2"/><path fill="#E4531F" d="M17 14c5 5 4 10 1 15-3 6-1 11 4 15 2 2 4 5 5 9-9-2-16-9-17-18-.6-9 7-12 7-21Z"/><path fill="#F28A1C" d="M23 10c7 5 8 11 4 18-4 6-2 11 3 16 3 3 3 7 1 11-3-1-5-4-6-8-6-6-8-12-4-19 3-6 4-11 2-18Z"/><path fill="#36B5E8" d="M36 12c7 5 8 11 4 17-2 3-2 5-2 8-5-5-5-10-2-15 2-4 2-7 0-10Z"/><path fill="#36B5E8" d="M46 32c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10Z"/><circle cx="49" cy="25" r="3.4" fill="#8594A3"/><circle cx="38" cy="49" r="4.4" fill="#8594A3"/><path fill="#36B5E8" d="M33.700 50a4.400 4.400 0 0 0 8.600 0Z"/><circle cx="45" cy="18" r="1.300" fill="#8594A3"/></symbol></svg>
+<aside class="demo" aria-label="Avertissement">Boutique de démonstration : marque fictive, aucune vente réelle. <a href="demo.html">En savoir plus</a></aside>
+<header class="top bare"><a class="brand" href="index.html" aria-label="ChillFlare, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span>ChillFlare</span></a><a class="back" href="commande.html#paiement">Revenir à la commande</a></header>
+<main id="contenu" tabindex="-1">
+<div class="wrap page" id="paiement"><h1>Paiement</h1><p class="none">Chargement du panier.</p></div>
+</main>
+<footer class="slim"><div class="wrap"><nav aria-label="Pied de page"><a href="conditions-generales.html">Conditions générales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav><p class="by">ChillFlare SRL, Rue de l’Exemple 1, 7850 Enghien, Belgique. BCE et TVA : BE 0123.456.789, RPM Hainaut, division Mons. Entreprise fictive, paiement simulé.</p></div></footer>
+
+<p class="toast" id="toast" role="status"></p>
+<noscript><p class="nojs">Le panier et le paiement ont besoin de JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/modeles.js"></script>
+<script src="js/site.js"></script>
+<script src="js/commande.js"></script>
+</body>
+</html>

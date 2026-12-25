@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Se rétracter du contrat, ChillFlare</title>
+<meta name="description" content="Exercer en ligne son droit de rétractation de 14 jours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1D2227">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="retractation">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#0B0F12"/><circle cx="32" cy="32" r="27.6" fill="none" stroke="#8594A3" stroke-width="2"/><path fill="#E4531F" d="M17 14c5 5 4 10 1 15-3 6-1 11 4 15 2 2 4 5 5 9-9-2-16-9-17-18-.6-9 7-12 7-21Z"/><path fill="#F28A1C" d="M23 10c7 5 8 11 4 18-4 6-2 11 3 16 3 3 3 7 1 11-3-1-5-4-6-8-6-6-8-12-4-19 3-6 4-11 2-18Z"/><path fill="#36B5E8" d="M36 12c7 5 8 11 4 17-2 3-2 5-2 8-5-5-5-10-2-15 2-4 2-7 0-10Z"/><path fill="#36B5E8" d="M46 32c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10Z"/><circle cx="49" cy="25" r="3.4" fill="#8594A3"/><circle cx="38" cy="49" r="4.4" fill="#8594A3"/><path fill="#36B5E8" d="M33.700 50a4.400 4.400 0 0 0 8.600 0Z"/><circle cx="45" cy="18" r="1.300" fill="#8594A3"/></symbol></svg>
+<aside class="demo" aria-label="Avertissement">Boutique de démonstration : marque fictive, aucune vente réelle. <a href="demo.html">En savoir plus</a></aside>
+<header class="top" id="top">
+  <a class="brand" href="index.html" aria-label="ChillFlare, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span>ChillFlare</span></a>
+  <nav class="nav" aria-label="Navigation principale"><ul>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li class="has"><a href="gourdes.html">Gourdes</a><button type="button" aria-expanded="false" aria-label="Voir le sous-menu Gourdes"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button><div class="drop"><ul><li><a href="chillday.html"><span class="mini" style="--tone:#DCE4EA"><img src="img/chillday-ardoise.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillDay</b><small>dès 49,99 €</small></a></li><li><a href="chillsport.html"><span class="mini" style="--tone:#DEDBE5"><img src="img/chillsport-prune.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillSport</b><small>dès 59,99 €</small></a></li><li><a href="chillelegance.html"><span class="mini" style="--tone:#CFDAE0"><img src="img/chillelegance-petrole.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillElegance</b><small>dès 79,99 €</small></a></li></ul><a class="all" href="gourdes.html">Comparer les trois modèles</a></div></li>
+    <li class="has"><a href="accessoires.html">Accessoires</a><button type="button" aria-expanded="false" aria-label="Voir le sous-menu Accessoires"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></button><div class="drop"><ul><li><a href="sac.html"><span class="mini" style="--tone:#D3D8DC"><img src="img/sac-nuit.webp" width="760" height="760" alt="" loading="lazy"></span><b>Sac de transport</b><small>34,99 €</small></a></li><li><a href="bouchons.html"><span class="mini" style="--tone:#DCE4EA"><img src="img/bouchons-ardoise.webp" width="760" height="760" alt="" loading="lazy"></span><b>Bouchons</b><small>9,99 €</small></a></li><li><a href="stickers.html"><span class="mini" style="--tone:#E3E7EB"><img src="img/stickers-lot.webp" width="760" height="760" alt="" loading="lazy"></span><b>Stickers</b><small>9,99 €</small></a></li></ul><a class="all" href="accessoires.html">Voir tous les accessoires</a></div></li>
+    <li><a href="materiaux.html">Matériaux</a></li>
+    <li><a href="aide.html">Aide</a></li>
+  </ul></nav>
+  <a class="cartbtn" id="cartbtn" href="panier.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12.500H5L6 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span class="lbl">Panier</span><b id="count" aria-live="polite">0</b></a>
+  <button class="burger" id="burger" type="button" aria-haspopup="dialog"><i></i><i></i><span>Menu</span></button>
+</header>
+<main id="contenu" tabindex="-1">
+<div class="wrap legal"><nav aria-label="Pages légales"><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions-generales.html">Conditions générales</a></li><li><a href="livraison-retours.html">Livraison et retours</a></li><li><a href="retractation.html" aria-current="page">Se rétracter</a></li><li><a href="garantie.html">Garantie</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul></nav><article><h1>Se rétracter du contrat</h1><p class="ex">Page d’exemple. ChillFlare n’existe pas : l’entreprise, l’adresse et les numéros sont inventés.</p>
+<p class="lead">Vous avez 14 jours après la réception pour changer d’avis, sans donner de raison. Cliquez, vérifiez, confirmez.</p>
+<div id="retract"></div>
+<h2>Ce qui se passe ensuite</h2><ol><li>Vous recevez aussitôt un accusé de réception par e-mail, avec la date et l’heure.</li><li>Vous renvoyez les articles sous 14 jours, à vos frais. L’adresse : ChillFlare, Rue de l’Exemple 1, 7850 Enghien.</li><li>Nous vous remboursons dans les 14 jours après votre demande, par le même moyen de paiement. Nous pouvons attendre le colis ou la preuve de son envoi.</li></ol>
+<h2>Ce que vous pouvez faire avec l’article</h2><p>Le déballer et l’examiner comme en magasin. Si la gourde a servi, nous pouvons déduire la perte de valeur du remboursement.</p>
+<h2>Vous préférez un formulaire ?</h2><p>Vous pouvez recopier ce modèle dans un e-mail ou l’envoyer par la poste. Il n’est pas obligatoire.</p>
+<div class="form-m"><h3>Modèle de formulaire de rétractation</h3><p>À l’attention de ChillFlare SRL, Rue de l’Exemple 1, 7850 Enghien, bonjour@chillflare.example :</p><p>Je/nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*) ci-dessous :</p><ul><li>Commandé le (*) / reçu le (*) :</li><li>Nom du (des) consommateur(s) :</li><li>Adresse du (des) consommateur(s) :</li><li>Signature du (des) consommateur(s), uniquement si le formulaire est envoyé sur papier :</li><li>Date :</li></ul><p>(*) Biffez la mention inutile.</p></div><p class="upd">Version du 25 décembre 2026. <button class="fill" type="button" id="printpage">Imprimer ou enregistrer en PDF</button></p></article></div>
+</main>
+<footer><div class="wrap">
+  <p class="big">ChillFlare</p>
+  <nav class="cols" aria-label="Pied de page">
+    <div><h2>Boutique</h2><ul><li><a href="boutique.html">Tous les articles</a></li><li><a href="chillday.html">ChillDay</a></li><li><a href="chillsport.html">ChillSport</a></li><li><a href="chillelegance.html">ChillElegance</a></li><li><a href="accessoires.html">Accessoires</a></li><li><a href="materiaux.html">Matériaux et entretien</a></li></ul></div>
+    <div><h2>Aide</h2><ul><li><a href="aide.html">Questions fréquentes</a></li><li><a href="aide.html#contact">Nous écrire</a></li><li><a href="livraison-retours.html">Livraison et retours</a></li><li><a href="garantie.html">Garantie de 2 ans</a></li><li><a href="retractation.html">Se rétracter du contrat ici</a></li></ul></div>
+    <div><h2>Informations légales</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="conditions-generales.html">Conditions générales</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul></div>
+    <div><h2>Nous joindre</h2><p>Rue de l’Exemple 1<br>7850 Enghien, Belgique</p><p>bonjour@chillflare.example<br>02 000 00 00</p><p>Du lundi au vendredi,<br>de 9 h à 17 h</p></div>
+  </nav>
+  <ul class="pays" aria-label="Paiements acceptés"><li>Bancontact</li><li>Visa</li><li>Mastercard</li><li>American Express</li><li>Apple Pay</li></ul>
+  <p class="by">© 2026 ChillFlare SRL, Rue de l’Exemple 1, 7850 Enghien, Belgique. BCE et TVA : BE 0123.456.789, RPM Hainaut, division Mons. Prix TVA comprise. Entreprise, adresse et numéros inventés pour l’exemple.</p>
+  <p class="by">Boutique de démonstration conçue par <a href="https://vicinoai.com">Vicino AI</a>, à Enghien, d’après un projet de groupe à l’EPHEC. <a href="demo.html">À propos de cette démonstration</a></p>
+</div></footer>
+<dialog id="menu" aria-label="Menu"><div class="mtop"><a class="brand" href="index.html" aria-label="ChillFlare, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span>ChillFlare</span></a><button class="x" type="button" data-close aria-label="Fermer le menu">×</button></div>
+  <nav aria-label="Menu"><ul class="big">
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="gourdes.html">Gourdes</a><ul class="mini3"><li><a href="chillday.html"><span class="mini" style="--tone:#DCE4EA"><img src="img/chillday-ardoise.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillDay</b><small>dès 49,99 €</small></a></li><li><a href="chillsport.html"><span class="mini" style="--tone:#DEDBE5"><img src="img/chillsport-prune.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillSport</b><small>dès 59,99 €</small></a></li><li><a href="chillelegance.html"><span class="mini" style="--tone:#CFDAE0"><img src="img/chillelegance-petrole.webp" width="500" height="1270" alt="" loading="lazy"></span><b>ChillElegance</b><small>dès 79,99 €</small></a></li></ul></li>
+    <li><a href="accessoires.html">Accessoires</a></li>
+    <li><a href="materiaux.html">Matériaux</a></li>
+    <li><a href="aide.html">Aide</a></li>
+  </ul><ul class="small"><li><a href="panier.html">Panier</a></li><li><a href="livraison-retours.html">Livraison et retours</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></nav></dialog>
+<dialog id="cart" aria-labelledby="cart-t"><div class="sheet" id="cartbody"></div></dialog>
+<p class="toast" id="toast" role="status"></p>
+<noscript><p class="nojs">Le panier et le paiement ont besoin de JavaScript.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/modeles.js"></script>
+<script src="js/site.js"></script>
+<script src="js/commande.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+// Modèles partagés : utilisés par le navigateur et par la fabrication des pages (_source/build.mjs).
+const eur = n => new Intl.NumberFormat('fr-BE', { style: 'currency', currency: 'EUR' }).format(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = id => PRODUCTS.find(p => p.id === id), sizeOf = k => SIZES.find(s => s.k === k);
+const img = (p, c) => `img/${p.id}-${c || 'lot'}.webp`, dim = p => p.kind === 'gourde' ? 'width="500" height="1270"' : 'width="760" height="760"';
+const tone = c => c ? COLORS[c][2] : '#E3E7EB', round = n => Math.round(n * 100) / 100;
+const unit = l => round(P(l.id).price + (l.size ? sizeOf(l.size).add : 0));
+const variant = l => [l.color && COLORS[l.color][0], l.size && sizeOf(l.size).n].filter(Boolean).join(', ') || (l.id === 'stickers' ? 'Deux planches' : '');
+const thumb = (id, c) => `<div class="th" style="--tone:${tone(c)}"><img src="${img(P(id), c)}" ${dim(P(id))} alt=""></div>`;
+const swatches = (p, sel, ctx, titled) => p.colors.length ? `<fieldset class="sw" data-sw="${p.id}">${titled ? `<legend>Couleur : <span>${COLORS[sel][0]}</span></legend>` : '<legend class="vh">Couleur</legend>'}${p.colors.map(c => `<label title="${COLORS[c][0]}"><input type="radio" name="${ctx}-${p.id}" value="${c}"${c === sel ? ' checked' : ''} aria-label="${COLORS[c][0]}"><i style="--c:${COLORS[c][1]}"></i></label>`).join('')}</fieldset>` : '<span></span>';
+const card = (p, ctx, c = p.colors[0]) => `<article class="card" data-card="${p.id}" data-color="${c || ''}"><a class="pic${p.kind === 'gourde' ? ' tall' : ''}" href="${p.id}.html" style="--tone:${tone(c)}" tabindex="-1" aria-hidden="true"><img src="${img(p, c)}" ${dim(p)} alt="" loading="lazy"></a><h3><a href="${p.id}.html">${p.name}</a></h3><p class="meta"><span>${p.line}</span><b>${p.sizes ? 'dès ' : ''}${eur(p.price)}</b></p><div class="foot">${swatches(p, c, ctx)}<button class="btn dark" type="button" data-addcard aria-label="Ajouter ${p.name} au panier">Ajouter</button></div></article>`;
+const SHIPMODES = { home: ['À domicile', SHIP.fee, '3 à 5 jours ouvrables'], relais: ['En point relais', 3.5, '3 à 5 jours ouvrables'], shop: ['Retrait en magasin', 0, 'Prêt le jour ouvrable suivant'] };
+const model = p => `<article class="model" data-card="${p.id}" data-color="${p.colors[0]}"><a class="arch" href="${p.id}.html" style="--tone:${tone(p.colors[0])}" tabindex="-1" aria-hidden="true"><img src="${img(p, p.colors[0])}" ${dim(p)} alt=""></a><h3><a href="${p.id}.html">${p.name}</a></h3><p class="row"><span>${p.line}</span><span>dès ${eur(p.price)}</span></p>${swatches(p, p.colors[0], 't')}<a class="btn" href="${p.id}.html">${p.cta}</a></article>`;

@@ -1,0 +1,51 @@
+<section class="hero" id="hero" aria-labelledby="h1">
+    <div class="scene" id="scene">
+      <i class="cold-side" id="cold" aria-hidden="true"></i>
+      <div class="rig" id="rig" aria-hidden="true">
+        <div class="bottle" id="bottle">
+          <div id="layers"><img src="img/p-base.webp" width="640" height="1525" alt="" data-z="-.38"><img src="img/p-gb.webp" width="640" height="1525" alt="" data-z="0"><img src="img/p-wall.webp" width="640" height="1525" alt="" data-z="1.62"><img src="img/p-gf.webp" width="640" height="1525" alt="" data-z="0"><img src="img/p-cap.webp" width="640" height="1525" alt="" data-z="1.8"></div>
+          <canvas id="turn" width="480" height="1144"></canvas>
+          <div id="full"><img src="img/hero-0.webp" width="640" height="1525" alt=""><img class="liq l" id="b0" src="img/hero-1.webp" width="640" height="1525" alt=""><img class="liq r" id="b1" src="img/hero-1.webp" width="640" height="1525" alt=""></div>
+        </div>
+      </div>
+
+      <div class="intro" id="intro">
+        <div class="say"><h1 id="h1">Deux boissons, une seule gourde.</h1>
+        <p>Le café reste chaud d’un côté, l’eau reste fraîche de l’autre.</p></div>
+        <ul class="mat" aria-label="Matériaux">
+          <li><b>Verre borosilicate</b><span>Ni goût, ni odeur</span></li>
+          <li><b>Inox 18/10</b><span>Résiste à la rouille</span></li>
+          <li><b>Silicone alimentaire</b><span>Étanche, amortit les chocs</span></li>
+        </ul>
+        <p class="go"><a class="btn light" href="boutique.html">Voir la boutique</a><span>Faites défiler pour l’ouvrir</span></p>
+      </div>
+
+      <div class="open" id="open">
+        <h2 id="h-parts">Quatre pièces, faites pour durer</h2>
+        <ul id="parts">
+          <li data-z="-.01"><i>La base</i><b>Silicone mat</b><span>Elle amortit les chocs et ne glisse pas sur le bureau.</span></li>
+          <li data-z="1.45"><i>Le corps</i><b>Verre borosilicate</b><span>Il supporte l’eau bouillante et ne garde ni goût ni odeur.</span></li>
+          <li data-z="3.07"><i>La paroi</i><b>Inox 18/10 sous vide</b><span>Le vide bloque la chaleur : le café ne réchauffe pas l’eau.</span></li>
+          <li data-z="4.24"><i>Le bouchon</i><b>Inox laqué</b><span>Vissé sur un joint en silicone alimentaire, il ne fuit pas.</span></li>
+        </ul>
+      </div>
+
+      <div class="mix" id="mix">
+        <div class="side left">
+          <p class="word" id="w0">Café</p>
+          <fieldset class="picks"><legend>À gauche, le chaud</legend><div id="p0"></div></fieldset>
+        </div>
+        <div class="side right">
+          <p class="word" id="w1">Eau fraîche</p>
+          <fieldset class="picks"><legend>À droite, le froid</legend><div id="p1"></div></fieldset>
+        </div>
+        <div class="pitch"><h2>Composez la vôtre</h2><p>Une paroi isole le chaud du froid. Le café du matin et l’eau de la journée partent ensemble.</p></div>
+        <div class="buy" id="heroBuy">
+          <p><strong>ChillDay</strong><span>1 litre, 49,99 €</span></p>
+          <button class="btn light" type="button" data-add="chillday">Ajouter au panier</button>
+          <a class="btn line" href="boutique.html">Voir la boutique</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="melt" aria-hidden="true"><i class="hot"></i><i class="cold"></i></div>
