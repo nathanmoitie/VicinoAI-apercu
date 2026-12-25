@@ -91,7 +91,7 @@ function drawProduct(id, keep) {
       <p class="ship" id="ship"></p>
       <ul class="facts">${p.facts.map(f => `<li>${f}</li>`).join('')}</ul>
       <details><summary>Livraison et retours</summary><p>Livraison en Belgique sous 3 à 5 jours ouvrables, à ${eur(SHIP.fee)} ou offerte dès ${SHIP.free} €. Vous avez 14 jours pour changer d’avis, tant que l’article n’a pas servi et reste dans son emballage. Le remboursement suit sous 14 jours.</p></details>
-      <details><summary>Entretien</summary><p>${p.kind === 'gourde' ? FAQ[2][1] : p.id === 'sac' ? 'Lavage à la main, à l’eau tiède. Séchage à l’air libre, sac ouvert.' : p.id === 'bouchons' ? 'Les bouchons en plastique passent au lave-vaisselle. Le bambou se lave à la main.' : 'Collez-les sur une surface propre et sèche, puis attendez une journée avant le premier lavage.'}</p></details>
+      <details><summary>Entretien</summary><p>${p.kind === 'gourde' ? FAQ[2][1] : p.id === 'sac' ? 'Lavage à la main, à l’eau tiède. Séchage à l’air libre, sac ouvert.' : p.id === 'bouchons' ? 'Lavage à la main, à l’eau tiède. Séchez le bambou tout de suite.' : 'Collez-les sur une surface propre et sèche, puis attendez une journée avant le premier lavage.'}</p></details>
     </div></div>
     <section class="also"><h2>${p.kind === 'gourde' ? 'Pour aller avec' : 'Pour quelle gourde ?'}</h2><div class="grid">${PRODUCTS.filter(x => x.kind !== p.kind).map(x => card(x, 'a')).join('')}</div></section></div>`;
   drawShots(); drawPrice();
@@ -168,40 +168,47 @@ const U = 2.86, MID = 2.07 - 1.36, SPAN = 4.9, M = 10;
 const hero = $('#hero'), scene = $('#scene'), rig = $('#rig'), bot = $('#bottle'), lay = $$('#layers img'), turn = $('#turn'), tx = turn.getContext('2d'), parts = $('#parts'), openUI = $('#open'), mix = $('#mix');
 const tn = [...Array(M)].map((_, i) => { const m = new Image(); m.src = `img/tn-${String(i).padStart(2, '0')}.webp`; m.onload = () => tick(); return m; });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), io = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, out = t => 1 - (1 - t) ** 4, seg = (t, a, b) => clamp((t - a) / (b - a)), lerp = (a, b, t) => a + (b - a) * t;
-let G = {}, spread = calm ? 1 : 0, goal = 0, at = 0, standing = false, raf = 0, t0 = 0;
+// Même déroulé que le burger de The Ball : entière, ouverte au défilement, étiquettes, refermée. Puis elle se redresse et se remplit.
+const cold = $('#cold'), intro = $('#intro'), DEG = Math.PI / 180;
+let G = {}, goal = 0, at = 0, standing = false, raf = 0;
 function measure() {
-  if (view !== 'accueil') return; const W = scene.clientWidth, H = scene.clientHeight, tall = innerWidth <= 820; let bh, yB;
-  if (tall) { const r = scene.getBoundingClientRect().top, up = Math.max(...$$('.side').map(e => e.getBoundingClientRect().bottom)) - r, lo = $('#heroBuy').getBoundingClientRect().top - r; bh = clamp(lo - up + 14, 250, 470); yB = lo + 18 - bh / 2; }
-  else { bh = Math.min(H * .8, 820); yB = H - bh / 2 - 8; }
-  const px = bh / U, bar = $('.demo').offsetHeight; let s, xA, yA; scene.style.setProperty('--bar', bar + 'px');
-  if (tall) { const a = $('#h1').getBoundingClientRect().bottom - scene.getBoundingClientRect().top + 20, z = H - bar - 82; s = (z - a) / (SPAN * px); xA = Math.max(20, W * .04) + .46 * px * s; yA = (a + z) / 2 + MID * px * s; }
-  else { s = Math.min(W * .9 / (SPAN * px), H * .34 / (.9 * px)); yA = H * .465; xA = W / 2 - MID * px * s; }
-  G = { tall, bh, px, s, xA, yA, xB: W / 2, yB }; bot.style.setProperty('--bh', bh + 'px');
-  $$('li', parts).forEach(li => { const d = (+li.dataset.z - 1.36) * px * s; li.style.setProperty('--x', (tall ? xA + .5 * px * s : xA + d) + 'px'); li.style.setProperty('--y', (tall ? yA - d : yA + .5 * px * s) + 'px'); });
+  if (view !== 'accueil') return; const W = scene.clientWidth, H = scene.clientHeight, tall = innerWidth <= 820, bar = $('.demo').offsetHeight; let bh, S, A, B;
+  scene.style.setProperty('--bar', bar + 'px'); const y0 = scene.getBoundingClientRect().top, box = e => { const r = e.getBoundingClientRect(); return [r.top - y0, r.bottom - y0]; };
+  if (tall) { const up = Math.max(...$$('.side').map(e => box(e)[1])), lo = box($('#heroBuy'))[0]; bh = clamp(lo - up + 14, 250, 470); B = { x: W / 2, y: lo + 18 - bh / 2, r: 0, s: 1 }; }
+  else { bh = Math.min(H * .8, 820); B = { x: W / 2, y: H - bh / 2 - 8, r: 0, s: 1 }; }
+  const px = bh / U, r = tall ? 24 : 38, ey = 2.72 * Math.cos(r * DEG) + .9 * Math.sin(r * DEG), ex = 2.72 * Math.sin(r * DEG) + .9 * Math.cos(r * DEG);
+  if (tall) {
+    const a = box($('.say'))[1] + 10, z = box($('.mat'))[0] - 14; S = { x: W / 2, y: (a + z) / 2, r, s: Math.min((z - a) / (ey * px), W * .94 / (ex * px)) };
+    const c = box($('#h-parts'))[1] + Math.min(40, H * .05), d = H - 22, s = (d - c) / (SPAN * px); A = { x: Math.max(20, W * .04) + .46 * px * s, y: (c + d) / 2 + MID * px * s, r: 0, s };
+  } else {
+    const h = H - bar; S = { x: W * .615, y: h / 2 + 34, r, s: Math.min(h * .82 / (ey * px), W * .5 / (ex * px)) };
+    const s = Math.min(W * .9 / (SPAN * px), H * .34 / (.9 * px)); A = { x: W / 2 - MID * px * s, y: H * .47, r: 90, s };
+  }
+  G = { tall, px, S, A, B, L: 2 * (W + H) }; bot.style.setProperty('--bh', bh + 'px');
+  $$('li', parts).forEach(li => { const d = (+li.dataset.z - 1.36) * px * A.s; li.style.setProperty('--x', (tall ? A.x + .5 * px * A.s : A.x + d) + 'px'); li.style.setProperty('--y', (tall ? A.y - d : A.y + .5 * px * A.s) + 'px'); });
 }
-function pose() {
-  if (view !== 'accueil' || !G.px) return;
-  const t = calm ? (at < .35 ? 0 : 1) : seg(at, .05, .68), close = io(seg(t, 0, .5)), k = io(seg(t, .22, .92)), open = 1 - close;
-  rig.style.transform = `translate3d(${lerp(G.xA, G.xB, k)}px,${lerp(G.yA, G.yB, k)}px,0) rotate(${G.tall ? 0 : 90 * (1 - k)}deg)`;
-  bot.style.transform = `translate(-50%,-50%) scale(${lerp(G.s, 1, k)})`; bot.style.setProperty('--sh', seg(t, .8, 1));
-  lay.forEach((e, i) => { const own = out(seg(spread, [.1, 0, .14, 0, 0][i], 1)); e.style.transform = `translate3d(0,${-e.dataset.z * G.px * own * open}px,0)`; });
-  const r = seg(t, .5, .96), ready = tn.every(m => m.complete && m.naturalWidth), showT = r > 0 && r < 1 && ready;
+const show = (e, o) => { e.style.opacity = o; e.style.visibility = o < .02 ? 'hidden' : ''; e.inert = o < .5; };
+function pose(now_ = 0) {
+  if (view !== 'accueil' || !G.px) return; const { S, A, B, L } = G, p = calm ? (at < .25 ? 0 : at < .6 ? .4 : 1) : at;
+  const lie = io(seg(p, .05, .27)), op = seg(p, .1, .33), cl = io(seg(p, .5, .64)), up = io(seg(p, .54, .8)), mixP = k => lerp(lerp(S[k], A[k], lie), B[k], up);
+  const x = mixP('x'), y = mixP('y'), deg = mixP('r') + (calm ? 0 : Math.sin(now_ / 1500) * 1.6 * (1 - seg(p, 0, .07))), u = Math.sin(deg * DEG), v = -Math.cos(deg * DEG);
+  rig.style.transform = `translate3d(${x}px,${y}px,0) rotate(${deg}deg)`;
+  // la frontière chaud / froid suit toujours l'axe de la gourde
+  cold.style.clipPath = `polygon(${[[1, 0], [1, 1], [-1, 1], [-1, 0]].map(([m, n]) => `${(x + u * L * m - v * L * n).toFixed(1)}px ${(y + v * L * m + u * L * n).toFixed(1)}px`).join(',')})`;
+  bot.style.transform = `translate(-50%,-50%) scale(${mixP('s')})`; bot.style.setProperty('--sh', seg(p, .72, .8));
+  lay.forEach((e, i) => { const own = io(seg(op, [.12, 0, .22, 0, 0][i], [1, 1, 1, 1, .85][i])); e.style.transform = `translate3d(0,${-e.dataset.z * G.px * own * (1 - cl)}px,0)`; });
+  const r = seg(p, .64, .795), ready = tn.every(m => m.complete && m.naturalWidth), showT = r > 0 && r < 1 && ready;
   $('#layers').style.visibility = r > 0 && (showT || r === 1) ? 'hidden' : ''; turn.style.visibility = showT ? '' : 'hidden'; $('#full').style.visibility = r === 1 ? '' : 'hidden';
   if (showT) { const f = r * (M - 1), i = Math.floor(f); tx.clearRect(0, 0, 480, 1144); tx.globalAlpha = 1; tx.drawImage(tn[i], 0, 0, 480, 1144); if (i < M - 1) { tx.globalAlpha = seg(f - i, .38, .62); tx.drawImage(tn[i + 1], 0, 0, 480, 1144); } }
-  openUI.style.opacity = 1 - seg(t, .02, .2); openUI.inert = t > .15; openUI.style.visibility = t > .2 ? 'hidden' : ''; parts.classList.toggle('wait', spread < .55);
-  standing = t > .93; mix.style.opacity = standing ? 1 : 0; mix.inert = !standing; mix.style.visibility = t > .6 ? '' : 'hidden'; if (standing) opening();
+  show(intro, 1 - seg(p, .03, .11)); show(openUI, seg(p, .26, .33) * (1 - seg(p, .48, .53)));
+  standing = p > .8; show(mix, standing ? 1 : 0); if (standing) opening();
 }
 function loop(now_) {
-  raf = 0; if (view !== 'accueil') return;
-  if (spread < 1 && t0) { spread = clamp((now_ - t0) / 1900); } const d = goal - at; at = Math.abs(d) < .0006 || calm ? goal : at + d * .16; pose();
-  if (at !== goal || (t0 && spread < 1)) raf = requestAnimationFrame(loop);
+  raf = 0; if (view !== 'accueil') return; const d = goal - at; at = Math.abs(d) < .0006 || calm ? goal : at + d * .14; pose(now_);
+  if (at !== goal || (!calm && at < .07)) raf = requestAnimationFrame(loop);
 }
 const tick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 function draw(jump) { if (view !== 'accueil') return; const r = hero.getBoundingClientRect(), h = r.height - scene.clientHeight; goal = clamp(-r.top / h); if (jump) at = goal; tick(); }
-function unfold() { // s'ouvre dès que les pièces sont là, au plus tard après 4 s
-  if (calm) return; const go = () => { if (!t0) { t0 = performance.now() + 450; tick(); } };
-  Promise.all(lay.map(i => i.decode().catch(() => {}))).then(go); setTimeout(go, 4000);
-}
 
 /* ---------- navigation ---------- */
 let view = '', first = true;
@@ -258,6 +265,6 @@ document.addEventListener('submit', e => {
 });
 
 /* ---------- départ ---------- */
-const start = d => { if (d && d.form) form = { ...form, ...d.form }; paint(); route(); unfold(); if (document.fonts) document.fonts.ready.then(() => { measure(); tick(); }); };
+const start = d => { if (d && d.form) form = { ...form, ...d.form }; paint(); route(); if (document.fonts) document.fonts.ready.then(() => { measure(); tick(); }); };
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ form })); if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
 }
