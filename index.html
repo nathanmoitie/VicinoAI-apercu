@@ -252,7 +252,8 @@ section{position:relative;padding:var(--sp-89-144) 0}
 .proj.rev .info{order:1;grid-column:1/5}
 .proj:hover .shot{transform:rotate(0)}
 .shot .frame{aspect-ratio:16/10;overflow:hidden;position:relative;outline:1.5px solid var(--ink);outline-offset:-1.5px}
-.shot video{width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot video,.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.sub-h{display:block;color:var(--mute);margin-bottom:var(--sp-21-34);padding-top:13px;border-top:1.5px solid currentColor}
 .shot .num{position:absolute;left:-1px;top:-1px;z-index:2;background:var(--ink);color:var(--bg);padding:8px 13px}
 .proj .info{grid-column:9/13}
 .proj .info>.mono:first-child{color:var(--mute);display:block;margin-bottom:13px}
@@ -517,6 +518,7 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
       <span class="mono" data-i="w_eyebrow">Projets</span>
     </div>
 
+    <span class="sub-h mono" data-i="w_h1">Sites vitrines</span>
     <article class="proj fade">
       <a class="shot" href="https://nathanmoitie.github.io/flohair-apercu/" target="_blank" rel="noopener" data-cur="w_cur1" data-al="w1_al" aria-label="Voir le site Flo Hair Artist (s'ouvre dans un nouvel onglet)">
         <span class="num mono">01</span>
@@ -541,6 +543,21 @@ dialog.dlg::backdrop{background:rgba(12,11,10,.72)}
         <h3>The <em>Ball</em></h3>
         <p class="k" data-i="w2_k">Site vitrine et demandes de réservation pour un bar-restaurant sportif, avec de la 3D.</p>
         <div class="chips"><span data-i="w2_s">En cours</span><span data-i="w2_c1">Réservation</span><span data-i="w2_c2">3D</span><span data-i="w2_c3">FR · NL</span></div>
+      </div>
+    </article>
+
+    <span class="sub-h mono" data-i="w_h2">Boutiques en ligne</span>
+    <article class="proj fade">
+      <a class="shot" href="https://nathanmoitie.github.io/VicinoAI-apercu/chillflare/" target="_blank" rel="noopener" data-cur="w_cur1" data-al="w3_al" aria-label="Voir la boutique de démonstration ChillFlare (s'ouvre dans un nouvel onglet)">
+        <span class="num mono">03</span>
+        <div class="frame"><img src="video/chillflare-poster.jpg" alt="" width="1120" height="700" loading="lazy"></div>
+      </a>
+      <div class="info">
+        <span class="mono" data-i="w3_m">E-commerce · démonstration</span>
+        <h3>Chill<em>Flare</em></h3>
+        <p class="k" data-i="w3_k">Boutique de démonstration pour une marque fictive de gourdes : la vue éclatée se referme et se remplit au défilement.</p>
+        <div class="chips"><span class="live" data-i="w3_s">Démonstration</span><span data-i="w3_c1">Boutique</span><span data-i="w3_c2">Panier</span><span data-i="w3_c3">Mobile first</span></div>
+        <a class="visit mono" href="https://nathanmoitie.github.io/VicinoAI-apercu/chillflare/" target="_blank" rel="noopener"><span data-i="w3_v">Voir la boutique<span class="sr"> ChillFlare (nouvel onglet)</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M6 18L18 6M8 6h10v10"></path></svg></a>
       </div>
     </article>
 
@@ -880,6 +897,7 @@ o2_l1:"Boutique Shopify clé en main",o2_l2:"SEO et GEO : être mieux visible su
 o_up:"Une fois le site en ligne, on peut aussi <b>relancer vos clients par e-mail</b> : une newsletter Mailchimp pour les fêtes, un anniversaire, une nouveauté.",o_upcta:"Parler newsletter",
 w_visit:"Voir le site<span class='sr'> Flo Hair Artist (nouvel onglet)</span>",w_eyebrow:"Projets",w_title:"De vrais commerces, <em>près de chez moi.</em>",
 w_cur1:"Voir le site",w_cur2:"Bientôt en ligne",
+w_h1:"Sites vitrines",w_h2:"Boutiques en ligne",w3_al:"Voir la boutique de démonstration ChillFlare (s'ouvre dans un nouvel onglet)",w3_m:"E-commerce · démonstration",w3_k:"Boutique de démonstration pour une marque fictive de gourdes : la vue éclatée se referme et se remplit au défilement.",w3_s:"Démonstration",w3_c1:"Boutique",w3_c2:"Panier",w3_c3:"Mobile first",w3_v:"Voir la boutique<span class='sr'> ChillFlare (nouvel onglet)</span>",
 w1_al:"Voir le site Flo Hair Artist (s'ouvre dans un nouvel onglet)",w2_al:"Aperçu vidéo du site The Ball, en cours de réalisation",
 sr_new:" (nouvel onglet)",
 g_title:"Dans <em>le détail.</em>",g_eyebrow:"Aperçu des pages",g_label:"Galerie des pages de Flo Hair Artist et The Ball",
@@ -947,6 +965,7 @@ o2_l1:"Turnkey Shopify store",o2_l2:"SEO and GEO: be more visible on Google and 
 o_up:"Once the site is live, we can also <b>follow up with your customers by e-mail</b>: a Mailchimp newsletter for the holidays, a birthday, something new.",o_upcta:"Talk newsletter",
 w_visit:"Visit the site<span class='sr'> Flo Hair Artist (new tab)</span>",w_eyebrow:"Work",w_title:"Real shops, <em>right around here.</em>",
 w_cur1:"Visit the site",w_cur2:"Coming soon",
+w_h1:"Showcase sites",w_h2:"Online shops",w3_al:"Visit the ChillFlare demo shop (opens in a new tab)",w3_m:"E-commerce · demo",w3_k:"A demo shop for a fictional water-bottle brand: the exploded view closes up and fills as you scroll.",w3_s:"Demo",w3_c1:"Shop",w3_c2:"Cart",w3_c3:"Mobile first",w3_v:"Visit the shop<span class='sr'> ChillFlare (new tab)</span>",
 w1_al:"Visit the Flo Hair Artist site (opens in a new tab)",w2_al:"Video preview of The Ball website, in progress",
 sr_new:" (new tab)",
 g_title:"In <em>the details.</em>",g_eyebrow:"Page previews",g_label:"Gallery of Flo Hair Artist and The Ball pages",
@@ -1014,6 +1033,7 @@ o2_l1:"Shopify-webshop, kant-en-klaar",o2_l2:"SEO en GEO: beter zichtbaar op Goo
 o_up:"Zodra de website online staat, kan ik ook <b>uw klanten opnieuw aanschrijven per e-mail</b>: een Mailchimp-nieuwsbrief voor de feestdagen, een verjaardag of een nieuwigheid.",o_upcta:"Praten over nieuwsbrieven",
 w_visit:"Bekijk de website<span class='sr'> Flo Hair Artist (nieuw tabblad)</span>",w_eyebrow:"Projecten",w_title:"Echte zaken, <em>vlak bij huis.</em>",
 w_cur1:"Bekijk de website",w_cur2:"Binnenkort online",
+w_h1:"Etalagewebsites",w_h2:"Webshops",w3_al:"Bekijk de demowebshop ChillFlare (opent in een nieuw tabblad)",w3_m:"E-commerce · demo",w3_k:"Een demowebshop voor een fictief merk drinkflessen: het exploded view sluit zich en vult zich tijdens het scrollen.",w3_s:"Demo",w3_c1:"Shop",w3_c2:"Winkelmand",w3_c3:"Mobile first",w3_v:"Bekijk de webshop<span class='sr'> ChillFlare (nieuw tabblad)</span>",
 w1_al:"Bekijk de website van Flo Hair Artist (opent in een nieuw tabblad)",w2_al:"Videovoorbeeld van de website van The Ball, in opbouw",
 sr_new:" (nieuw tabblad)",
 g_title:"In <em>de details.</em>",g_eyebrow:"Voorbeeld van de pagina's",g_label:"Galerij met pagina's van Flo Hair Artist en The Ball",
